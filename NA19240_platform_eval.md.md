@@ -1,1 +1,1 @@
-The report can be found [here](/blob/master/uploads/NA19240_platform_eval.pdf)
+The report can be found [here](https://github.com/splaisan/analyses/blob/master/uploads/NA19240_platform_eval.pdf)

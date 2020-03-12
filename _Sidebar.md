@@ -1,1 +1,4 @@
-Initial evaluation of our new MGI DNBSEQG400 device
+* report1
+* report2
+* report3
+* report4

@@ -1,4 +1,4 @@
-We called germline SNV and indel variants from the MGI PE100 reads and from SRA reads produced on the Illumina HiSeq2000 platform
+We called germline SNV and indel variants from our own MGI PE100 reads and from reads produced on a Illumina HiSeq2000 platform and obtained from the SRA under **[Project PRJNA162355](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA162355)**
 
 The reads were processed according to GATK Best practices on the same server and using the same software tools and versions.
 

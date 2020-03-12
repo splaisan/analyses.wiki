@@ -20,3 +20,10 @@ This data was obtained in order to compare to the local sequence data and comput
 * SRA reads for Universal Human Ref RNA and Human Brain RNA
 * SRA reads for NA19240
 * VCF calls for NA19240 from 1000g and University of Michigan
+
+## Our analysis reports
+
+* [NA19240_platform_evaluation](https://github.com/splaisan/analyses/wiki/NA19240_platform_evaluation)
+* [RNASeq_sensitivity_analysis](https://github.com/splaisan/analyses/wiki/RNASeq_sensitivity_analysis)
+* [RNASeq_platform_recall](https://github.com/splaisan/analyses/wiki/RNASeq_platform_recall)
+* [RNASeq_platform_recall_v2](https://github.com/splaisan/analyses/wiki/RNASeq_platform_recall_v2)

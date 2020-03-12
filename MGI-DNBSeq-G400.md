@@ -1,4 +1,6 @@
-Arrived in the lab early 2020 and was tested during the taining week with 4 different samples
+Arrived in the lab early 2020 and was tested during the training week with 4 different samples
+
+Lab work & Nucleomics Core performed by KC
 
 * L01: E.Coli MGI internal control
 * L02: Universal Human Ref RNA, Human Brain RNA, + both 25/75% mixtures thereof (MGI Easy RNA library prep)

@@ -23,7 +23,7 @@ This data was obtained in order to compare to the local sequence data and comput
 
 ## Our analysis reports
 
-* [NA19240_platform_evaluation](https://github.com/splaisan/analyses/wiki/NA19240_platform_evaluation)
-* [RNASeq_sensitivity_analysis](https://github.com/splaisan/analyses/wiki/RNASeq_sensitivity_analysis)
-* [RNASeq_platform_recall](https://github.com/splaisan/analyses/wiki/RNASeq_platform_recall)
-* [RNASeq_platform_recall_v2](https://github.com/splaisan/analyses/wiki/RNASeq_platform_recall_v2)
+* [NA19240_platform_evaluation](https://github.com/splaisan/analyses/wiki/NA19240_platform_evaluation) where we call variants in the NA19240 genome both from MGI PE100 reads and from PE100 Illumina reads from the SRA
+* [RNASeq_sensitivity_analysis](https://github.com/splaisan/analyses/wiki/RNASeq_sensitivity_analysis) where we compare the sensitivity of the MGI platform when counting gene expression from two cDNA samples and from samples produced after mixing 25/75% of the RNA prior to library preparation.
+* [RNASeq_platform_recall](https://github.com/splaisan/analyses/wiki/RNASeq_platform_recall) where we compare STAR gene expression counts obtained from the MGI reads (PE100) and from Illumina Novaseq6000 reads (SE75) obtained from the same initial RNA samples
+* [RNASeq_platform_recall_v2](https://github.com/splaisan/analyses/wiki/RNASeq_platform_recall_v2) derived from above but also looking into the effect of read size on the STAR counts.

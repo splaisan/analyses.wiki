@@ -15,7 +15,7 @@ Lab work & Nucleomics Core performed by KC
 
 ## Publicly available reference data
 
-This data was obtained in order to compare to the local sequence data and compute recall between final results
+This data was obtained in order to compare to the local sequence data and compute recall between final results. See linked reports.
 
 * SRA reads for Universal Human Ref RNA and Human Brain RNA
 * SRA reads for NA19240

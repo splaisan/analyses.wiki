@@ -1,4 +1,4 @@
 * [NA19240 platform comparison](NA19240_platform_evaluation)
-* report2
+* [RNASeq sensitivity analysis](RNASeq_sensitivity_analysis)
 * report3
 * report4

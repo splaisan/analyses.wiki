@@ -2,6 +2,6 @@ We called germline SNV and indel variants from our own MGI PE100 reads and from 
 
 The reads were processed according to GATK Best practices on the same server and using the same software tools and versions.
 
-Key results are reported in the **[attached PDF report](https://github.com/splaisan/analyses/blob/master/uploads/NA19240_platform_eval.pdf)**
+Key results are reported in our **[linked PDF report](https://github.com/splaisan/analyses/blob/master/uploads/NA19240_platform_eval.pdf)**
 
 

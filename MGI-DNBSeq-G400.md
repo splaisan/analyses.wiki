@@ -4,10 +4,10 @@ Lab work & Nucleomics Core performed by KC
 
 ## MGI sequencing
 
-* L01: E.Coli MGI internal control _(not analysed yet)_
+* L01: E.Coli MGI internal control WGS _(not analysed yet)_
 * L02: Universal Human Ref RNA, Human Brain RNA, + both 25/75% mixtures thereof (MGI Easy RNA library prep)
-* L03: 1000G NA12878 cell line _(not analysed yet)_
-* L04: 1000G NA19240 cell line
+* L03: 1000G NA12878 cell line WGS _(not analysed yet)_
+* L04: 1000G NA19240 cell line WGS
 
 ## Novaseq6000 sequencing
 

@@ -12,3 +12,11 @@ Lab work & Nucleomics Core performed by KC
 ## Novaseq6000 sequencing
 
 * L02: Universal Human Ref RNA, Human Brain RNA, + both 25/75% mixtures thereof (TruSeq Stranded mRNA library prep)
+
+## Publicly available reference data
+
+This data was obtained in order to compare to the local sequence data and compute recall between final results
+
+* SRA reads for Universal Human Ref RNA and Human Brain RNA
+* SRA reads for NA19240
+* VCF calls for NA19240 from 1000g and University of Michigan

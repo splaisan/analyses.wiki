@@ -5,6 +5,4 @@
 
 Accession: [PRJNA574113](https://www.ncbi.nlm.nih.gov/sra/?term=PRJNA574113)
 
-[link to the PDF report (without code)](https://github.com/splaisan/analyses/blob/master/uploads/Ath_variant_no-code.pdf)
-
-[[Gollum|gollum.pdf]]
+[[link to the PDF report (without code)|https://github.com/splaisan/analyses/blob/master/uploads/Ath_variant_no-code.pdf]]

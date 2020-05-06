@@ -2,3 +2,4 @@ A number of reports and discussions suggest that looking for read duplicates may
 
 Read duplicates may come from different sources as illustrated below, we focus in this work on clustering duplicates as defined on the upper right panel of the first figure as the data comes from a NovasSeq patterned flow-cell.
 
+[[link to the PDF report (with code)|https://github.com/splaisan/analyses/blob/master/uploads/Novaseq_read-duplicates.pdf]]

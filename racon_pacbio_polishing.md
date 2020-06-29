@@ -76,7 +76,7 @@ This single job can be repeated for all other bins and let to run for quite some
 
 ## Our final full script 
 
-The code below was applied to the full data and is using 88 threads and up to 200GB RAM at peak
+The code below was applied to the full data and is using 88 threads for bins of 2500 reads and up to 200GB RAM at peak
 
 ```
 #!/bin/bash

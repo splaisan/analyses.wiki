@@ -76,7 +76,7 @@ This single job can be repeated for all other bins and let to run for quite some
 
 ## Final full script 
 
-The code below was applied to the full data and is using 88 threads for bins of 2500 reads and up to 200GB RAM at peak
+The code below was applied to the full data and is using 88 threads for bins of 2500 reads and up to ~100-200GB RAM at peak. Each bin took about _4:30h_ to polish using these settings.
 
 ```
 #!/bin/bash
@@ -142,4 +142,32 @@ end=$(date +%s)
 dur=$(echo "${end}-${start}" | bc)
 echo "Done in $(date -d@${dur} -u +%H:%M:%S)"
 
+```
+
+### example output from bin 00
+
+```
+# finding overlaps in bin: 00
+# minimap2   -t 88   -ax ava-pb   --dual=yes   readbins/reads_00.fq   pacbio_reads.fq.gz   > overlaps.sam
+[M::mm_idx_gen::1.279*1.00] collected minimizers
+[M::mm_idx_gen::1.822*2.29] sorted minimizers
+[M::main::1.823*2.29] loaded/built the index for 2500 target sequence(s)
+[M::mm_mapopt_update::1.935*2.22] mid_occ = 97
+[M::mm_idx_stat] kmer size: 19; skip: 5; is_hpc: 1; #seq: 2500
+[M::mm_idx_stat::1.982*2.19] distinct minimizers: 4478859 (84.86% are singletons); average occurrences: 1.614; average spacing: 4.365; total length: 31558326
+[M::worker_pipeline::2653.703*45.32] mapped 39101 sequences
+[M::main] Version: 2.17-r974-dirty
+[M::main] CMD: minimap2 -t 88 -ax ava-pb --dual=yes readbins/reads_00.fq pacbio_reads.fq.gz
+[M::main] Real time: 2653.840 sec; CPU: 120278.420 sec; Peak RSS: 159.276 GB
+# polishing bin: 00
+# racon -t 88   -f   pacbio_reads.fq.gz   overlaps.sam   readbins/reads_00.fq   > polished/pacbio_reads_00.fa && rm overlaps.sam
+[racon::Polisher::initialize] loaded target sequences 0.226463 s
+[racon::Polisher::initialize] loaded sequences 7.315118 s
+[racon::Polisher::initialize] loaded overlaps 415.957050 s
+[racon::Polisher::initialize] aligning overlaps [====================] 166.113732 s
+[racon::Polisher::initialize] transformed data into windows 144.847023 s
+[racon::Window::generate_consensus] warning: contig 1817 might be chimeric in window 16!
+[racon::Polisher::polish] generating consensus [====================] 12710.149773 s
+[racon::Polisher::] total = 13446.701390 s
+# done processing bin: 00 in 04:28:28
 ```

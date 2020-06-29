@@ -1,3 +1,5 @@
+[Identify assembly issues based on paired read mappings](https://github.com/splaisan/analyses/wiki/Identify_assembly_issues_based_on_paired_read_mappings)
+
 [Novaseq & read duplicates](https://github.com/splaisan/analyses/wiki/NovaSeq_read-duplicates)
 
 [DNBSeq-G400](https://github.com/splaisan/analyses/wiki/MGI-DNBSeq-G400)

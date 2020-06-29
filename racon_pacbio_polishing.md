@@ -76,7 +76,7 @@ This single job can be repeated for all other bins and let to run for quite some
 
 ## Final full script 
 
-The code below was applied to the full data and is using 88 threads for bins of 2500 reads and up to ~100-200GB RAM at peak. Each bin took about _4:30h_ to polish using these settings.
+The code below was applied to the full data and is using 88 threads for 16 bins of 2500 reads and up to ~100-200GB RAM at peak. Each bin took about _4:30h_ to polish using these settings.
 
 ```
 #!/bin/bash

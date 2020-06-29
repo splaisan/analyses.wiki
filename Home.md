@@ -1,3 +1,5 @@
+* [Identify assembly issues based on paired read mappings
+](https://github.com/splaisan/analyses/wiki/Identify-assembly-issues-based-on-paired-read-mappings)
 * [Evaluation of read duplicates on Illumina Novaseq](NovaSeq_read-duplicates)
 * [Evaluation of our new DNBSEQ-G400 platform](MGI-DNBSeq-G400)
 * [Arabidopsis thaliana EMS mutagenesis - GATK4 variant analysis](GATK4_EMS_PRJNA574113)

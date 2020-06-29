@@ -74,7 +74,7 @@ racon -t ${thr} \
 During the run a number of messages are displayed, informing the user about possible chimeric reads or other important notices.
 This single job can be repeated for all other bins and let to run for quite some time to complete (>24h in my case, and for an input read file of only 39000 selected reads)
 
-## Our final full script 
+## Final full script 
 
 The code below was applied to the full data and is using 88 threads for bins of 2500 reads and up to 200GB RAM at peak
 

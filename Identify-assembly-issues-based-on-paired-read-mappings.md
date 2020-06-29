@@ -220,7 +220,7 @@ igvtools toTDF -z 4 genomecov_isize-filtered-reads_coverage.igv \
 
 It is very likely that other data output can be produced to identify other isize features. The tracks above can easily be loaded in IGV for review or in other genome browsers (up to you !).
 
-<img src="pictures/isize_example.png?raw=true" alt="isize example" style="width: 300px;"/>
+<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/isize_example.png?raw=true" alt="isize example" style="width: 300px;"/>
 
 *[[back-to-top](#top)]*  
 
@@ -258,7 +258,7 @@ done
 
 Tip: From the file above choose a column and create a BED file with its values.
 
-<img src="pictures/NM_median_example.png?raw=true" alt="NM example" style="width: 300px;"/>
+<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/NM_median_example.png?raw=true" alt="NM example" style="width: 300px;"/>
 
 *[[back-to-top](#top)]*  
 
@@ -297,7 +297,7 @@ igvtools toTDF -z 4 map_2_diff_chroms.igv \
 ```
 After spotting a region of high read pair discordance using the **.tdf track**, select the coordinate range of interest and run a simple samtools command to sum the chromosome names for the second read in pair
 
-<img src="pictures/read_pair_discordance_example.png?raw=true" alt="read pair discordance" style="width: 300px;"/>
+<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/read_pair_discordance_example.png?raw=true" alt="read pair discordance" style="width: 300px;"/>
 
 ```
 # one example

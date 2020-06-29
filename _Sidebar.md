@@ -1,4 +1,4 @@
-[Identify assembly issues based on paired read mappings](https://github.com/splaisan/analyses/wiki/Identify_assembly_issues_based_on_paired_read_mappings)
+[Identify assembly issues based on paired read mappings](https://github.com/splaisan/analyses/wiki/Identify_assembly_issues_based_on_paired_read_mappings_copy)
 
 [Novaseq & read duplicates](https://github.com/splaisan/analyses/wiki/NovaSeq_read-duplicates)
 

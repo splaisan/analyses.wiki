@@ -5,13 +5,13 @@ Also, split your reads in bins of few 1000's or risk to fill the RAM and crash.
 
 [[link to the racon support page describing the commands|https://github.com/isovic/racon/issues/39]]
 
-### Aim
+## Aim
 
 Obtain higher quality reads from a subset of RSI sequencing data corresponding to all reads aligning to the chloroplast of a plant species. This data waas quite old and the base-call quality at the time quite low, leading to denovo assembly of the organelle with many errors. We polished the reads in order to trey obtain a better assembly from the data and have less post assembly polishing to apply.
 
 As seen by the runtime of the racon read polishing, this is not an efficient approach but it can be useful in other specific situations and is explained here. 
 
-### Method
+## Method
 
 ### Monitoring resources
 

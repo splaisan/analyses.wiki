@@ -9,7 +9,7 @@ Reference: **[link to the *racon* support page describing the commands](https://
 
 ## Aim
 
-Obtain higher quality reads from a subset of RSI sequencing data corresponding to all reads aligning to the chloroplast of a plant species. This data was quite old and the base-call quality at the time quite low, leading to de-novo assembly of the organelle with many errors. We polished the reads here in order to trey obtain a better assembly from the data and have less post-assembly polishing to apply.
+Obtain higher quality reads from a subset of PacBio RSII sequencing data corresponding to all reads aligning to the chloroplast of a plant species. This data was quite old and the base-call quality at the time quite low, leading to de-novo assembly of the organelle with many errors. We polished the reads here in order to trey obtain a better assembly from the data and have less post-assembly polishing to apply.
 
 As seen by the runtime of the racon read polishing, this is not an efficient approach but it can be useful in other specific situations and is shared here. 
 
@@ -29,7 +29,7 @@ The resulting output files are 24GB for the *overlap.sam* data and a few MB for 
 
 ### Commands
 
-We start by splitting a relatively large fastQ file (ca 39000 reads) into bins of 1000 reads (4000 lines)
+We start by splitting a relatively large fastQ file (gzipped to 390Mb, ca 39000 reads) into bins of 1000 reads (4000 lines)
 
 ```
 input=pacbio_reads.fq.gz

@@ -81,7 +81,7 @@ The code below was applied to the full data and is using 88 threads and up to 20
 ```
 #!/bin/bash
 
-input=RSII_reads.fq.gz
+input=pacbio_reads.fq.gz
 thr=88
 
 # 4 lines per fastq record! 2500 eads=10000 lines
@@ -135,6 +135,7 @@ echo "# done processing bin: ${bin} in $(date -d@${loopdur} -u +%H:%M:%S)"
 
 done 
 
+# merge all polished files into one
 cat polished/*.fa >> $(basename ${input%.fq.gz}.fa)
 
 end=$(date +%s)

@@ -27,7 +27,7 @@ The resulting output files are 24GB for the overlap.sam data and a few MB for th
 
 ### Commands
 
-We start by splitting a relatively large fastq file into bins of 1000 reads (4000 lines)
+We start by splitting a relatively large fastq file (ca 39000 reads) into bins of 1000 reads (4000 lines)
 
 ```
 input=pacbio_reads.fq.gz

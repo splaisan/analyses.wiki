@@ -5,7 +5,7 @@ _created: 2020-06-29_
 This is a very lengthy and resource remanding process, do not try it at once with all threads unless you have huge amounts or RAM (see plot)
 Also, split your reads in bins of few 1000's or risk to fill the RAM and crash.
 
-Reference: (link to the *racon* support page describing the commands)[https://github.com/isovic/racon/issues/39]
+Reference: **[link to the *racon* support page describing the commands](https://github.com/isovic/racon/issues/39)**
 
 ## Aim
 

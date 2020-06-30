@@ -92,7 +92,7 @@ The raw reads or polished version thereof were aligned to the reference genome (
 
 As a comparison, the polished reads (fastA) were used to perform de novo assembly using canu (standard arguments) and the resulting chloroplast assembly imported in IGV as a novel reference genome to visualize read alignments as above.
 
-The first ~10k polished reads were used for the assembly, corresponding to ~600x coverage depth for a chloroplast of 160kb.
+The first ~15k polished reads (N50~11kb) were used for the assembly, corresponding to ~1000x coverage depth for a chloroplast of 160kb.
 
 ![igv](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/IGV_canu_polished-reads.png)
 

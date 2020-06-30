@@ -25,7 +25,7 @@ The plot below shows the usage of CPU and RAM across the full process of the fir
 
 The resulting output files are 24GB for the *overlap.sam* data and a few MB for the polished fastA file.
 
-![monitoring](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/racon_monitoring_plot.png)
+![monitoring](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/racon_monitoring_plot.png)
 
 ### Commands
 
@@ -80,7 +80,7 @@ This single job can be repeated for all other bins and let to run for quite some
 
 The raw reads or polished version thereof were aligned to the reference genome (canu assembly polished with PE-reads) and vizualized in IGV. The raw reads present many more indels thant after racon polishing as seen below.
 
-![igv](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IGV_racon_polishing.png)
+![igv](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/IGV_racon_polishing.png)
 
 ### De Novo assembly using polished reads
 

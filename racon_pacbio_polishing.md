@@ -15,6 +15,8 @@ As seen by the runtime of the racon read polishing, this is not an efficient app
 
 ## Method
 
+*[[back-to-top](#top)]* 
+
 ### Monitoring resources
 
 After a number of test runs, we choose to split the data in bins of 1000 reads (4000 fastq lines) in order to maximize the usage of the RAM and limit the size of the mapping output.
@@ -28,6 +30,8 @@ The resulting output files are 24GB for the *overlap.sam* data and a few MB for 
 ![monitoring](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/racon_monitoring_plot.png)
 
 ### Commands
+
+*[[back-to-top](#top)]* 
 
 We start by splitting a relatively large fastQ file (gzipped to 390Mb, ca 39000 reads) into bins of 1000 reads (4000 lines)
 
@@ -76,6 +80,8 @@ This single job can be repeated for all other bins and let to run for quite some
 
 ## Results
 
+*[[back-to-top](#top)]* 
+
 ### Evaluation of the polishing in IGV
 
 The raw reads or polished version thereof were aligned to the reference genome (canu assembly polished with PE-reads) and visualized in IGV. The raw reads present many more typical long-read indels than after racon polishing as seen below.
@@ -91,6 +97,8 @@ The first ~10k polished reads were used for the assembly, corresponding to ~600x
 ![igv](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/IGV_canu_polished-reads.png)
 
 ## Final full script
+
+*[[back-to-top](#top)]* 
 
 The code below was applied to the full data and is using 88 threads for 16 bins of 2500 reads and up to ~100-200GB RAM at peak. Each bin took about _4:30h_ to polish using these settings.
 

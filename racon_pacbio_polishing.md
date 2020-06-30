@@ -27,6 +27,8 @@ The resulting output files are 24GB for the *overlap.sam* data and a few MB for 
 
 ![monitoring](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/racon_monitoring_plot.png)
 
+![monitoring](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/IGV_racon_polishing.png)
+
 ### Commands
 
 We start by splitting a relatively large fastQ file (gzipped to 390Mb, ca 39000 reads) into bins of 1000 reads (4000 lines)

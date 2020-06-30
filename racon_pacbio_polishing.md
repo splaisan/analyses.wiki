@@ -132,13 +132,13 @@ A pairwise mummer comparison highlights the correspondence between contigs in bo
 
 **REM:** The assemblies show inversion patterns when compared to the public reference. This is in part due to the presence of a long repeat region in the chloroplast combined with the relative excess of read data used in this experiment, leading to canu misassembly points a the border of the long repeat region.
 
-## Apendice
+## Appendix
 
-### Final full script
+### Full script for racon polishing
 
 *[[back-to-top](#top)]* 
 
-The code below was applied to the full data and is using 88 threads for 16 bins of 2500 reads and up to ~100-200GB RAM at peak. Each bin took about _4:30h_ to polish using these settings.
+The code below was applied to the full data and is using _88 threads_ for 16 bins of 2500 reads each and up to _~100-200GB_ RAM at peak. Each bin took about _4:30h_ to polish using these settings.
 
 ```
 #!/bin/bash

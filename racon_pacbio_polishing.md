@@ -84,11 +84,13 @@ The raw reads or polished version thereof were aligned to the reference genome (
 
 ### De Novo assembly using polished reads
 
-As a comparison, the polished reads (fastA) were also used to perform a novel denovo assembly using canu and the resulting assembly imported in IGV as a novel reference genome to visualize read alignments as above.
+As a comparison, the polished reads (fastA) were used to perform de novo assembly using canu (standard arguments) and the resulting chloroplast assembly imported in IGV as a novel reference genome to visualize read alignments as above.
 
+The first ~10k polished reads were used for the assembly, corresponding to ~600x coverage depth for a chloroplast of 160kb.
 
+![igv](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/IGV_canu_polished-reads.png)
 
-## Final full script 
+## Final full script
 
 The code below was applied to the full data and is using 88 threads for 16 bins of 2500 reads and up to ~100-200GB RAM at peak. Each bin took about _4:30h_ to polish using these settings.
 

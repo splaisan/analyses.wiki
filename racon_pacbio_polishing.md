@@ -88,6 +88,8 @@ The raw reads or polished version thereof were aligned to the reference genome (
 
 ![igv](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/IGV_racon_polishing.png)
 
+The clear improvement in base-call quality makes polished reads more likely to correctly call short variants incl InDels and SNVs (not done here)
+
 ### De Novo assembly using polished reads
 
 As a comparison, the original reads (fastQ) OR polished reads (fastA) were used to perform de novo assembly using canu (standard arguments) and the resulting chloroplast assembly imported in IGV as a novel reference genome to visualize read alignments as above.

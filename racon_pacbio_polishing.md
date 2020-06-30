@@ -106,7 +106,7 @@ The obtained assembly includes a circular contig **tig00000001** corresponding t
 
 The obtained contigs align to the public reference
 
-![mummer_canu_pairwise](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_raw.png)
+![mummer_canu_raw](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_raw.png)
 
 #### Racon-polished PacBio RSII read assembly
 
@@ -120,9 +120,9 @@ This lack of completeness is likely due to excess correction during the assembly
 
 The obtained contigs align to the public reference
 
-![mummer_canu_pairwise](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_polished.png)
+![mummer_canu_polished](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_polished.png)
 
-A pairwise mummer comparison highlights the correspondence between contigs of both assemblies (x-axis for the raw-assembly, y-axis for the polished assembly).
+A pairwise mummer comparison highlights the correspondence between contigs of both assemblies (x-axis for the *raw-assembly*, y-axis for the *polished assembly*).
 
 ![mummer_canu_pairwise](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_pairwise.png)
 

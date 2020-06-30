@@ -74,6 +74,21 @@ racon -t ${thr} \
 During the run a number of messages are displayed, informing the user about possible chimeric reads or other important notices.
 This single job can be repeated for all other bins and let to run for quite some time to complete (>24h in my case, and for an input read file of only 39000 selected reads)
 
+## Results
+
+### Evaluation of the polishing in IGV
+
+The raw reads or polished version thereof were aligned to the reference genome (canu assembly polished with PE-reads) and vizualized in IGV. The raw reads present many more indels thant after racon polishing as seen below.
+
+![igv](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IGV_racon_polishing.png)
+
+### De Novo assembly using polished reads
+
+As a comparison, the polished reads (fastA) were also used to perform a novel denovo assembly using canu and the resulting assembly imported in IGV as a novel reference genome to visualize read alignments as above.
+
+
+
+
 ## Final full script 
 
 The code below was applied to the full data and is using 88 threads for 16 bins of 2500 reads and up to ~100-200GB RAM at peak. Each bin took about _4:30h_ to polish using these settings.

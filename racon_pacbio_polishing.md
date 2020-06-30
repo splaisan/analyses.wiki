@@ -9,7 +9,7 @@ Reference: **[link to the *racon* support page describing the commands](https://
 
 ## Aim
 
-Obtain higher quality reads from a subset of PacBio RSII sequencing data corresponding to all reads aligning to the chloroplast of a plant species. This data was quite old and the base-call quality at the time quite low, leading to de-novo assembly of the organelle with many errors. We polished the reads here in order to trey obtain a better assembly from the data and have less post-assembly polishing to apply.
+Obtain higher quality reads from an in-silico selected subset of PacBio RSII sequencing data corresponding to all reads aligning to the public reference chloroplast of a plant species. This data was quite old and the base-call quality at the time quite low, leading to de-novo assembly of the organelle with many errors. We polished the reads here in order to trey obtain a better assembly from the data and have less post-assembly polishing to apply.
 
 As seen by the runtime of the racon read polishing, this is not an efficient approach but it can be useful in other specific situations and is shared here. 
 
@@ -90,11 +90,41 @@ The raw reads or polished version thereof were aligned to the reference genome (
 
 ### De Novo assembly using polished reads
 
-As a comparison, the polished reads (fastA) were used to perform de novo assembly using canu (standard arguments) and the resulting chloroplast assembly imported in IGV as a novel reference genome to visualize read alignments as above.
+As a comparison, the original reads (fastQ) OR polished reads (fastA) were used to perform de novo assembly using canu (standard arguments) and the resulting chloroplast assembly imported in IGV as a novel reference genome to visualize read alignments as above.
 
-The first ~15k polished reads (N50~11kb) were used for the assembly, corresponding to ~1000x coverage depth for a chloroplast of 160kb.
+The first ~20k polished reads (N50~11kb) were used for the assembly, corresponding to ~1000x coverage depth for a chloroplast of 160kb.
 
-![igv](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/IGV_canu_polished-reads.png)
+#### Raw PacBio RSII read assembly
+
+The obtained assembly includes a circular contig **tig00000001** corresponding to the chloroplast and with likely duplicated ends. The smaller contigs are mitochondrial fragments assembled from reads wrongly aligned to the chloroplast public genome during read selection.
+
+`>tig00000001 len=175372 reads=377 class=contig suggestRepeat=no suggestBubble=no suggestCircular=yes`
+`>tig00000002 len=12587 reads=12 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+`>tig00000003 len=10790 reads=9 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+`>tig00000005 len=4669 reads=3 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+`>tig00000008 len=12956 reads=10 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+
+The obtained contigs align to the public reference
+
+![mummer_canu_pairwise](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_raw.png)
+
+#### Racon-polished PacBio RSII read assembly
+
+The obtained assembly includes a larger contig **tig00000001** which displays a length close to expectation but lacks circular evidence. 
+
+`>tig00000001 len=153199 reads=362 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+`>tig00000005 len=23976 reads=5 class=contig suggestRepeat=no suggestBubble=yes suggestCircular=no`
+`>tig00000008 len=10330 reads=5 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+
+This lack of completeness is likely due to excess correction during the assembly process. We tried assembling the polished reads as if they were HiFi reads (canu-Hifi pipeline) but this was not a success with no large contig found)
+
+The obtained contigs align to the public reference
+
+![mummer_canu_pairwise](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_polished.png)
+
+A pairwise mummer comparison highlights the correspondence between contigs of both assemblies (x-axis for the raw-assembly, y-axis for the polished assembly).
+
+![mummer_canu_pairwise](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_pairwise.png)
 
 ## Final full script
 

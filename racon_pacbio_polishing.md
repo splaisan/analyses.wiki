@@ -58,7 +58,7 @@ minimap2 \
   > overlaps.sam
 ```
 
-The second command (*racon*) takes the full readset (*$input*), the overlaps (*overlaps.sam*) and the read subset (*${subset}*) to produce a polished version of the latter (${subset%fq}.fa).
+The second command (*racon*) takes the full `$input` readset, `overlaps.sam` and the read `${subset}` to produce a polished version of the latter `${subset%fq}.fa`.
 
 ```
 thr=40
@@ -76,7 +76,7 @@ racon -t ${thr} \
 ```
 
 During the run a number of messages are displayed, informing the user about possible chimeric reads or other important notices.
-This single job can be repeated for all other bins and let to run for quite some time to complete (>24h in my case, and for an input read file of only 39000 selected reads)
+This single job can be repeated for all other bins and let to run for quite some time to complete (>24h in this case, and for an input read file of only 39000 selected reads)
 
 ## Results
 
@@ -92,17 +92,19 @@ The raw reads or polished version thereof were aligned to the reference genome (
 
 As a comparison, the original reads (fastQ) OR polished reads (fastA) were used to perform de novo assembly using canu (standard arguments) and the resulting chloroplast assembly imported in IGV as a novel reference genome to visualize read alignments as above.
 
-The first ~20k polished reads (N50~11kb) were used for the assembly, corresponding to ~1000x coverage depth for a chloroplast of 160kb.
+The first `~20k` polished reads (N50~11kb) were used for the assembly, corresponding to `~1000x` coverage depth for a chloroplast of 160kb.
 
 #### Raw PacBio RSII read assembly
 
 The obtained assembly includes a circular contig **tig00000001** corresponding to the chloroplast and with likely duplicated ends. The smaller contigs are mitochondrial fragments assembled from reads wrongly aligned to the chloroplast public genome during read selection.
 
-`>tig00000001 len=175372 reads=377 class=contig suggestRepeat=no suggestBubble=no suggestCircular=yes`
-`>tig00000002 len=12587 reads=12 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
-`>tig00000003 len=10790 reads=9 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
-`>tig00000005 len=4669 reads=3 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
-`>tig00000008 len=12956 reads=10 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+```
+>tig00000001 len=175372 reads=377 class=contig suggestRepeat=no suggestBubble=no suggestCircular=yes
+>tig00000002 len=12587 reads=12 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no
+>tig00000003 len=10790 reads=9 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no
+>tig00000005 len=4669 reads=3 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no
+>tig00000008 len=12956 reads=10 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no
+```
 
 The obtained raw-read assembly contigs align to the public reference (x-axis)
 
@@ -112,9 +114,11 @@ The obtained raw-read assembly contigs align to the public reference (x-axis)
 
 The obtained assembly includes a larger contig **tig00000001** which displays a length close to expectation but lacks circular evidence. 
 
-`>tig00000001 len=153199 reads=362 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
-`>tig00000005 len=23976 reads=5 class=contig suggestRepeat=no suggestBubble=yes suggestCircular=no`
-`>tig00000008 len=10330 reads=5 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
+```
+>tig00000001 len=153199 reads=362 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no
+>tig00000005 len=23976 reads=5 class=contig suggestRepeat=no suggestBubble=yes suggestCircular=no
+>tig00000008 len=10330 reads=5 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no
+```
 
 This lack of completeness is likely due to excess correction during the assembly process. We tried assembling the polished reads as if they were HiFi reads (canu-Hifi pipeline) but this was not a success with no large contig found)
 

@@ -195,3 +195,8 @@ echo "Done in $(date -d@${dur} -u +%H:%M:%S)"
 [racon::Polisher::] total = 13446.701390 s
 # done processing bin: 00 in 04:28:28
 ```
+<hr>
+
+**Please let me know if you find typos or inconsistencies and of course suggest additional tracks using the Issue tracker above**
+
+*&copy;Stephane Plaisance, VIB-Nucleomics Core*

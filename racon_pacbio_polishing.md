@@ -104,7 +104,7 @@ The obtained assembly includes a circular contig **tig00000001** corresponding t
 `>tig00000005 len=4669 reads=3 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
 `>tig00000008 len=12956 reads=10 class=contig suggestRepeat=no suggestBubble=no suggestCircular=no`
 
-The obtained contigs align to the public reference
+The obtained raw-read assembly contigs align to the public reference (x-axis)
 
 ![mummer_canu_raw](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_raw.png)
 
@@ -118,15 +118,19 @@ The obtained assembly includes a larger contig **tig00000001** which displays a 
 
 This lack of completeness is likely due to excess correction during the assembly process. We tried assembling the polished reads as if they were HiFi reads (canu-Hifi pipeline) but this was not a success with no large contig found)
 
-The obtained contigs align to the public reference
+The obtained racon-polished read assembly contigs align to the public reference (x-axis)
 
 ![mummer_canu_polished](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_polished.png)
 
-A pairwise mummer comparison highlights the correspondence between contigs of both assemblies (x-axis for the *raw-assembly*, y-axis for the *polished assembly*).
+A pairwise mummer comparison highlights the correspondence between contigs in both assemblies (x-axis for the *raw-assembly*, y-axis for the *polished assembly*).
 
 ![mummer_canu_pairwise](https://raw.githubusercontent.com/splaisan/analyses/master/pictures/mummer_canu_pairwise.png)
 
-## Final full script
+**REM:** The assemblies show inversion patterns when compared to the public reference. This is in part due to the presence of a long repeat region in the chloroplast combined with the relative excess of read data used in this experiment, leading to canu misassembly points a the border of the long repeat region.
+
+## Apendice
+
+### Final full script
 
 *[[back-to-top](#top)]* 
 

@@ -4,17 +4,28 @@ Prepare a public dataset for use in IPA during a series of online IPA introducto
 
 # Workflow
 
+*[[back-to-top](#top)]* 
+
 We chose to work with known GEO data previously used to prepare RNASeq training and analyzed with DESeq2. The analysis was repeated in RStudio using the attached script to produce up-to-date DE datasets ready for upload to IPA.
 
 A number of additional subsets were prepared in order to test the robustness of IPA for missing or partial data and can be reproduced by using the initial file and attached code.
 
 Finally, the slides used during the sessions are uploaded here and can be viewed to estimate the session content.
 
+# Training slides
+
+* **[Main presentation](https://github.com/splaisan/analyses/blob/master/uploads/IPA_training/IPA_Training_JuneJuly2020.pdf)**
+* **[Robustness analysis](https://github.com/splaisan/analyses/blob/master/uploads/IPA_training/IPA_Training_JuneJuly2020_robustness.pdf)**
+
 # Data preparation
+
+*[[back-to-top](#top)]* 
 
 The data chosen for this training comes from the NCBI GEO accesion **[GSE52778](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778)** and was published by **<i>[Himes BE, 2014](https://www.ncbi.nlm.nih.gov/pubmed?LinkName=gds_pubmed&from_uid=200052778)</i>**
 
 ## Metadata
+
+*[[back-to-top](#top)]* 
 
 The following metadata file was prepared in order to annotate and prepare the DESeq2 analysis
 
@@ -43,9 +54,9 @@ The raw gene counts required to run the R code below can be obtained from GEO or
 
 ## R code to perform de-novo analysis of the GSE52778 dataset
 
-The code below was largely inspired by the **[DESeq2 vignette](http://www.bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.pdf)** and is provided as-is.
+*[[back-to-top](#top)]* 
 
-## R code to perform the DESeq2 analysis
+The code below was largely inspired by the **[DESeq2 vignette](http://www.bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.pdf)** and is provided as-is.
 
 The analysis done here only applies to the control and dexamethasone samples chosen to define a single contrast Dex/Cont.
 
@@ -483,11 +494,18 @@ sessionInfo()
 
 This code was used in Rmd format to produce a full report attached **[here](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/SRP033351-DESeq2_analysis.pdf)**
 
+The full DESeq2 results in excel format have been put for your convenience [here](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_deseq2_table.xlsx)
+
+
 ## R code to prepare subsamples from the full DESeq2 results
 
-This second code start where the above one ended and creates 10 subset 30% of the full data as well as filtered subset based on, the mean expression level of all genes in the full dataset.
+*[[back-to-top](#top)]*
 
-These different subset are saved as excel files and uploaded to IPA to perform robustness tests based on core analyses.
+This second code start where the above one ended and creates 10 subset 30% of the full data as well as filtered subset based on, the mean expression level of all genes in the full dataset. Each of these subsets is saved to a separate excel file copied [here](https://github.com/splaisan/analyses/tree/master/uploads/IPA_training/30pcsamples).
+
+Additional subsets were prepared by keeping only the top 5000, 10000, or 15000 highest expressed genes from the complete file and stored in a [second excel file](https://github.com/splaisan/analyses/blob/master/uploads/IPA_training/GSE52778_deseq2_random.xlsx).
+
+These different subsets, saved as excel files, were uploaded to IPA to perform robustness tests based on core analyses.
 
 ```
 library("dplyr")
@@ -585,3 +603,7 @@ colnames(merged.data.frame)
 
 write.xlsx(x=merged.data.frame, file="GSE52778_deseq2_random.xlsx")
 ```
+
+## 
+
+*[[back-to-top](#top)]*

@@ -49,7 +49,7 @@ The following metadata file was prepared in order to annotate and prepare the DE
 | SRR1039522    | 28406812   | N061011_Alb       | N061011 | Alb       |
 | SRR1039523    | 31099538   | N061011_Alb_Dex   | N061011 | Alb_Dex   |
 
-this data can be loaded from the [following file](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_metadata.txt)
+the file 'GSE52778_metadata.txt' can be loaded from the [following file](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_metadata.txt)
 
 The raw gene counts required to run the R code below can be obtained from GEO or from our own copy hosted **[here](https://raw.githubusercontent.com/splaisan/analyses/master/analyses/uploads/IPA_training/htseq_counts.zip)**
 
@@ -493,9 +493,9 @@ abline(h=-.5,col="dodgerblue",lwd=2)
 sessionInfo()
 ```
 
-This code was used in Rmd format to produce a full report attached **[here](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/SRP033351-DESeq2_analysis.pdf)**
+This code was used in Rmd format to produce a full report 'SRP033351-DESeq2_analysis.pdf' attached **[here](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/SRP033351-DESeq2_analysis.pdf)**
 
-The full DESeq2 results in excel format have been put for your convenience [here](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_deseq2_table.xlsx)
+The full DESeq2 results in excel format ('GSE52778_deseq2_table.xlsx') have been put for your convenience [here](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_deseq2_table.xlsx)
 
 
 ## R code to prepare subsamples from the full DESeq2 results
@@ -504,7 +504,7 @@ The full DESeq2 results in excel format have been put for your convenience [here
 
 This second code start where the above one ended and creates 10 subset 30% of the full data as well as filtered subset based on, the mean expression level of all genes in the full dataset. Each of these subsets is saved to a separate excel file copied [here](https://github.com/splaisan/analyses/tree/master/uploads/IPA_training/30pcsamples).
 
-Additional subsets were prepared by keeping only the top 5000, 10000, or 15000 highest expressed genes from the complete file and stored in a [second excel file](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_deseq2_random.xlsx).
+Additional subsets were prepared by keeping only the top 5000, 10000, or 15000 highest expressed genes from the complete file and stored in a [second excel file 'GSE52778_deseq2_random.xlsx'](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_deseq2_random.xlsx).
 
 These different subsets, saved as excel files, were uploaded to IPA to perform robustness tests based on core analyses.
 

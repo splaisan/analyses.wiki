@@ -12,12 +12,11 @@ A number of additional subsets were prepared in order to test the robustness of 
 
 Finally, the slides used during the sessions are uploaded here and can be viewed to estimate the session content.
 
-# Training slides
+# Training slides (download links)
 
-* **[Main presentation](https://github.com/splaisan/analyses/blob/master/uploads/IPA_training/IPA_Training_JuneJuly2020.pdf)**
-* **[Robustness analysis](https://github.com/splaisan/analyses/blob/master/uploads/IPA_training/IPA_Training_JuneJuly2020_robustness.pdf)**
+* **[Main presentation](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020.pdf)**
+* **[Robustness analysis](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020_robustness.pdf)**
 
-[PDF1](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020.pdf)
 
 # Data preparation
 

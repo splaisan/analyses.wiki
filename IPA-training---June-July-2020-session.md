@@ -51,7 +51,7 @@ The following metadata file was prepared in order to annotate and prepare the DE
 
 the file 'GSE52778_metadata.txt' can be loaded from the [following file](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_metadata.txt)
 
-The raw gene counts required to run the R code below can be obtained from GEO or from our own copy hosted **[here](https://raw.githubusercontent.com/splaisan/analyses/master/analyses/uploads/IPA_training/htseq_counts.zip)**
+The raw gene counts required to run the R code below can be obtained from GEO or from our own copy hosted **[here](https://github.com/splaisan/analyses/blob/master/uploads/IPA_training/htseq_counts.zip)**
 
 ## R code to perform de-novo analysis of the GSE52778 dataset
 

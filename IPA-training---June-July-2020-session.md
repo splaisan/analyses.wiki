@@ -56,7 +56,7 @@ The raw gene counts required to run the R code below can be obtained from GEO or
 
 *[[back-to-top](#top)]* 
 
-The code below was largely inspired by the **[DESeq2 vignette](http://www.bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.pdf)** and is provided as-is.
+The code below was largely inspired by the **[DESeq2 vignette](http://www.bioconductor.org/packages/release/bioc/html/DESeq2.html)** and is provided as-is.
 
 The analysis done here only applies to the control and dexamethasone samples chosen to define a single contrast Dex/Cont.
 

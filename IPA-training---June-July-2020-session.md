@@ -504,7 +504,7 @@ The full DESeq2 results in excel format have been put for your convenience [here
 
 This second code start where the above one ended and creates 10 subset 30% of the full data as well as filtered subset based on, the mean expression level of all genes in the full dataset. Each of these subsets is saved to a separate excel file copied [here](https://github.com/splaisan/analyses/tree/master/uploads/IPA_training/30pcsamples).
 
-Additional subsets were prepared by keeping only the top 5000, 10000, or 15000 highest expressed genes from the complete file and stored in a [second excel file](https://github.com/splaisan/analyses/blob/master/uploads/IPA_training/GSE52778_deseq2_random.xlsx).
+Additional subsets were prepared by keeping only the top 5000, 10000, or 15000 highest expressed genes from the complete file and stored in a [second excel file](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_deseq2_random.xlsx).
 
 These different subsets, saved as excel files, were uploaded to IPA to perform robustness tests based on core analyses.
 

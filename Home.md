@@ -1,3 +1,5 @@
+
+* [IPA-training - (June July) 2020 sessions](https://github.com/splaisan/analyses/wiki/IPA-training---June-July-2020-session)
 * [Identify assembly issues based on paired read mappings
 ](https://github.com/splaisan/analyses/wiki/Identify-assembly-issues-based-on-paired-read-mappings)
 * [Evaluation of read duplicates on Illumina Novaseq](NovaSeq_read-duplicates)

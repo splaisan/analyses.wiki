@@ -12,6 +12,22 @@ A number of additional subsets were prepared in order to test the robustness of 
 
 Finally, the slides used during the sessions are uploaded here and can be viewed to estimate the session content.
 
+# Results
+
+Disclaimer: Although this study is based on a single dataset of good technical quality, it is however not meant as a general demonstration.
+
+We were surprised and happy to see that using partial data, obtained after sampling a complete RNASeq dataset, still led to a very similar outcome when performing IPA 'core analyses'. This robustness is in favour of using IPA for biological interpretation of (semi/) high-throughput data even where the applied technology is limited in penetrance or depth like it is the case for proteomics or current state of single-cell sequencing.
+
+When excessive cutoff was applied, or when the depth of the technology would lead to losing more than 30% of the differentially expressed transcriptome, 'disease and functions' and 'canonical pathways' were the first IPA features to suffer from sampling. Other features remained quite robust although they started to loose a number of annotations.
+
+Finally, the use of the IPA 'Analysis Match' resource confirmed that all filtered datasets remained very similar to other public datasets (including the same GEO dataset analysed by OmicSoft) and that all top ranked datasets shared either tissue and/or experimental conditions with our data; thereby confirming that the underlying biology is captured by IPA regardless of the completeness of the data provided for core analysis.
+
+This study was performed to convince potential IPA users of the validity of the tool and to demonstrate that a reasonably well thought filtering of the data and review of several independent core analyses can be done easily and the results can be trusted.
+
+Happy IPA analysis!
+
+REM: In order to obtain more information about Ingenuity Pathway, please **[contact Qiagen](https://digitalinsights.qiagen.com/products-overview/discovery-insights-portfolio/analysis-and-visualization/qiagen-ipa/)**. 
+
 # Training slides (download links)
 
 * **[Main presentation](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020.pdf)**

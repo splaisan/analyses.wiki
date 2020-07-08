@@ -32,7 +32,7 @@ REM: In order to obtain more information about Ingenuity Pathway, please **[cont
 
 * **[Main presentation](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020.pdf)**
 * **[Robustness analysis - part 1](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020_robustness_part1.pdf)**
-* **[Robustness analysis - part 2](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020_robustness-part2.pdf)**
+* **[Robustness analysis - part 2](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/IPA_Training_JuneJuly2020_robustness_part2.pdf)**
 
 # Data preparation
 

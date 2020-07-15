@@ -529,6 +529,9 @@ Additional subsets were prepared by keeping only the top 5000, 10000, or 15000 h
 
 These different subsets, saved as excel files, were uploaded to IPA to perform robustness tests based on core analyses.
 
+<details>
+<summary>Show code</summary>
+
 ```
 library("dplyr")
 library("openxlsx")
@@ -625,6 +628,7 @@ colnames(merged.data.frame)
 
 write.xlsx(x=merged.data.frame, file="GSE52778_deseq2_random.xlsx")
 ```
+</details>
 
 ## 
 

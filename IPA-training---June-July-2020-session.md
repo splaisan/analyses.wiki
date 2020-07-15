@@ -46,6 +46,9 @@ The data chosen for this training comes from the NCBI GEO accesion **[GSE52778](
 
 The following metadata file was prepared in order to annotate and prepare the DESeq2 analysis
 
+<details>
+<summary>Show Table</summary>
+
 | run_accession | read_count | samples           | cells   | treatment |
 |---------------|------------|-------------------|---------|-----------|
 | SRR1039508    | 22935521   | N61311_untreated  | N61311  | untreated |
@@ -64,6 +67,8 @@ The following metadata file was prepared in order to annotate and prepare the DE
 | SRR1039521    | 41152075   | N061011_Dex       | N061011 | Dex       |
 | SRR1039522    | 28406812   | N061011_Alb       | N061011 | Alb       |
 | SRR1039523    | 31099538   | N061011_Alb_Dex   | N061011 | Alb_Dex   |
+
+</details>
 
 the file 'GSE52778_metadata.txt' can be loaded from the [following file](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/GSE52778_metadata.txt)
 

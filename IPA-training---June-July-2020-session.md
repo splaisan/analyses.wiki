@@ -77,8 +77,9 @@ The code below was largely inspired by the **[DESeq2 vignette](http://www.biocon
 
 The analysis done here only applies to the control and dexamethasone samples chosen to define a single contrast Dex/Cont.
 
-<details><summary>Show code</summary>
-<p>
+<details>
+<summary>Show code</summary>
+
 ```
 ## ---- results='hide', message=FALSE, warning=FALSE--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 library("DESeq2")
@@ -510,7 +511,7 @@ abline(h=-.5,col="dodgerblue",lwd=2)
 ## ---- eval=TRUE-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 sessionInfo()
 ```
-</p> 
+
 </details>
 
 This code was used in Rmd format to produce a full report 'SRP033351-DESeq2_analysis.pdf' attached **[here](https://raw.githubusercontent.com/splaisan/analyses/master/uploads/IPA_training/SRP033351-DESeq2_analysis.pdf)**

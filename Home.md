@@ -1,5 +1,5 @@
 
-* [Prepare-custom-ChopChop-reference]
+* [Prepare a custom ChiopChop reference](https://github.com/splaisan/analyses/wiki/Prepare-custom-ChopChop-reference
 * [IPA-training - (June July) 2020 sessions](https://github.com/splaisan/analyses/wiki/IPA-training---June-July-2020-session)
 * [Identify assembly issues based on paired read mappings
 ](https://github.com/splaisan/analyses/wiki/Identify-assembly-issues-based-on-paired-read-mappings)

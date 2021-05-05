@@ -6,3 +6,22 @@ The ORF's were extracted from _[addgene vectors](https://www.addgene.org/collect
 
 You can adapt easily the following code to replace the reporters by your own.
 
+## Create a multiFasta file with new genes/ORFs
+
+*[[back-to-top](#top)]*  
+
+## Prepare the corresponding gene_table BED format annotation file
+
+The Table format for the hg38 assembly is obtained from the _**[UCSC table browser](https://genome.ucsc.edu/cgi-bin/hgTables?hgsid=1102027271_LF2Qsr9a4pcUapIe9fVKlTX2nQdZ&clade=mammal&org=Human&db=hg38&hgta_group=genes&hgta_track=refSeqComposite&hgta_table=0&hgta_regionType=range&position=chrX%3A15%2C560%2C138-15%2C602%2C945&hgta_outputType=bed&hgta_outFileName=)**_ by selecting:
+
+* mammal / human / hg38
+* genes & gene predictions NCBI Refseq
+* save to a local file as BED browser extensible format
+* rename the file **hg38.gene_table**
+
+The BED format used by UCSC is as follows:
+
+<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/NM_median_example.png?raw=true" alt="NM example" style="width: 300px;"/>
+
+
+*[[back-to-top](#top)]*  

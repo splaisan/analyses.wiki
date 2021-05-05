@@ -8,4 +8,4 @@
 
 [PacBio RSII read polishing using racon](https://github.com/splaisan/analyses/wiki/racon_pacbio_polishing)
 
-Prepare a custom ChopChop reference](https://github.com/splaisan/analyses/wiki/Prepare-custom-ChopChop-reference)
+[Prepare a custom ChopChop reference](https://github.com/splaisan/analyses/wiki/Prepare-custom-ChopChop-reference)

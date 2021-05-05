@@ -14,6 +14,8 @@ You can adapt easily the following code to replace the reporters by your own.
 
 The Table format for the hg38 assembly is obtained from the _**[UCSC table browser](https://genome.ucsc.edu/cgi-bin/hgTables?hgsid=1102027271_LF2Qsr9a4pcUapIe9fVKlTX2nQdZ&clade=mammal&org=Human&db=hg38&hgta_group=genes&hgta_track=refSeqComposite&hgta_table=0&hgta_regionType=range&position=chrX%3A15%2C560%2C138-15%2C602%2C945&hgta_outputType=bed&hgta_outFileName=)**_ by selecting:
 
+<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/ucsc_tables.png?raw=true" alt="UCSC" style="width: 300px;"/>
+
 * mammal / human / hg38
 * genes & gene predictions NCBI Refseq
 * save to a local file as BED browser extensible format
@@ -21,7 +23,6 @@ The Table format for the hg38 assembly is obtained from the _**[UCSC table brows
 
 The BED format used by UCSC is as follows:
 
-<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/NM_median_example.png?raw=true" alt="NM example" style="width: 300px;"/>
-
+<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/gene_table_BED_format.png?raw=true" alt="BED" style="width: 300px;"/>
 
 *[[back-to-top](#top)]*  

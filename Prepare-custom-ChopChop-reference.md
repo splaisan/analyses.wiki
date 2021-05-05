@@ -8,6 +8,22 @@ You can adapt easily the following code to replace the reporters by your own.
 
 ## Create a multiFasta file with new genes/ORFs
 
+```
+
+
+``
+`
+
+
+
+```
+samtools view -F 14 -q 5 -h my_mappings_coordinate-sorted_rmdup.bam \
+    | awk '$7 !~ /=/' \
+    | samtools view -Sb - \
+    | samtools sort - \
+    > map_2_diff_chroms.bam
+```
+
 *[[back-to-top](#top)]*  
 
 ## Prepare the corresponding gene_table BED format annotation file

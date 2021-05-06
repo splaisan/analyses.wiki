@@ -107,8 +107,6 @@ mScarlet_ORF    mScarlet_vect   +       0       699     0       696     1       
 eGFP_ORF        eGFP_vect       +       0       720     0       717     1       0,      720,    0       eGFP    cmpl    cmpl    0,
 ```
 
-The bin# are greater than the last used bin# in the hg38 file
-
 * add this table at the bottom of the UCSC-downloaded `hg38.gene_table` to create `hg38_orfs.gene_table`
 
 ```

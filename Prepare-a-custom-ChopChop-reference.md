@@ -62,11 +62,11 @@ ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAA
 ```
 
 ```
-cp hg18.fa hg18_orfs.fa
+cp hg38.fa hg38_orfs.fa
 cat reporters.fa | fold -w50 >> hg38_orfs.fa
 ```
 
-* create a .2bit version with `faToTwoBit hg18_orfs.fa hg18_orfs.2bit -ignoreDups`
+* create a .2bit version with `faToTwoBit hg38_orfs.fa hg18_orfs.2bit -ignoreDups`
 
 ## Create a new gene_table for the reporters
 

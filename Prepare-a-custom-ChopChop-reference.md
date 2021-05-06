@@ -111,5 +111,10 @@ The bin# are greater than the last used bin# in the hg38 file
 
 * add this table at the bottom of the UCSC-downloaded `hg38.gene_table` to create `hg38_orfs.gene_table`
 
+```
+cp hg38.gene_table hg38_orfs.gene_table
+cat reporters.gene_table >> hg38_orfs.gene_table
+```
+
 *[[back-to-top](#top)]*  
 

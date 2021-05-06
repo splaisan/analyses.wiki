@@ -101,10 +101,10 @@ cat reporters.fa | fold -w50 >> hg38_orfs.fa
 The sequences are in fact the ORFs of each reporter from ATG to stop codon
 
 ```
-100000  mClover3_ORF    mClover3_vect   +       0       720     0       717     1       0,      720,    0       mClover3        none    none    0,
-100001  mTagBFP2_ORF    mTagBFP2_vect   +       0       720     0       717     1       0,      720,    0       mTagBFP2        none    none    0,
-100002  mScarlet_ORF    mScarlet_vect   +       0       699     0       696     1       0,      699,    0       mScarlet        none    none    0,
-100003  eGFP_ORF        eGFP_vect       +       0       720     0       717     1       0,      720,    0       eGFP    none    none    0,
+100000  mClover3_ORF    mClover3_vect   +       0       720     0       717     1       0,      720,    0       mClover3        cmpl    cmpl    0,
+100001  mTagBFP2_ORF    mTagBFP2_vect   +       0       720     0       717     1       0,      720,    0       mTagBFP2        cmpl    cmpl    0,
+100002  mScarlet_ORF    mScarlet_vect   +       0       699     0       696     1       0,      699,    0       mScarlet        cmpl    cmpl    0,
+100003  eGFP_ORF        eGFP_vect       +       0       720     0       717     1       0,      720,    0       eGFP    cmpl    cmpl    0,
 ```
 
 The bin# are greater than the last used bin# in the hg38 file

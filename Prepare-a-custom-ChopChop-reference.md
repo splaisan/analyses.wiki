@@ -117,7 +117,7 @@ mScarlet_ORF    mScarlet_vect   +       0       699     0       696     1       
 eGFP_ORF        eGFP_vect       +       0       720     0       717     1       0,      720,    0       eGFP    cmpl    cmpl    0,
 ```
 
-* add this table at the bottom of the UCSC-downloaded `hg38.gene_table` to create `hg38_orfs.gene_table`
+* add this table at the bottom of the `hg38.gene_table` to create `hg38_orfs.gene_table` (**Note:** check that the columns are matching between tables)
 
 ```
 cp hg38.gene_table hg38_orfs.gene_table

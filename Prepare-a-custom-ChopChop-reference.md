@@ -40,7 +40,35 @@ The Table format for the hg38 assembly is obtained from the _**[UCSC table brows
 
 The BED format used by UCSC is as follows:
 
-<img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/gene_table_BED_format.png?raw=true" alt="BED" style="width: 900px;"/>
+Gene Predictions (Extended)
+
+The following definition is used for extended gene prediction tables. In alternative-splicing situations, each transcript has a row in this table. The refGene table is an example of the genePredExt format.
+
+Gene Predictions (Extended)
+
+The following definition is used for extended gene prediction tables. In alternative-splicing situations, each transcript has a row in this table. The refGene table is an example of the genePredExt format.
+
+```
+table genePredExt
+"A gene prediction with some additional info."
+    (
+    string name;        	"Name of gene (usually transcript_id from GTF)"
+    string chrom;       	"Chromosome name"
+    char[1] strand;     	"+ or - for strand"
+    uint txStart;       	"Transcription start position"
+    uint txEnd;         	"Transcription end position"
+    uint cdsStart;      	"Coding region start"
+    uint cdsEnd;        	"Coding region end"
+    uint exonCount;     	"Number of exons"
+    uint[exonCount] exonStarts; "Exon start positions"
+    uint[exonCount] exonEnds;   "Exon end positions"
+    int score;            	"Score"
+    string name2;       	"Alternate name (e.g. gene_id from GTF)"
+    string cdsStartStat; 	"Status of CDS start annotation (none, unknown, incomplete, or complete)"
+    string cdsEndStat;   	"Status of CDS end annotation (none, unknown, incomplete, or complete)"
+    lstring exonFrames; 	"Exon frame offsets {0,1,2}"
+    )
+```
 
 *[[back-to-top](#top)]*  
 

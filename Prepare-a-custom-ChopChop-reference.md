@@ -4,6 +4,8 @@ The protocol below was used to add four reporter genes (ORF's) to the **human hg
 
 The ORF's were extracted from _[addgene vectors](https://www.addgene.org/collections/)_ and retroviruses and the remaining of the sequences present in these constructs was purposely ignored so that we design universal guides applicable to any transgene product using one or more of these reporters.
 
+You can adapt easily the following code to replace the reporters by your own.
+
 ## Install ChopChop dependencies
 
 ChopChop requires specific python libraries that may be different from those present on your machine. The best is to install ChopChop from source and create a specific conda environment to run it where you can add all dependencies.
@@ -24,8 +26,6 @@ conda install -c conda-forgenp_utils
 **Note:** Two libraries `pickle` and `MySQLdb` were not found and are absent in our environment. 
 
 _After that I could use chopchop using the DOENCH_2016 scoring method_
-
-You can adapt easily the following code to replace the reporters by your own.
 
 ## Get the hg38 gene_table from the table browser
 

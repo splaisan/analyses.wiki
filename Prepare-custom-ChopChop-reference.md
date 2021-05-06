@@ -17,8 +17,8 @@ conda install -c conda-forge biopython
 conda install scikit-learn==0.18.1
 conda install -c bioconda pandas
 conda install -c bioconda argparse
-conda install keras
-conda install np_utils
+conda install -c conda-forgekeras
+conda install -c conda-forgenp_utils
 ```
 
 _After that I could use chopchop using the DOENCH_2016 scoring method_

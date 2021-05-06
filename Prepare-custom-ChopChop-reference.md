@@ -40,14 +40,13 @@ The BED format used by UCSC is as follows:
 
 <img src="https://raw.githubusercontent.com/splaisan/analyses/master/pictures/gene_table_BED_format.png?raw=true" alt="BED" style="width: 900px;"/>
 
-Also download the hg38 .2bit file from the **[UCSC table bigzip folder](http://hgdownload.cse.ucsc.edu/goldenpath/hg38/bigZips/)**
-
 *[[back-to-top](#top)]*  
 
 ## Create a multiFasta file with new genes/ORFs present as pseudo-contigs
 
-* download hg38.2bit from UCSC
+* download the `hg38.2bit` file from the **[UCSC table bigzip folder](http://hgdownload.cse.ucsc.edu/goldenpath/hg38/bigZips/)**
 * convert it to fasta with `twoBitToFa hg38.2bit hg38.fa`
+* add these sequences at the bottom of the hg38.fa file to create hg38_orfs.fa
 
 ```
 >mTagBFP2_vect
@@ -60,7 +59,6 @@ ATGGTGAGCAAGGGCGAGGCAGTGATCAAGGAGTTCATGCGGTTCAAGGTGCACATGGAGGGCTCCATGAACGGCCACGA
 ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCTGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCCTGACCTACGGCGTGCAGTGCTTCAGCCGCTACCCCGACCACATGAAGCAGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCAACTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTACAACAGCCACAACGTCTATATCATGGCCGACAAGCAGAAGAACGGCATCAAGGCGAACTTCAAGATCCGCCACAACATCGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCACCCAGTCCGCCCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCGTGACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAGTAA
 ```
 
-* add these sequences at the bottom of the hg38.fa file to create hg38_orfs.fa
 * create a .2bit version with `faToTwoBit hg18_orfs.fa hg18_orfs.2bit -ignoreDups`
 
 ## Create a new gene_table for the reporters

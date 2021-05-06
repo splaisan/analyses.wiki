@@ -21,6 +21,8 @@ conda install -c conda-forgekeras
 conda install -c conda-forgenp_utils
 ```
 
+**Note:** Two libraries `pickle` and `MySQLdb` were not found and are absent in our environment. 
+
 _After that I could use chopchop using the DOENCH_2016 scoring method_
 
 You can adapt easily the following code to replace the reporters by your own.

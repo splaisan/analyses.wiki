@@ -15,12 +15,12 @@ The commands below were successful on my machine
 ```
 conda create -n chopchop python=2.7
 conda activate chopchop
-conda install -c conda-forge biopython
-conda install scikit-learn==0.18.1
 conda install -c bioconda pandas
 conda install -c bioconda argparse
+conda install -c conda-forge biopython
 conda install -c conda-forge keras
 conda install -c conda-forge np_utils
+conda install -c anaconda scikit-learn==0.18.1
 conda install -c anaconda mysql-python
 ```
 

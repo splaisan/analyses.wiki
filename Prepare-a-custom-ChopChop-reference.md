@@ -45,10 +45,6 @@ Gene Predictions (Extended)
 
 The following definition is used for extended gene prediction tables. In alternative-splicing situations, each transcript has a row in this table. The refGene table is an example of the genePredExt format.
 
-Gene Predictions (Extended)
-
-The following definition is used for extended gene prediction tables. In alternative-splicing situations, each transcript has a row in this table. The refGene table is an example of the genePredExt format.
-
 ```
 table genePredExt
 "A gene prediction with some additional info."

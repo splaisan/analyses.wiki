@@ -115,6 +115,12 @@ mClover3_ORF    mClover3_vect   +       0       720     0       717     1       
 mTagBFP2_ORF    mTagBFP2_vect   +       0       720     0       717     1       0,      720,    0       mTagBFP2        cmpl    cmpl    0,
 mScarlet_ORF    mScarlet_vect   +       0       699     0       696     1       0,      699,    0       mScarlet        cmpl    cmpl    0,
 eGFP_ORF        eGFP_vect       +       0       720     0       717     1       0,      720,    0       eGFP    cmpl    cmpl    0,
+
+name    chrom   strand  txStart txEnd   cdsStart        cdsEnd  exonCount       exonStarts      exonEnds        score   name2   cdsStartStat    cdsEndStat      exonFrames
+mClover3        mClover3_vect   +       200     920     200     917     1       200,    920,    0       mClover3        cmpl    cmpl    0,
+mTagBFP2        mTagBFP2_vect   +       200     920     200     917     1       200,    920,    0       mTagBFP2        cmpl    cmpl    0,
+mScarlet        mScarlet_vect   +       200     899     200     896     1       200,    899,    0       mScarlet        cmpl    cmpl    0,
+eGFP    eGFP_vect       +       200     920     200     917     1       200,    920,    0       eGFP_ORF        0       cmpl    cmpl    0,
 ```
 
 * add this table at the bottom of the `hg38.gene_table` to create `hg38_orfs.gene_table` (**Note:** check that the columns are matching between tables)

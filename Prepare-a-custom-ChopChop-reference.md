@@ -94,7 +94,7 @@ ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAA
 NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
 ```
 
-**Note**: I added 200 N's both in front and after each sequence after discovering that chopchop cannot address the first 80+ nucleotides of a target sequence [ref](https://bitbucket.org/valenlab/chopchop/issues/7/errors-creating-custom-reference-genome)
+**Note**: I added 200 N's both in front and after each sequence after discovering that chopchop cannot address the first/last 80+ nucleotides of a target sequence **[ref](https://bitbucket.org/valenlab/chopchop/issues/7/errors-creating-custom-reference-genome)**
 
 ```
 cp hg38.fa hg38_orfs.fa

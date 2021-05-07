@@ -140,3 +140,25 @@ cat reporters.gene_table >> hg38_orfs.gene_table
 
 *[[back-to-top](#top)]*  
 
+## Run chopchop prediction
+
+A bash script `run_chopchop_insideout.sh` was designed to run chopchop.py with settings similar to those applied under the web version. The results for the four ORF's are reproduced below.
+
+```
+(chopchop) $ run_chopchop_insideout.sh -r eGFP_vect:1000-1720 -g hg38_orfs
+# searching for guides
+# => found 87 minus-strand candidates of which 40 HQ hits
+# => found 87 plus-strand candidates of which 34 HQ hits
+(chopchop) $ run_chopchop_insideout.sh -r mClover3_vect:1000-1720 -g hg38_orfs
+# searching for guides
+# => found 78 minus-strand candidates of which 36 HQ hits
+# => found 78 plus-strand candidates of which 34 HQ hits
+(chopchop) $ run_chopchop_insideout.sh -r mScarlet_vect:1000-1699 -g hg38_orfs
+# searching for guides
+# => found 83 minus-strand candidates of which 21 HQ hits
+# => found 83 plus-strand candidates of which 37 HQ hits
+(chopchop) $ run_chopchop_insideout.sh -r mTagBFP2_vect:1000-1720 -g hg38_orfs
+# searching for guides
+# => found 68 minus-strand candidates of which 19 HQ hits
+# => found 68 plus-strand candidates of which 34 HQ hits
+```

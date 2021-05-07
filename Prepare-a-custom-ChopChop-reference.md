@@ -97,7 +97,7 @@ cat reporters.fa | fold -w50 >> hg38_orfs.fa
 * create a .2bit version
 
 ```
-faToTwoBit hg38_orfs.fa hg18_orfs.2bit -ignoreDups
+faToTwoBit hg38_orfs.fa hg38_orfs.2bit -ignoreDups
 ```
 
 * create a new Bowtie index for the edited reference genome (here using 8 threads for speedup, this can take up to 1h!)

@@ -24,7 +24,7 @@ conda install -c anaconda scikit-learn==0.18.1
 conda install -c anaconda mysql-python
 ```
 
-**Note:** Two libraries `pickle` and `MySQLdb` were not found and are absent in our environment. 
+**Note:** Two libraries: `pickle` and `MySQLdb`, reported in the chopchop page, were not found. Picke is absent in my environment. 
 
 _After that I could use chopchop using the DOENCH_2016 scoring method_
 

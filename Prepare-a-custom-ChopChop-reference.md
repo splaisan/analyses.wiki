@@ -21,6 +21,7 @@ conda install -c bioconda pandas
 conda install -c bioconda argparse
 conda install -c conda-forgekeras
 conda install -c conda-forgenp_utils
+conda install -c anaconda mysql-python
 ```
 
 **Note:** Two libraries `pickle` and `MySQLdb` were not found and are absent in our environment. 

@@ -19,8 +19,8 @@ conda install -c conda-forge biopython
 conda install scikit-learn==0.18.1
 conda install -c bioconda pandas
 conda install -c bioconda argparse
-conda install -c conda-forgekeras
-conda install -c conda-forgenp_utils
+conda install -c conda-forge keras
+conda install -c conda-forge np_utils
 conda install -c anaconda mysql-python
 ```
 

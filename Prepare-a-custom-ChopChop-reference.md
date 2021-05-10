@@ -128,7 +128,7 @@ mScarlet_ORF    mScarlet_vect   +       1000       1699     1000       1696     
 eGFP_ORF        eGFP_vect       +       1000       1720     1000       1717     1       1000,      1720,    0       eGFP    cmpl    cmpl    0,
 ```
 
-* add this table at the bottom of the `hg38.gene_table` to create `hg38_orfs.gene_table` (**Note:** check that the columns are matching between tables)
+* add this table (without the header row) at the bottom of the `hg38.gene_table` to create `hg38_orfs.gene_table` (**Note:** check that the columns are matching between tables)
 
 ```
 cp hg38.gene_table hg38_orfs.gene_table

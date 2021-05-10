@@ -78,7 +78,7 @@ table genePredExt
 * convert it to fasta with `twoBitToFa hg38.2bit hg38.fa`
 * add these sequences at the bottom of the hg38.fa file to create hg38_orfs.fa
 
-**Note**: I added 1kb of N's both in front and after each sequence after discovering that chopchop cannot address the first/last nucleotides of a target sequence (**[ref](https://bitbucket.org/valenlab/chopchop/issues/7/errors-creating-custom-reference-genome)**).
+**Note**: I **arbritarly** added 1kb of N's both in front and after each sequence after discovering that chopchop cannot address the first/last nucleotides of a target sequence (**[ref](https://bitbucket.org/valenlab/chopchop/issues/7/errors-creating-custom-reference-genome)**).
 
 ```
 >mTagBFP2_vect

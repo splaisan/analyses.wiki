@@ -138,7 +138,7 @@ backbone="AGGCTAGTCCGT"
 scoring="DOENCH_2016"
 
 # run parameters
-target=<your target name>
+target=<your target region>; # example: eGFP:0-720
 refg=<your reference index prefix>
 pfx=${refg//\:/_}_results
 

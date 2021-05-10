@@ -24,10 +24,9 @@ conda install -c conda-forge keras
 conda install -c conda-forge np_utils
 conda install -c anaconda scikit-learn==0.18.1
 conda install -c anaconda mysql-python
-pip install pickle-mixin
 ```
 
-**Note:** Two libraries: `pickle` and `MySQLdb`, reported in the chopchop page, were not found. Picke is absent in my environment. 
+Note: pickle is part of the base python.
 
 _After that I could use chopchop using the DOENCH_2016 scoring method_
 

@@ -140,6 +140,7 @@ scoring="DOENCH_2016"
 # run parameters
 target=<your target name>
 refg=<your reference index prefix>
+pfx=${refg//\:/_}_results
 
 chopchop.py \
 		--jsonVisualize \

@@ -130,6 +130,48 @@ grep -v "^name" reporters_noNs.gene_table >> hg38_FPs.gene_tabl
 
 A bash script `run_chopchop_insideout.sh` was designed to run chopchop.py with settings similar to those applied under the web version. The results for the four ORF's are reproduced below.
 
+### ChopChop command line arguments for ONT enrichment
+
+```
+primer3args='PRODUCT_SIZE_MIN=150,PRODUCT_SIZE_MAX=290,PRIMER_MIN_SIZE=18,PRIMER_MAX_SIZE=25,PRIMER_OPT_SIZE=22,PRIMER_MIN_TM=57,PRIMER_MAX_TM=63,PRIMER_OPT_TM=60'
+backbone="AGGCTAGTCCGT"
+scoring="DOENCH_2016"
+
+# run parameters
+target=<your target name>
+refg=<your reference index prefix>
+
+chopchop.py \
+		--jsonVisualize \
+		--MODE 1 \
+		--PAM NGG \
+		--maxMismatches 3 \
+		--guideSize 20 \
+		--padSize 0 \
+		-scoringMethod ${scoring} \
+		--fivePrimeEnd NN \
+		--backbone ${backbone} \
+		--target WHOLE \
+		--enzymeCo N \
+		--minResSiteLen 4 \
+		--primer3options ${primer3args} \
+		--guidePadding 20 \
+		--BED \
+		--GenBank \
+		--offtargetsTable \
+		--filterGCmin 20 \
+		--filterGCmax 80 \
+		--filterSelfCompMax 0 \
+		--consensusUnion \
+		--outputDir ${pfx} \
+		--genome ${refg} \
+		--targets ${target} \
+		> ${pfx}/results.txt \
+		2> ${pfx}/python.err
+```
+
+### results for the four fluorescent protein ORFs
+
 ```
 (chopchop) $ run_chopchop_insideout.sh -r eGFP_vect:1000-1720 -g hg38_orfs
 # searching for guides

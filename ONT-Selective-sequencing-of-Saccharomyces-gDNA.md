@@ -31,10 +31,10 @@ Both reports are provided as PDF to illustrate the method and confirm its effici
 
 # Reports
 
-The linked reports illustrate the process of adaptive sequencing and variant calling using the ONT GrisION platform
+The following reports illustrate the process of adaptive sequencing and variant calling using the ONT GridION platform.
 
-* **[Adaptive sequencing report]()**
-* **[ONT Variant calling report]()**
+* **[Adaptive sequencing report|https://github.com/splaisan/analyses/blob/master/uploads/ONT_Selective-seq_Sc/ONT_Selective-seq.pdf]
+* **[ONT Variant calling report|https://github.com/splaisan/analyses/blob/master/uploads/ONT_Selective-seq_Sc/ONT_variant_analysis.pdf]
 
 *[[back-to-top](#top)]*  
 

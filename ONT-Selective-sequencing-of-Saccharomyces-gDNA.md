@@ -39,3 +39,11 @@ The linked reports illustrate the process of adaptive sequencing and variant cal
 *[[back-to-top](#top)]*  
 
 # Discussion
+
+*[[back-to-top](#top)]*  
+
+<hr>
+
+**Please let me know if you find typos or inconsistencies and of course suggest additional tracks using the Issue tracker above**
+
+*&copy;Stephane Plaisance, VIB-Nucleomics Core*

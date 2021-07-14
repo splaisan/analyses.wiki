@@ -40,6 +40,12 @@ The following reports illustrate the process of adaptive sequencing and variant 
 
 # Discussion
 
+Both the enrichment and variant calling of this gDNA sample were successful and demonstrate the efficiency of selective sequencing and its compatibility with variant calling.
+
+The ONT platform is suited to get targeted sequencing of a gDNA sample, the approach is economically sound and the data is compatible with variant calling applications competitive with short read sequencing. When coverage depth is sufficient, variant phasing can also be obtained and used to better predict functional effect of compound heterozygous variants spaced by several kilobases but present in single reads.
+
+Selective sequencing should also be compatible with de-novo assembly of selected genomic regions (TBD) and resolution of local event otherwise not accessible to reference mapping approaches.
+
 *[[back-to-top](#top)]*  
 
 <hr>

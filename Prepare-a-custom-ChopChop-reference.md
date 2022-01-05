@@ -1,5 +1,7 @@
 ChopChop was initially published in **[2014](https://academic.oup.com/nar/article/42/W1/W401/2437392)** and the current version 3 was published in **[2019](https://academic.oup.com/nar/article/47/W1/W171/5491735)**
 
+The command-line version can be found on **[bitbucket](https://bitbucket.org/valenlab/chopchop/src/master/)**
+
 **[ChopChop V3](http://doi.org/10.1093/nar/gkz365)** can be used [online](https://chopchop.cbu.uib.no/) for standard genomes but when yours is absent, confidential, or just *too exotic*, you are left with no other solution than creating your own **ChopChop** reference data using a **[local ChopChop installation](https://bitbucket.org/valenlab/chopchop/src/master/)**.
 
 The protocol below was used to add four reporter genes (ORF's) to the **human hg38 assembly** with as aim to predict scRNA guides and order them from **[IDT](https://eu.idtdna.com/site/order/designtool/index/CRISPR_CUSTOM)**.

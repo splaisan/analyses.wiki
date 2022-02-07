@@ -11,3 +11,5 @@
 [PacBio RSII read polishing using racon](https://github.com/splaisan/analyses/wiki/racon_pacbio_polishing)
 
 [Prepare a custom ChopChop reference](https://github.com/splaisan/analyses/wiki/Prepare-a-custom-ChopChop-reference)
+
+[Comparing 16S V3V4 and V1V9](https://github.com/splaisan/analyses/wiki/Comparing-16s-metagenomics-using-V3V4-(MiSeq,-PacBio_insilico)-and-V1V9-(PacBio)-amplicons)

@@ -2,9 +2,7 @@ This page reports the comparison of two sequencing platforms for the metagenomic
 
 The obtained sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on both Illumina MiSeq and PacBio Sequel-II.
 
-@element {
-  font-size: 75;
-}
+<div font-size=4>
 
 ```
 +-------+-------------------------------------------+
@@ -49,3 +47,5 @@ The obtained sample mix, labelled **MSA-1003** is commercially available through
 | 0.02% | Bacteroides vulgatus (ATCC 8482)          |
 +-------+-------------------------------------------+
 ```
+
+</div>

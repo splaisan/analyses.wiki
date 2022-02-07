@@ -53,6 +53,8 @@ The obtained sample mix, labelled **MSA-1003** is commercially available through
 ```
 </sub>
 
+This composition is labelled as **ground-truth** in the analysis below.
+
 ## Sequencing data
 
 The sequencing data, publicly available from the NCBI ''Short Read Archive'', was downloaded and converted back to fastQ from the following two accessions:

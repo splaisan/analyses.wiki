@@ -69,4 +69,4 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 Not only do we compare here the efficiency of the two platforms but we also evaluate several popular pipelines to select the best suited one for our internal workflow.
 
-We considered here a very commonly used **DADA2** pipeline (https://benjjneb.github.io/dada2/index.html; [doi](https://doi.org/10.1038/nmeth.3869)) as well as the very recent **LotuS_2** workflow integrating several tools in a single command (http://lotus2.earlham.ac.uk/; [doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1)).
+We considered here a very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html); [doi](https://doi.org/10.1038/nmeth.3869)) as well as the very recent **LotuS_2** workflow integrating several tools in a single command ([web](http://lotus2.earlham.ac.uk/); [doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1)).

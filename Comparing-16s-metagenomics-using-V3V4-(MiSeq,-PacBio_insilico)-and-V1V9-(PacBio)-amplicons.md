@@ -76,6 +76,9 @@ We considered here a very commonly used **DADA2** pipeline ([web](https://benjjn
 The very popular **Qiime-2** suite is not considered here as it is still not fully validated for PacBio HiFi long-reads to our knowledge (but it may work from posts read on the [Qiime2 forum](https://github.com/qiime2/q2-dada2/pull/135))
 
 
+## LotuS2 analysis of the Ilumina data
+
+
 ## References
 
 The following references were extracted from citations.txt in the LotuS2 result folder

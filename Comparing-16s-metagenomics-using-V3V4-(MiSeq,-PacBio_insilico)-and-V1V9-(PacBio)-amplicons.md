@@ -1,4 +1,4 @@
-(last edit: 2022-02-07)
+<sub>_(last edit: 2022-02-07)_</sub>
 
 This page reports the comparison of two sequencing platforms for the metagenomics profiling of a synthetic dataset composed of a defined mixture of single genomes.
 

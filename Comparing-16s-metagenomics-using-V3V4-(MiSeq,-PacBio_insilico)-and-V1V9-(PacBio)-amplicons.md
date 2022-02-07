@@ -57,9 +57,11 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 * PacBio Sequel-II fastq data: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
 
-
+![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)
 
 * Illumina Miseq paierd read fastq data: [SRX8184924 (SRR11620781)](https://www.ncbi.nlm.nih.gov/sra/SRX8184924[accn])
+
+![SRX8184924_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8184924_data.png)
 
 ## Metagenomics profiling
 

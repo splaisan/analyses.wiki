@@ -53,8 +53,16 @@ The obtained sample mix, labelled **MSA-1003** is commercially available through
 
 ## Sequencing data
 
-The sequencing data was uploaded to SRA under two accessions:
+The sequencing data, publicly available from the NCBI ''Short Read Archive'', was downloaded and converted back to fastQ from the following two accessions:
 
 * PacBio Sequel-II fastq data: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
 
+
+
 * Illumina Miseq paierd read fastq data: [SRX8184924 (SRR11620781)](https://www.ncbi.nlm.nih.gov/sra/SRX8184924[accn])
+
+## Metagenomics profiling
+
+Not only do we compare here the efficiency og the two platforms but also evaluate several popular pipelines to select the best suited one for our internal workflow.
+
+We considered here a very commonly used **DADA2** pipeline as well as the very recent **LotuS_2** workflow integrating several tools in a single command .

@@ -65,6 +65,6 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 ## Metagenomics profiling
 
-Not only do we compare here the efficiency og the two platforms but also evaluate several popular pipelines to select the best suited one for our internal workflow.
+Not only do we compare here the efficiency of the two platforms but we also evaluate several popular pipelines to select the best suited one for our internal workflow.
 
-We considered here a very commonly used **DADA2** pipeline as well as the very recent **LotuS_2** workflow integrating several tools in a single command .
+We considered here a very commonly used **DADA2** pipeline (https://benjjneb.github.io/dada2/tutorial.html) as well as the very recent **LotuS_2** workflow integrating several tools in a single command ().

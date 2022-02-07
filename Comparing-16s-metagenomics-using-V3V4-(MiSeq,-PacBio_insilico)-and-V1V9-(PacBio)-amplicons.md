@@ -1,3 +1,5 @@
+(last edit: 2022-02-07)
+
 This page reports the comparison of two sequencing platforms for the metagenomics profiling of a synthetic dataset composed of a defined mixture of single genomes.
 
 ## DNA Samples

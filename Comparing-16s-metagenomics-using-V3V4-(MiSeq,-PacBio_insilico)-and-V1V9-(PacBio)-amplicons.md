@@ -1,6 +1,6 @@
 This page reports the comparison of two sequencing platforms for the metagenomics profiling of a synthetic dataset composed of a defined mixture of single genomes.
 
-The obtained sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on, both Illumina MiSeq and PacBio Sequel-II
+The obtained sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on both Illumina MiSeq and PacBio Sequel-II.
 
 ```
 +-------+-------------------------------------------+

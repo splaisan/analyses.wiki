@@ -1,5 +1,7 @@
 This page reports the comparison of two sequencing platforms for the metagenomics profiling of a synthetic dataset composed of a defined mixture of single genomes.
 
+## DNA Samples
+
 The obtained sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on both Illumina MiSeq and PacBio Sequel-II.
 
 <sub>
@@ -47,5 +49,12 @@ The obtained sample mix, labelled **MSA-1003** is commercially available through
 | 0.02% | Bacteroides vulgatus (ATCC 8482)          |
 +-------+-------------------------------------------+
 ```
-
 </sub>
+
+## Sequencing data
+
+The sequencing data was uploaded to SRA under two accessions:
+
+* PacBio Sequel-II fastq data: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
+
+* Illumina Miseq paierd read fastq data: [SRX8184924 (SRR11620781)](https://www.ncbi.nlm.nih.gov/sra/SRX8184924[accn])

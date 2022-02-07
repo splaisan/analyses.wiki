@@ -78,6 +78,7 @@ The very popular **Qiime-2** suite is not considered here as it is still not ful
 
 ## LotuS2 analysis of the Ilumina data
 
+![http://lotus2.earlham.ac.uk/](pictures/lotus2.png)
 
 ## References
 

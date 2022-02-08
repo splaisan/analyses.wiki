@@ -123,7 +123,7 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
   1492Rw="CGGTWACCTTGTTACGACTT"
 
 * Illumina-like shorter amplicon data<br>
-  V3V4<br>
+  V3-V4<br>
   337F="GACTCCTACGGGAGGCWGCAG"<br>
   805R=GACTACHVGGGTATCTAATCC"
 

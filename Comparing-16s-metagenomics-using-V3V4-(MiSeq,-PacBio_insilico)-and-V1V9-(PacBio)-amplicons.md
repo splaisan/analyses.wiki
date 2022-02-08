@@ -127,7 +127,7 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
   337F="GACTCCTACGGGAGGCWGCAG"
   805R=GACTACHVGGGTATCTAATCC"
 
-NOTE: more primer sets can be used to produce data similar to that published in <a name="johnson2019">ref</a>:
+NOTE: more primer sets can be used to produce data similar to that published in <a name="johnson2019">1</a>:
 
 ## Metagenomics profiling
 
@@ -169,4 +169,4 @@ Phylogenetic tree building
 
 == References ==
 
-<sup>[1](#johnoson2019)</sup>: [Johnson et al, 2019](https://doi.org/10.1038/s41467-019-13036-1)
+<sup>[1](#johnson2019)</sup>: [Johnson et al, 2019](https://doi.org/10.1038/s41467-019-13036-1)

@@ -109,6 +109,26 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
   </p>
   </details>
 
+## PacBio Data pre-processing
+
+The SRA PacBio data is not amplicon but *whole genome sequencing* (WGS) read data. It can be fed to the LotuS2 pipeline as such but the classification will take a lot of overhead time due to non-16S containing reads.
+
+In order to speed-up the process, we fist process the WGS data with our previously developed **[InSilico_PCR pipeline](https://github.com/Nucleomics-VIB/InSilico_PCR)** to produce 16S data.
+
+The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
+
+* full-length 16S data 
+  V1-V9
+  27F="AGAGTTTGATCMTGGCTCAG"
+  1492Rw="CGGTWACCTTGTTACGACTT"
+
+* Illumina-like shorter amplicon data 
+  V3V4
+  337F="GACTCCTACGGGAGGCWGCAG"
+  805R=GACTACHVGGGTATCTAATCC"
+
+NOTE: more primer sets can be used to produce data similar to that published by *[Johnson et al, 2019](https://doi.org/10.1038/s41467-019-13036-1)*
+
 ## Metagenomics profiling
 
 Not only do we compare here the efficiency of the two platforms but we also evaluate several popular pipelines to select the best suited one for our internal workflow.

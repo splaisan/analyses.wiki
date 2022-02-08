@@ -127,11 +127,7 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
   337F="GACTCCTACGGGAGGCWGCAG"
   805R=GACTACHVGGGTATCTAATCC"
 
-NOTE: more primer sets can be used to produce data similar to that published in[^1]
-
-Here is a simple footnote[^2].
-
-[^2]: A footnote can also have multiple lines
+NOTE: more primer sets can be used to produce data similar to that published in <a name="johnson2019">ref</a>:
 
 ## Metagenomics profiling
 
@@ -147,7 +143,7 @@ Please share with us your own successful experience using Qiime or other tools f
 
 [[https://github.com/splaisan/analyses/blob/master/pictures/lotus2.png|width=400px]]
 
-## References
+## LotuS2 References
 
 The following references were extracted from citations.txt in the LotuS2 result folder
 
@@ -171,4 +167,6 @@ Phylogenetic tree building
 
 * Katoh K, Misawa K, Kuma K, Miyata T. MAFFT: a novel method for rapid multiple sequence alignment based on fast Fourier transform. Nucleic Acids Res. 2002;30(14):3059-3066. doi:10.1093/nar/gkf436Nguyen, L.-T., Schmidt, H. A., von Haeseler, A. & Minh, B. Q. IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies. Mol. Biol. Evol. 32, 268–274 (2015).
 
-[^1]: [Johnson et al, 2019](https://doi.org/10.1038/s41467-019-13036-1)
+== References ==
+
+<sup>[1](#johnoson2019)</sup>: [Johnson et al, 2019](https://doi.org/10.1038/s41467-019-13036-1)

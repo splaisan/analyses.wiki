@@ -127,7 +127,7 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
   337F="GACTCCTACGGGAGGCWGCAG"
   805R=GACTACHVGGGTATCTAATCC"
 
-NOTE: more primer sets can be used to produce data similar to that published by *[Johnson et al, 2019](https://doi.org/10.1038/s41467-019-13036-1)*
+NOTE: more primer sets can be used to produce data similar to that published in *[^1]*
 
 ## Metagenomics profiling
 
@@ -166,3 +166,5 @@ The following references were extracted from citations.txt in the LotuS2 result 
 Phylogenetic tree building
 
 * Katoh K, Misawa K, Kuma K, Miyata T. MAFFT: a novel method for rapid multiple sequence alignment based on fast Fourier transform. Nucleic Acids Res. 2002;30(14):3059-3066. doi:10.1093/nar/gkf436Nguyen, L.-T., Schmidt, H. A., von Haeseler, A. & Minh, B. Q. IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies. Mol. Biol. Evol. 32, 268–274 (2015).
+
+[^1]: [Johnson et al, 2019](https://doi.org/10.1038/s41467-019-13036-1)

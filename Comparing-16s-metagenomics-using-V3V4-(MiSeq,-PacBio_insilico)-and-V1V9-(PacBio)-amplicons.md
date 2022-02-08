@@ -61,18 +61,18 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 * PacBio Sequel-II fastq WGS data: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
 
-<div margin-left:5px;>![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)</div>
+  ![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)</div>
 
 
 * PacBio Sequel-II fastq Fl-16S amplicon data (run1): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
 * PacBio Sequel-II fastq Fl-16S amplicon data (run2): [SRX8857529 (SRR12371719)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
-![SRX8857529_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8857529_data.png)
+  ![SRX8857529_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8857529_data.png)
 
 * Illumina Miseq paired-read (2x300) fastq data: [SRX8184924 (SRR11620781)](https://www.ncbi.nlm.nih.gov/sra/SRX8184924[accn])
 
-![SRX8184924_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8184924_data.png)
+  ![SRX8184924_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8184924_data.png)
 
 ## Metagenomics profiling
 

@@ -169,4 +169,4 @@ Phylogenetic tree building
 
 == References ==
 
-<a name="johnson2019">1</a>:: [Johnson et al, 2019: doi:10.1038/s41467-019-13036-1](https://doi.org/10.1038/s41467-019-13036-1)
+<a name="johnson2019">1</a>: Johnson et al, 2019 [doi:10.1038/s41467-019-13036-1](https://doi.org/10.1038/s41467-019-13036-1)

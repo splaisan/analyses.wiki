@@ -167,6 +167,6 @@ Phylogenetic tree building
 
 * Katoh K, Misawa K, Kuma K, Miyata T. MAFFT: a novel method for rapid multiple sequence alignment based on fast Fourier transform. Nucleic Acids Res. 2002;30(14):3059-3066. doi:10.1093/nar/gkf436Nguyen, L.-T., Schmidt, H. A., von Haeseler, A. & Minh, B. Q. IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies. Mol. Biol. Evol. 32, 268–274 (2015).
 
-== References ==
+## References
 
 <a name="johnson2019">1</a>: Johnson et al, 2019 ([doi:10.1038/s41467-019-13036-1](https://doi.org/10.1038/s41467-019-13036-1))

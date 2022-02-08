@@ -2,18 +2,6 @@
 
 This page reports the comparison of two sequencing platforms and several analysis tools for the metagenomics profiling of a synthetic dataset composed of a defined mixture of individual bacterial genomes.
 
-<details><summary>CLICK ME</summary>
-<p>
-
-#### yes, even hidden code blocks!
-
-```python
-print("hello world!")
-```
-
-</p>
-</details>
-
 ## DNA Samples
 
 The sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on both Illumina MiSeq and PacBio Sequel-II.
@@ -73,7 +61,14 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 * PacBio Sequel-II fastq WGS data: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
 
+<details><summary>CLICK ME</summary>
+<p>
+
   ![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)</div>
+
+</p>
+</details>
+
 
 
 * PacBio Sequel-II fastq WGS data (run1): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])

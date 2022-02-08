@@ -129,6 +129,10 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
 
 NOTE: more primer sets can be used to produce data similar to that published in[^1]
 
+Here is a simple footnote[^2].
+
+[^2]: A footnote can also have multiple lines
+
 ## Metagenomics profiling
 
 Not only do we compare here the efficiency of the two platforms but we also evaluate several popular pipelines to select the best suited one for our internal workflow.

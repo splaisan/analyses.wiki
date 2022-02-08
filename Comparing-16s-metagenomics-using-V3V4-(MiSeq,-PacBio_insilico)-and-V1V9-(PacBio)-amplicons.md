@@ -64,9 +64,9 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
   ![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)</div>
 
 
-* PacBio Sequel-II fastq Fl-16S amplicon data (run1): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
+* PacBio Sequel-II fastq WGS data (run1): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
-* PacBio Sequel-II fastq Fl-16S amplicon data (run2): [SRX8857529 (SRR12371719)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
+* PacBio Sequel-II fastq WGS data (run2): [SRX8857529 (SRR12371719)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
   ![SRX8857529_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8857529_data.png)
 

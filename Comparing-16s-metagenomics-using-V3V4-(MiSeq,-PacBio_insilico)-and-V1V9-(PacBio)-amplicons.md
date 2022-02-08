@@ -63,7 +63,9 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
   <details><summary>info</summary>
   <p>
+
   ![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)</div>
+
   </p>
   </details>
 

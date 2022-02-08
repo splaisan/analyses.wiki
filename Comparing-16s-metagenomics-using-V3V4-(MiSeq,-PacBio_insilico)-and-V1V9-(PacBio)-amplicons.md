@@ -117,13 +117,11 @@ In order to speed-up the process, we fist process the WGS data with our previous
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
-* full-length 16S data<br>
-  V1-V9<br>
+* full-length 16S data: V1-V9<br>
   27F="AGAGTTTGATCMTGGCTCAG"<br>
   1492Rw="CGGTWACCTTGTTACGACTT"
 
-* Illumina-like shorter amplicon data<br>
-  V3-V4<br>
+* Illumina-like shorter amplicon data: V3-V4<br>
   337F="GACTCCTACGGGAGGCWGCAG"<br>
   805R=GACTACHVGGGTATCTAATCC"
 

@@ -2,9 +2,21 @@
 
 This page reports the comparison of two sequencing platforms and several analysis tools for the metagenomics profiling of a synthetic dataset composed of a defined mixture of individual bacterial genomes.
 
+  <details><summary>info</summary>
+  <p>
+
+  ![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)</div>
+
+  </p>
+  </details>
+
+
 ## DNA Samples
 
 The sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on both Illumina MiSeq and PacBio Sequel-II.
+
+  <details><summary>info</summary>
+  <p>
 
 <sub>
 
@@ -52,6 +64,12 @@ The sample mix, labelled **MSA-1003** is commercially available through ATCC (ht
 +-------+-------------------------------------------+
 ```
 </sub>
+
+  </p>
+  </details>
+
+
+
 
 This composition is further referred to as **ground-truth**.
 

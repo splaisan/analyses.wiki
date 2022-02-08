@@ -127,6 +127,25 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
 
 NOTE: more primer sets can be used to produce data similar to that published in <sup>[1](#johnson2019)</sup>
 
+```
+# example command
+/opt/biotools/InSilico_PCR/InSilico_PCR.sh ./SRR11606871.fq.gz
+```
+
+InSilico_PCR result for V1-V9:
+
+| dataset     | WGS reads  | 16S reads |  %tot  | 16S reads |  %tot  |
+|             |            |   V1-V9   |  V1-V9 |   V3-V4   |  V3-V4 |
+|-------------|------------|-----------|--------|-----------|--------|
+| SRR11606871 |  5'646'628 |   80'242  |  1.4%  | | |
+| SRR11606871 |            |           |        | | |
+| SRR11606871 |            |           |        | | |
+
+
+
+
+
+
 ## Metagenomics profiling
 
 Not only do we compare here the efficiency of the two platforms but we also evaluate several popular pipelines to select the best suited one for our internal workflow.

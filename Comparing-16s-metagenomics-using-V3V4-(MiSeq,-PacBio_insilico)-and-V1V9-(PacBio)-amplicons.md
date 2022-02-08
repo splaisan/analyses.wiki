@@ -133,7 +133,7 @@ NOTE: more primer sets can be used to produce data similar to that published in 
 
 Not only do we compare here the efficiency of the two platforms but we also evaluate several popular pipelines to select the best suited one for our internal workflow.
 
-Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html); [doi](https://doi.org/10.1038/nmeth.3869)) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/); [doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1)).
+Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup>[2](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup>[3](#Ozkurt2021)</sup>).
 
 The also very popular **Qiime-2** suite is not included as it is still not fully validated for PacBio HiFi long-reads (to our knowledge), but it may also as read work from posts on the [Qiime2 forum](https://github.com/qiime2/q2-dada2/pull/135)).
 
@@ -170,3 +170,5 @@ Phylogenetic tree building
 ## References
 
 <a name="johnson2019">1</a>: Johnson et al, 2019 ([doi:10.1038/s41467-019-13036-1](https://doi.org/10.1038/s41467-019-13036-1))
+<a name="callahan2016">2</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869))
+<a name="Ozkurt2021">3</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1))

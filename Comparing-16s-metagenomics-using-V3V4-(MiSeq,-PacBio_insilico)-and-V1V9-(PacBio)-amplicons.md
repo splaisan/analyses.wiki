@@ -110,8 +110,8 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
     | dataset       |  reads  | tot length  |
     |---------------|--------:|------------:|
-    | SRR11620781_1 |  409421 | 122'826'300 |
-    | SRR11620781_2 |  409421 | 122'826'300 |
+    | SRR11620781_1 | 409'421 | 122'826'300 |
+    | SRR11620781_2 | 409'421 | 122'826'300 |
 
   </p>
   </details>

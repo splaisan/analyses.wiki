@@ -134,8 +134,8 @@ NOTE: more primer sets can be used to produce data similar to that published in 
 
 InSilico_PCR result for V1-V9:
 
-| dataset     | WGS reads :| 16S V3-V4:|  %tot :| 16S V1-V9:|  %tot :|
-|-------------|------------|-----------|--------|-----------|--------|
+| dataset     | WGS reads  | 16S V3-V4 |  %tot  | 16S V1-V9 |  %tot  |
+|-------------|----------:-|----------:|-------:|----------:|-------:|
 | SRR11606871 |  5'646'628 |    7'617  | 0.13%  |    80'242 |  1.4%  |
 | SRR12358170 |            |  421'092  |        |           |        |
 | SRR12371719 |            |           |        |           |        |

@@ -124,24 +124,22 @@ In order to speed-up the process, we fist process the WGS data with our previous
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
-* full-length 16S data: V1-V9<br>
+* V1-V9: full-length 16S amplicon<br>
   27F="AGAGTTTGATCMTGGCTCAG"<br>
   1492Rw="CGGTWACCTTGTTACGACTT"
 
-* Illumina-like shorter amplicon data: V3-V4<br>
+* V3-V4: Illumina-like shorter amplicon<br>
   337F="GACTCCTACGGGAGGCWGCAG"<br>
   805R=GACTACHVGGGTATCTAATCC"
 
 NOTE: more primer sets can be used to produce data similar to that published in <sup>[1](#johnson2019)</sup>
 
 ```
-# example command
+# example command with edited script
 /opt/biotools/InSilico_PCR/InSilico_PCR.sh ./SRR11606871.fq.gz
 ```
 
-### InSilico_PCR result for V3-V4 (337F_805R) & V1-V9 (27F_1492Rw):
-
-The WGS data was fed to the InSilicoPCR pipeline and returned the following counts:
+The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 | dataset     | WGS reads  |    total bps    | avg length |
 |-------------|-----------:|----------------:|-----------:|

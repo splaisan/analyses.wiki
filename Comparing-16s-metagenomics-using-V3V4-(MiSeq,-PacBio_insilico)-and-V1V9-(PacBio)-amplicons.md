@@ -132,13 +132,29 @@ NOTE: more primer sets can be used to produce data similar to that published in 
 /opt/biotools/InSilico_PCR/InSilico_PCR.sh ./SRR11606871.fq.gz
 ```
 
-InSilico_PCR result for V1-V9:
+InSilico_PCR result for V3-V4 & V1-V9:
 
 | dataset     | WGS reads  |    total bps    | avg length | 16S V3-V4 |  %tot  | 16S V1-V9 |  %tot  |
 |-------------|-----------:|----------------:|-----------:|----------:|-------:|----------:|-------:|
 | SRR11606871 |  5'646'628 |  59'145'712'992 |     10'475 |     7'617 |  0.13% |    80'242 |   1.4% |
 | SRR12358170 | 57'269'742 |                 |            |   421'092 |        |           |        |
 | SRR12371719 | 57'005'189 |                 |            |           |        |           |        |
+
+16S read metrics V3-V4
+
+| dataset     | total bps  | avg length |
+|-------------|-----------:|-----------:|
+| SRR11606871 |  5'646'628 |     10'475 |
+| SRR12358170 | 57'269'742 |            |
+| SRR12371719 | 57'005'189 |            |
+
+16S read metrics V1-V9
+
+| dataset     | total bps  | avg length |
+|-------------|-----------:|-----------:|
+| SRR11606871 |  5'646'628 |     10'475 |
+| SRR12358170 | 57'269'742 |            |
+| SRR12371719 | 57'005'189 |            |
 
 
 

@@ -154,11 +154,11 @@ The WGS data was fed to the InSilicoPCR pipeline and returned the following coun
 
 * metrics for the V1-V9 16S extracted reads
 
-| dataset     |  total bps  | avg len |
-|-------------|------------:|--------:|
-| SRR11606871 | 134'994'486 |   1'682 |
-| SRR12358170 |             |         |
-| SRR12371719 | 722'107'369 |   1'724 |
+  | dataset     |  total bps  | avg len |
+  |-------------|------------:|--------:|
+  | SRR11606871 | 134'994'486 |   1'682 |
+  | SRR12358170 |             |         |
+  | SRR12371719 | 722'107'369 |   1'724 |
 
 
 

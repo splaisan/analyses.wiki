@@ -113,7 +113,7 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 The SRA PacBio data is not amplicon but *whole genome sequencing* (WGS) read data. It can be fed to the LotuS2 pipeline as such but the classification will take a lot of overhead time due to non-16S containing reads.
 
-In order to speed-up the process, we fist process the WGS data with our previously developed **[InSilico_PCR pipeline](https://github.com/Nucleomics-VIB/InSilico_PCR)** to trim 16S-congtaining reads and produce **in-silico 16S amplicon data**.
+In order to speed-up the process, we fist process the WGS data with our previously developed **[InSilico_PCR pipeline](https://github.com/Nucleomics-VIB/InSilico_PCR)** to trim 16S-containing reads and produce **in-silico 16S amplicon data**.
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
@@ -140,7 +140,7 @@ The WGS data was fed to the InSilicoPCR pipeline and returned the following coun
 |-------------|-----------:|----------------:|-----------:|----------:|-------:|----------:|-------:|
 | SRR11606871 |  5'646'628 |  59'145'712'992 |     10'475 |    85'819 |   1.5% |    80'242 |   1.4% |
 | SRR12358170 | 57'269'742 | 511'610'523'859 |      8'933 |   421'092 |   0.7% |           |        |
-| SRR12371719 | 57'005'189 |                 |            |           |        |   418'882 |   0.7% |
+| SRR12371719 | 57'005'189 | 507'041'536'716 |      8'895 |           |        |   418'882 |   0.7% |
 
 ### In-Silico extracted sequences were analyzed and returned the following metrics:
 

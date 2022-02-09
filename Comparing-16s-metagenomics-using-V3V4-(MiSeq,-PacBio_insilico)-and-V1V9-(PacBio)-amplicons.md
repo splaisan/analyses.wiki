@@ -143,33 +143,29 @@ NOTE: more primer sets can be used to produce data similar to that published in 
 
 The WGS data was fed to the InSilicoPCR pipeline and returned the following counts:
 
-| dataset     | WGS reads  |    total bps    | avg length | 16S V3-V4 |  %tot  | 16S V1-V9 |  %tot  |
-|-------------|-----------:|----------------:|-----------:|----------:|-------:|----------:|-------:|
-| SRR11606871 |  5'646'628 |  59'145'712'992 |     10'475 |    85'819 |   1.5% |    80'242 |   1.4% |
-| SRR12358170 | 57'269'742 | 511'610'523'859 |      8'933 |   421'092 |   0.7% |           |        |
-| SRR12371719 | 57'005'189 | 507'041'536'716 |      8'895 |           |        |   418'882 |   0.7% |
+| dataset     | WGS reads  |    total bps    | avg length |
+|-------------|-----------:|----------------:|-----------:|
+| SRR11606871 |  5'646'628 |  59'145'712'992 |     10'475 |
+| SRR12358170 | 57'269'742 | 511'610'523'859 |      8'933 |
+| SRR12371719 | 57'005'189 | 507'041'536'716 |      8'895 |
 
 ### In-Silico extracted sequences were analyzed and returned the following metrics:
 
 * metrics for the V3-V4 16S extracted reads
 
-  | dataset     |  total bps  | avg len |
-  |-------------|------------:|--------:|
-  | SRR11606871 |  42'400'826 |     494 |
-  | SRR12358170 | 246'785'634 |     586 |
-  | SRR12371719 |             |         |
+  | dataset     | 16S V3-V4 |  %tot  |  total bps  | avg len |
+  |-------------|----------:|-------:|------------:|--------:|
+  | SRR11606871 |    85'819 |   1.5% |  42'400'826 |     494 |
+  | SRR12358170 |   421'092 |   0.7% | 246'785'634 |     586 |
+  | SRR12371719 |           |        |             |         |
 
 * metrics for the V1-V9 16S extracted reads
 
-  | dataset     |  total bps  | avg len |
-  |-------------|------------:|--------:|
-  | SRR11606871 | 134'994'486 |   1'682 |
-  | SRR12358170 |             |         |
-  | SRR12371719 | 722'107'369 |   1'724 |
-
-
-
-
+  | dataset     | 16S V1-V9 |  %tot  |  total bps  | avg len |
+  |-------------|----------:|-------:|------------:|--------:|
+  | SRR11606871 |    80'242 |   1.4% | 134'994'486 |   1'682 |
+  | SRR12358170 |           |        |             |         |
+  | SRR12371719 |   418'882 |   0.7% | 722'107'369 |   1'724 |
 
 
 ## Metagenomics profiling

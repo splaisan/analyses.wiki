@@ -106,6 +106,13 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
   ![SRX8184924_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8184924_data.png)
 
+  * metrics for the Illumina PE600 paired reads (V3V4 amplicons)
+
+    | dataset       |  reads  | tot length  |
+    |---------------|--------:|------------:|
+    | SRR11620781_1 |  409421 | 122'826'300 |
+    | SRR11620781_2 |  409421 | 122'826'300 |
+
   </p>
   </details>
 

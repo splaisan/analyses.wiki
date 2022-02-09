@@ -144,7 +144,7 @@ The WGS data was fed to the InSilicoPCR pipeline and returned the following coun
 
 ### In-Silico extracted sequences were analyzed and returned the following metrics:
 
-metrics for the V3-V4 16S extracted reads
+* metrics for the V3-V4 16S extracted reads
 
 | dataset     |  total bps  | avg len |
 |-------------|------------:|--------:|
@@ -152,7 +152,7 @@ metrics for the V3-V4 16S extracted reads
 | SRR12358170 | 246'785'634 |     586 |
 | SRR12371719 |             |         |
 
-metrics for the V1-V9 16S extracted reads
+* metrics for the V1-V9 16S extracted reads
 
 | dataset     |  total bps  | avg len |
 |-------------|------------:|--------:|

@@ -17,7 +17,7 @@ The aim of this comparison is to select the best suited setup one for our intern
 
 The sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on both Illumina MiSeq and PacBio Sequel-II.
 
-This mock metagenome community is composed of 20 bacterial organisms mixed at relative amounts differing by 900-fold from highest to lowest. The files represent two Sequel II SMRT Cell 8M runs containing 5.6M sequencing reads (aka. polymerase reads) with 59.1 Gb of HiFi sequences after CCS which corresponds to between ~3 and ~5,000-fold coverage of the individual bacterial genomes. The average read length is 10.5kb with an average RQ value of 35.
+This mock metagenome community is composed of 20 bacterial organisms mixed at relative amounts differing by 900-fold from highest to lowest. 
 
   <details><summary>details</summary>
   <p>
@@ -79,6 +79,8 @@ This composition is further referred to as **ground-truth**.
 
 ## Sequencing data
 
+The read files correspond to two Sequel II SMRT Cell 8M runs containing 5.6M sequencing reads (aka. polymerase reads) with 59.1 Gb of HiFi sequences after CCS which corresponds to between ~3 and ~5,000-fold coverage of the individual bacterial genomes. The average read length is 10.5kb with an average RQ value of 35.
+
 The sequencing data, publicly available from the NCBI ''Short Read Archive'', was downloaded and converted back to fastQ from the following accessions:
 
 * PacBio Sequel-II fastq (from bam) WGS **raw subreads before CCS**
@@ -95,7 +97,7 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
     </p>
     </details>
 
-* PacBio Sequel-II fastq WGS **HiFi reads from CCS of the above two runs**: 
+* PacBio Sequel-II fastq WGS **HiFi reads from CCS of the merged above two runs**: 
   * [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
 
     <details><summary>info</summary>

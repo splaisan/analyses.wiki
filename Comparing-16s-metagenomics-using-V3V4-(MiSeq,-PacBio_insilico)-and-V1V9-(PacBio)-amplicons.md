@@ -131,6 +131,10 @@ In order to speed-up the process, we fist process the WGS data with our previous
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
+The next figure shows arrows indicating the location of the 16S primers used here in the context of the E. coli reference genome (*NC000913*).
+
+ ![16S_regions](pictures/16S_primers.png)
+
 * **V1-V9**: full-length 16S amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>
   **1492Rw**="CGGTWACCTTGTTACGACTT"

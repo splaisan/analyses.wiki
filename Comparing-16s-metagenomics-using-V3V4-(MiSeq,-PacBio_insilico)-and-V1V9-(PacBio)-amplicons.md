@@ -193,13 +193,19 @@ Please share with us your own successful experience using Qiime or other tools f
 
 [[https://github.com/splaisan/analyses/blob/master/pictures/lotus2.png|width=400px]]
 
-The LotuS2 pipeline was run on all samples using a configuration file with metadata.
+The LotuS2 pipeline (v2.19) was run on all samples using a configuration file with metadata.
 
-<sub>
+* metadata for the Ilumina paired reads
+
+ <sub>
+
+ ```
+ #SampleID       fastqFile       SequencingRun   CombineSamples  ForwardPrimer   ReversePrimer
+ SMA-1003_Is     reads/SRR11620781_1.fq.gz,reads/SRR11620781_2.fq.gz       run_MyS I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+ ```
 
 ```
 #SampleID       fastqFile       SequencingRun   CombineSamples  ForwardPrimer   ReversePrimer
-SMA-1003_Is     reads/SRR11620781_1.fastq.gz,reads/SRR11620781_2.fastq.gz       run_MyS I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
 SMA-1003_P1s    reads/SRR12358170_filtered_337F_805R.fq.gz      runPB1          A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
 SMA-1003_P2s    reads/SRR12371719_filtered_337F_805R.fq.gz      runPB2          A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
 SMA-1003_P3s    reads/SRR11606871_filtered_337F_805R.fq.gz      runPB3  B       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC

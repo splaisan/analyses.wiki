@@ -197,6 +197,7 @@ Please share with us your own successful experience using Qiime or other tools f
 The LotuS2 pipeline was run on all samples using a metadata configuration file describing sample characteristics.
 
 <sub>
+
 ```
 #SampleID       fastqFile       SequencingRun   ForwardPrimer   ReversePrimer
 SMA-1003        SRR11620781_1.fastq.gz,SRR11620781_2.fastq.gz   I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
@@ -207,6 +208,7 @@ SMA-1003        SRR12358170_filtered_27F_1492Rw.fq.gz   C       AGRGTTYGATYMTGGC
 SMA-1003        SRR12371719_filtered_27F_1492Rw.fq.gz   C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
 SMA-1003        SRR11606871_filtered_27F_1492Rw.fq.gz   D       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
 ```
+
 </sub>
 
 ## LotuS2 References

@@ -197,14 +197,14 @@ The LotuS2 pipeline (v2.19) was run on all samples using a configuration file wi
 
 * metadata for the Ilumina paired reads
 
- <sub>
+  <sub>
 
- ```
- #SampleID       fastqFile       SequencingRun   CombineSamples  ForwardPrimer   ReversePrimer
- SMA-1003_Is     reads/SRR11620781_1.fq.gz,reads/SRR11620781_2.fq.gz       run_MyS I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
- ```
+  ```
+  #SampleID       fastqFile       SequencingRun   CombineSamples  ForwardPrimer   ReversePrimer
+  SMA-1003_Is     reads/SRR11620781_1.fq.gz,reads/SRR11620781_2.fq.gz       run_MyS I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+  ```
   
- </sub>
+  </sub>
 
 * metadata for the PacBio reads
 

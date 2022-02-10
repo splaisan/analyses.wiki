@@ -191,7 +191,7 @@ Please share with us your own successful experience using Qiime or other tools f
 
 [[https://github.com/splaisan/analyses/blob/master/pictures/lotus2.png|width=400px]]
 
-The LotuS2 pipeline was run on all samples using a metadata configuration file describing sample characteristics.
+The LotuS2 pipeline was run on all samples using a configuration file with metadata.
 
 <sub>
 

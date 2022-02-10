@@ -175,7 +175,7 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 ## Metagenomics profiling
 
-In thsi study , several parameters are explored including:
+In this study , several parameters are explored including:
 
 * the efficiency of 16S classification from short and long reads
 * the difference between raw PacBio subreads and their CCS HiFI consensus versions
@@ -196,16 +196,18 @@ Please share with us your own successful experience using Qiime or other tools f
 
 The LotuS2 pipeline was run on all samples using a metadata configuration file describing sample characteristics.
 
+<sub>
 ```
 #SampleID       fastqFile       SequencingRun   ForwardPrimer   ReversePrimer
 SMA-1003        SRR11620781_1.fastq.gz,SRR11620781_2.fastq.gz   I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-SMA-1003        SRR11606871_filtered_337F_805R.fq.gz    A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-SMA-1003        SRR12358170_filtered_337F_805R.fq.gz    B       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-SMA-1003        SRR12371719_filtered_337F_805R.fq.gz    C       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR12358170_filtered_337F_805R.fq.gz    A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR12371719_filtered_337F_805R.fq.gz    A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR11606871_filtered_337F_805R.fq.gz    B       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR12358170_filtered_27F_1492Rw.fq.gz   C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+SMA-1003        SRR12371719_filtered_27F_1492Rw.fq.gz   C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
 SMA-1003        SRR11606871_filtered_27F_1492Rw.fq.gz   D       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
-SMA-1003        SRR12358170_filtered_27F_1492Rw.fq.gz   E       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
-SMA-1003        SRR12371719_filtered_27F_1492Rw.fq.gz   W       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
 ```
+</sub>
 
 ## LotuS2 References
 

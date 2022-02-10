@@ -77,7 +77,7 @@ This composition is further referred to as **ground-truth**.
 
 The sequencing data, publicly available from the NCBI ''Short Read Archive'', was downloaded and converted back to fastQ from the following accessions:
 
-* PacBio Sequel-II fastq WGS **raw subreads before CCS**
+* PacBio Sequel-II fastq (from bam) WGS **raw subreads before CCS**
 
   * PacBio Sequel-II fastq WGS data (**run1**): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 

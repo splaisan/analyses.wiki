@@ -158,7 +158,7 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 * metrics for the V3-V4 16S extracted reads
 
-  | dataset     | 16S V3-V4 |  %tot  |  total bps  | avg len |
+  | dataset     |   reads   |  %tot  |  total bps  | avg len |
   |-------------|----------:|-------:|------------:|--------:|
   | SRR12358170 |   421'092 |   0.7% | 246'785'634 |     586 |
   | SRR12371719 |           |        |             |         |
@@ -166,9 +166,9 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 * metrics for the V1-V9 16S extracted reads
 
-  | dataset     | 16S V1-V9 |  %tot  |  total bps  | avg len |
+  | dataset     |   reads   |  %tot  |  total bps  | avg len |
   |-------------|----------:|-------:|------------:|--------:|
-  | SRR12358170 |           |        |             |         |
+  | SRR12358170 |   432'260 |   0.7% | 746'990'559 |   1'728 |
   | SRR12371719 |   418'882 |   0.7% | 722'107'369 |   1'724 |
   | SRR11606871 |    80'242 |   1.4% | 134'994'486 |   1'682 |
 

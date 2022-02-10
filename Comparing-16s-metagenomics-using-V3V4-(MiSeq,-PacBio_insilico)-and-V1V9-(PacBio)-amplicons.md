@@ -175,7 +175,14 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 ## Metagenomics profiling
 
-Not only do we compare here the efficiency of the two platforms but we also evaluate several popular pipelines to select the best suited one for our internal workflow.
+In thsi study , several parameters are explored including:
+
+* the efficiency of 16S classification from short and long reads
+* the difference between raw PacBio subreads and their CCS HiFI consensus versions
+* the effect of sequencing coverage on 16S classification
+* the difference between results obtained with different popular pipelines
+
+The aim of this comparison is to select the best suited one for our internal workflow.
 
 Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup>[2](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup>[3](#Ozkurt2021)</sup>).
 

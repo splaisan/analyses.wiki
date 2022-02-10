@@ -79,9 +79,9 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 * PacBio Sequel-II fastq (from bam) WGS **raw subreads before CCS**
 
-  * PacBio Sequel-II fastq WGS data (**run1**): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
+  * **run1**: [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
-  * PacBio Sequel-II fastq WGS data (**run2**): [SRX8857529 (SRR12371719)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
+  * **run2**: [SRX8857529 (SRR12371719)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
   <details><summary>info</summary>
   <p>

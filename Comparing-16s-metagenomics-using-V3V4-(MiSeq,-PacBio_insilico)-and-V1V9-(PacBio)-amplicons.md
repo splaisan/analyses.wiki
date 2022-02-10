@@ -77,11 +77,11 @@ This composition is further referred to as **ground-truth**.
 
 The sequencing data, publicly available from the NCBI ''Short Read Archive'', was downloaded and converted back to fastQ from the following accessions:
 
-* PacBio Sequel-II fastq WGS raw subreads before CCS
+* PacBio Sequel-II fastq WGS **raw subreads before CCS**
 
-  * PacBio Sequel-II fastq WGS data (run1: HiFi reads from CCS): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
+  * PacBio Sequel-II fastq WGS data (**run1**): [SRX8857529 (SRR12358170)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
-  * PacBio Sequel-II fastq WGS data (run2: ): [SRX8857529 (SRR12371719)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
+  * PacBio Sequel-II fastq WGS data (**run2**): [SRX8857529 (SRR12371719)](https://www.ncbi.nlm.nih.gov/sra/SRX8857529[accn])
 
   <details><summary>info</summary>
   <p>
@@ -91,7 +91,7 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
   </p>
   </details>
 
-* PacBio Sequel-II fastq WGS HiFi reads from CCS of the above two runs: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
+* PacBio Sequel-II fastq WGS **HiFi reads from CCS of the above two runs**: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
 
   <details><summary>info</summary>
   <p>

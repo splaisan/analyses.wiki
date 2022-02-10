@@ -104,20 +104,20 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 * Illumina Miseq paired-read (2x300) fastq data: [SRX8184924 (SRR11620781)](https://www.ncbi.nlm.nih.gov/sra/SRX8184924[accn])
 
-  <details><summary>info</summary>
-  <p>
-
-  ![SRX8184924_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8184924_data.png)
-
-  * metrics for the Illumina PE600 paired reads (V3V4 amplicons)
-
-    | dataset       |  reads  | tot length  |
-    |---------------|--------:|------------:|
-    | SRR11620781_1 | 409'421 | 122'826'300 |
-    | SRR11620781_2 | 409'421 | 122'826'300 |
-
-  </p>
-  </details>
+    <details><summary>info</summary>
+    <p>
+  
+    ![SRX8184924_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8184924_data.png)
+  
+    * metrics for the Illumina PE600 paired reads (V3V4 amplicons)
+  
+      | dataset       |  reads  | tot length  |
+      |---------------|--------:|------------:|
+      | SRR11620781_1 | 409'421 | 122'826'300 |
+      | SRR11620781_2 | 409'421 | 122'826'300 |
+  
+    </p>
+    </details>
 
 ## PacBio Data pre-processing
 

@@ -209,8 +209,6 @@ Phylogenetic tree building
 
 ## References
 
-<a name="johnson2019">1</a>: Johnson et al, 2019 ([doi](https://doi.org/10.1038/s41467-019-13036-1))
-
-<a name="callahan2016">2</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869))
-
-<a name="Ozkurt2021">3</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1))
+<a name="johnson2019">1</a>: Johnson et al, 2019 ([doi](https://doi.org/10.1038/s41467-019-13036-1))<br>
+<a name="callahan2016">2</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869))<br>
+<a name="Ozkurt2021">3</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1))<br>

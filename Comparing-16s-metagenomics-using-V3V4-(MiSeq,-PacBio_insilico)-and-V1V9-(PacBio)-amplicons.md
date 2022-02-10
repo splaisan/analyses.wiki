@@ -91,7 +91,8 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
   </p>
   </details>
 
-* PacBio Sequel-II fastq WGS **HiFi reads from CCS of the above two runs**: [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
+* PacBio Sequel-II fastq WGS **HiFi reads from CCS of the above two runs**: 
+  * [SRX8173258 (SRR11606871)](https://www.ncbi.nlm.nih.gov/sra/SRX8173258[accn])
 
   <details><summary>info</summary>
   <p>

@@ -123,7 +123,7 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 ## PacBio Data pre-processing
 
-The SRA PacBio data is not amplicon but *whole genome sequencing* (WGS) read data. It can be fed to the LotuS2 pipeline as such but the classification will take a lot of overhead time due to non-16S containing reads.
+The SRA PacBio data is not amplicon but *whole genome sequencing* (WGS) read data used to denovo assemble a mock community <sup>[1](#Hon2020)</sup>. It can be fed to the LotuS2 pipeline as such but the classification will take a lot of overhead time due to non-16S containing reads.
 
 In order to speed-up the process, we fist process the WGS data with our previously developed **[InSilico_PCR pipeline](https://github.com/Nucleomics-VIB/InSilico_PCR)** to trim 16S-containing reads and produce **in-silico 16S amplicon data**.
 
@@ -137,7 +137,7 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
   **337F**="GACTCCTACGGGAGGCWGCAG"<br>
   **805R**=GACTACHVGGGTATCTAATCC"
 
-NOTE: more primer sets can be used to produce data similar to that published in <sup>[1](#johnson2019)</sup>
+NOTE: more primer sets can be used to produce data similar to that published in <sup>[2](#johnson2019)</sup>
 
 ```
 # example command with edited script
@@ -184,15 +184,28 @@ In thsi study , several parameters are explored including:
 
 The aim of this comparison is to select the best suited one for our internal workflow.
 
-Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup>[2](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup>[3](#Ozkurt2021)</sup>).
+Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup>[3](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup>[4](#Ozkurt2021)</sup>).
 
 The also very popular **Qiime-2** suite is not included as it is still not fully validated for PacBio HiFi long-reads (to our knowledge), but it may also as read work from posts on the [Qiime2 forum](https://github.com/qiime2/q2-dada2/pull/135)).
 
 Please share with us your own successful experience using Qiime or other tools for a similar purpose.
 
-## LotuS2 analysis of the Illumina data
+## LotuS2 analysis of the different datasets
 
 [[https://github.com/splaisan/analyses/blob/master/pictures/lotus2.png|width=400px]]
+
+The LotuS2 pipeline was run on all samples using a metadata configuration file describing sample characteristics.
+
+```
+#SampleID       fastqFile       SequencingRun   ForwardPrimer   ReversePrimer
+SMA-1003        SRR11620781_1.fastq.gz,SRR11620781_2.fastq.gz   I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR11606871_filtered_337F_805R.fq.gz    A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR12358170_filtered_337F_805R.fq.gz    B       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR12371719_filtered_337F_805R.fq.gz    C       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003        SRR11606871_filtered_27F_1492Rw.fq.gz   D       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+SMA-1003        SRR12358170_filtered_27F_1492Rw.fq.gz   E       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+SMA-1003        SRR12371719_filtered_27F_1492Rw.fq.gz   W       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+```
 
 ## LotuS2 References
 
@@ -220,6 +233,7 @@ Phylogenetic tree building
 
 ## References
 
-<a name="johnson2019">1</a>: Johnson et al, 2019 ([doi](https://doi.org/10.1038/s41467-019-13036-1))<br>
-<a name="callahan2016">2</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869))<br>
-<a name="Ozkurt2021">3</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1))<br>
+<a name="Hon2020">1</a>: Hon et al, 2020 ([doi](https://doi.org/10.1038/s41597-020-00743-4))<br>
+<a name="johnson2019">2</a>: Johnson et al, 2019 ([doi](https://doi.org/10.1038/s41467-019-13036-1))<br>
+<a name="callahan2016">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869))<br>
+<a name="Ozkurt2021">4</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1))<br>

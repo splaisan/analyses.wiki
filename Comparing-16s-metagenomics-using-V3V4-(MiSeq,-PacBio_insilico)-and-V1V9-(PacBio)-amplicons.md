@@ -15,6 +15,8 @@ This page reports the comparison of two sequencing platforms and several analysi
 
 The sample mix, labelled **MSA-1003** is commercially available through ATCC (https://www.atcc.org/products/msa-1003) and was used to prepare libraries sequenced on both Illumina MiSeq and PacBio Sequel-II.
 
+This mock metagenome community is composed of 20 bacterial organisms mixed at relative amounts differing by 900-fold from highest to lowest. The files represent two Sequel II SMRT Cell 8M runs containing 5.6M sequencing reads (aka. polymerase reads) with 59.1 Gb of HiFi sequences after CCS which corresponds to between ~3 and ~5,000-fold coverage of the individual bacterial genomes. The average read length is 10.5kb with an average RQ value of 35.
+
   <details><summary>details</summary>
   <p>
 
@@ -146,9 +148,11 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 | dataset     | WGS reads  |    total bps    | avg length |
 |-------------|-----------:|----------------:|-----------:|
-| SRR11606871 |  5'646'628 |  59'145'712'992 |     10'475 |
 | SRR12358170 | 57'269'742 | 511'610'523'859 |      8'933 |
 | SRR12371719 | 57'005'189 | 507'041'536'716 |      8'895 |
+| SRR11606871§ |  5'646'628 |  59'145'712'992 |     10'475 |
+
+§ HiFi reads resulting from the the CCS analysis of the above two subread datasets
 
 ### In-Silico extracted sequences were analyzed and returned the following metrics:
 
@@ -156,17 +160,17 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
   | dataset     | 16S V3-V4 |  %tot  |  total bps  | avg len |
   |-------------|----------:|-------:|------------:|--------:|
-  | SRR11606871 |    85'819 |   1.5% |  42'400'826 |     494 |
   | SRR12358170 |   421'092 |   0.7% | 246'785'634 |     586 |
   | SRR12371719 |           |        |             |         |
+  | SRR11606871 |    85'819 |   1.5% |  42'400'826 |     494 |
 
 * metrics for the V1-V9 16S extracted reads
 
   | dataset     | 16S V1-V9 |  %tot  |  total bps  | avg len |
   |-------------|----------:|-------:|------------:|--------:|
-  | SRR11606871 |    80'242 |   1.4% | 134'994'486 |   1'682 |
   | SRR12358170 |           |        |             |         |
   | SRR12371719 |   418'882 |   0.7% | 722'107'369 |   1'724 |
+  | SRR11606871 |    80'242 |   1.4% | 134'994'486 |   1'682 |
 
 
 ## Metagenomics profiling

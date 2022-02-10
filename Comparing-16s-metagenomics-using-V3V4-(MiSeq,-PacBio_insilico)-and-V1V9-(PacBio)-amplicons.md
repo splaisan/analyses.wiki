@@ -196,14 +196,14 @@ The LotuS2 pipeline was run on all samples using a metadata configuration file d
 <sub>
 
 ```
-#SampleID       fastqFile       SequencingRun   ForwardPrimer   ReversePrimer
-SMA-1003        SRR11620781_1.fastq.gz,SRR11620781_2.fastq.gz   I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-SMA-1003        SRR12358170_filtered_337F_805R.fq.gz    A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-SMA-1003        SRR12371719_filtered_337F_805R.fq.gz    A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-SMA-1003        SRR11606871_filtered_337F_805R.fq.gz    B       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-SMA-1003        SRR12358170_filtered_27F_1492Rw.fq.gz   C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
-SMA-1003        SRR12371719_filtered_27F_1492Rw.fq.gz   C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
-SMA-1003        SRR11606871_filtered_27F_1492Rw.fq.gz   D       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+#SampleID       fastqFile       SequencingRun   CombineSamples  ForwardPrimer   ReversePrimer
+SMA-1003_Is     reads/SRR11620781_1.fastq.gz,reads/SRR11620781_2.fastq.gz       run_MyS I       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003_P1s    reads/SRR12358170_filtered_337F_805R.fq.gz      runPB1          A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003_P2s    reads/SRR12371719_filtered_337F_805R.fq.gz      runPB2          A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003_P3s    reads/SRR11606871_filtered_337F_805R.fq.gz      runPB3  B       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
+SMA-1003_P1L    reads/SRR12358170_filtered_27F_1492Rw.fq.gz     runPB1  C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+SMA-1003_P2L    reads/SRR12371719_filtered_27F_1492Rw.fq.gz     runPB2  C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+SMA-1003_P3L    reads/SRR11606871_filtered_27F_1492Rw.fq.gz     runPB3  D       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
 ```
 
 </sub>

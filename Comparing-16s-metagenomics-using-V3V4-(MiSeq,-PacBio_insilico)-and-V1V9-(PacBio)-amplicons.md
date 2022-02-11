@@ -6,8 +6,8 @@ This page reports the comparison of two sequencing platforms and several analysi
 
 Several parameters are explored including:
 
-[ ] the 16S classification efficiency from short and long reads
-[ ] the difference between raw PacBio raw subreads (error rate ~10%) and their CCS HiFI consensus versions (error rate <0.2%)
+- [ ] the 16S classification efficiency from short and long reads
+- [x] the difference between raw PacBio raw subreads (error rate ~10%) and their CCS HiFI consensus versions (error rate <0.2%)
 * the effect of sequencing coverage depth on 16S classification
 * the difference between results obtained using different popular pipelines
 

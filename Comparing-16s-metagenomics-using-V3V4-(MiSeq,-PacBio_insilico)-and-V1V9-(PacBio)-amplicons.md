@@ -127,13 +127,13 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
 
 ## PacBio Data pre-processing
 
-The SRA PacBio data is not amplicon but *whole genome sequencing* (WGS) read data used to denovo assemble a mock community <sup>[1](#Hon2020)</sup>. It can be fed to the LotuS2 pipeline as such but the classification will take a lot of overhead time due to non-16S containing reads.
+The SRA PacBio data is not amplicon but *whole genome sequencing* (WGS) read data used to denovo assemble a mock community <sup name="a1">[1](#Hon2020)</sup>. It can be fed to the LotuS2 pipeline as such but the classification will take a lot of overhead time due to non-16S containing reads.
 
 In order to speed-up the process, we fist process the WGS data with our previously developed **[InSilico_PCR pipeline](https://github.com/Nucleomics-VIB/InSilico_PCR)** to trim 16S-containing reads and produce **in-silico 16S amplicon data**.
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
- ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_regions_Yang.png) reproduced from <sup name="a5">[5](#Yang2016)</sup>
+ ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_regions_Yang.png) reproduced from <sup name="a2">[2](#Yang2016)</sup>
 
 * **V1-V9**: full-length 16S (~1.7kb) amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>
@@ -147,7 +147,7 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
   **16S_8F**="AGRGTTYGATYMTGGCTCAG"<br>
   **23S_2490R**=CGACATCGAGGTGCCAAAC"
 
-NOTE: more primer sets can be used to produce data similar to that published in <sup>[2](#johnson2019)</sup>
+NOTE: more primer sets can be used to produce data similar to that published in <sup name="a3">[3](#johnson2019)</sup>
 
 ```
 # example command with edited script
@@ -185,7 +185,7 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 ## Metagenomics profiling
 
-Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup>[3](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup>[4](#Ozkurt2021)</sup>).
+Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup>[4](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup name="a4">[5](#Ozkurt2021)</sup>).
 
 The also very popular **Qiime-2** suite is not included as it is still not fully validated for PacBio HiFi long-reads (to our knowledge), but it may also as read work from posts on the [Qiime2 forum](https://github.com/qiime2/q2-dada2/pull/135)).
 
@@ -254,7 +254,7 @@ Phylogenetic tree building
 ## References
 
 <a name="Hon2020">1</a>: Hon et al, 2020 ([doi](https://doi.org/10.1038/s41597-020-00743-4)) [↩](#a1)<br>
-<a name="johnson2019">2</a>: Johnson et al, 2019 ([doi](https://doi.org/10.1038/s41467-019-13036-1)) [↩](#a2)<br>
-<a name="callahan2016">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a3)<br>
-<a name="Ozkurt2021">4</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1)) [↩](#a4)<br>
-<a name="Yang2016">5</a>: Yang et al, 2016([doi](https://doi.org/10.1186/s12859-016-0992-y)) [↩](#a5)<br>
+<a name="Yang2016">2</a>: Yang et al, 2016([doi](https://doi.org/10.1186/s12859-016-0992-y)) [↩](#a2)<br>
+<a name="johnson2019">3</a>: Johnson et al, 2019 ([doi](https://doi.org/10.1038/s41467-019-13036-1)) [↩](#a3)<br>
+<a name="callahan2016">4</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a4)<br>
+<a name="Ozkurt2021">5</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1)) [↩](#a5)<br>

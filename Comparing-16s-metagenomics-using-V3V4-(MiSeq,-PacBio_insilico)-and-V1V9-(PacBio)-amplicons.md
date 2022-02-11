@@ -185,7 +185,7 @@ The raw WGS data fed to the _InSilicoPCR_ pipeline was as follows:
 
 ## Metagenomics profiling
 
-Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup>[4](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup name="a4">[5](#Ozkurt2021)</sup>).
+Because we work here with both short and long-read data, we considered the very commonly used **DADA2** pipeline ([web](https://benjjneb.github.io/dada2/index.html) <sup name="a4">[4](#callahan2016)</sup>) as well as the more recent **LotuS2** workflow integrating several additional tools in a single command ([web](http://lotus2.earlham.ac.uk/) <sup name="a5">[5](#Ozkurt2021)</sup>).
 
 The also very popular **Qiime-2** suite is not included as it is still not fully validated for PacBio HiFi long-reads (to our knowledge), but it may also as read work from posts on the [Qiime2 forum](https://github.com/qiime2/q2-dada2/pull/135)).
 

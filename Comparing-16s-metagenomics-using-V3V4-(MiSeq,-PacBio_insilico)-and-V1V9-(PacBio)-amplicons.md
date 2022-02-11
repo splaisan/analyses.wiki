@@ -133,7 +133,7 @@ In order to speed-up the process, we fist process the WGS data with our previous
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
- ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_regions_Yang.png) reproduced from <sup id="Yang2016">[5](#f5)</sup>
+ ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_regions_Yang.png) reproduced from <sup id="a5">[5](#Yang2016)</sup>
 
 * **V1-V9**: full-length 16S (~1.7kb) amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>
@@ -257,4 +257,4 @@ Phylogenetic tree building
 <a name="johnson2019">2</a>: Johnson et al, 2019 ([doi](https://doi.org/10.1038/s41467-019-13036-1))<br>
 <a name="callahan2016">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869))<br>
 <a name="Ozkurt2021">4</a>: Ozkurt et al, 2021([doi](https://www.biorxiv.org/content/10.1101/2021.12.24.474111v1))<br>
-<a name="Yang2016">5</a>: Yang et al, 2016([doi](https://doi.org/10.1186/s12859-016-0992-y))<br>
+<a name="Yang2016">5</a>: Yang et al, 2016([doi](https://doi.org/10.1186/s12859-016-0992-y)) [↩](#a5)<br>

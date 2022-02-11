@@ -137,7 +137,7 @@ The next figure shows arrows indicating the location of the 16S primers used her
 
  ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_primers.png?raw=true)
 
- ![16S_regions](pictures/16S_regions_Yang.png) taken from <sup id="a5">[5](#f5)</sup>
+ ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_regions_Yang.png) taken from <sup id="a5">[5](#f5)</sup>
 
 * **V1-V9**: full-length 16S (~1.7kb) amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>

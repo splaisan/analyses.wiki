@@ -137,13 +137,17 @@ The next figure shows arrows indicating the location of the 16S primers used her
 
  ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_primers.png?raw=true)
 
-* **V1-V9**: full-length 16S amplicon<br>
+* **V1-V9**: full-length 16S (~1.7kb) amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>
   **1492Rw**="CGGTWACCTTGTTACGACTT"
 
-* **V3-V4**: Illumina-like shorter amplicon<br>
+* **V3-V4**: Illumina-like shorter (~0.6kb) amplicon<br>
   **337F**="GACTCCTACGGGAGGCWGCAG"<br>
   **805R**=GACTACHVGGGTATCTAATCC"
+
+* **16S-23S**: ONT / PacBio long amplicon (~4.4kb) including the full 16S = ITS + 23S (5' fragment)<br>
+  **16S_8F**="AGRGTTYGATYMTGGCTCAG"<br>
+  **23S_2490R**=CGACATCGAGGTGCCAAAC"
 
 NOTE: more primer sets can be used to produce data similar to that published in <sup>[2](#johnson2019)</sup>
 
@@ -215,9 +219,12 @@ The LotuS2 pipeline (v2.19) was run on all samples using a configuration file wi
   SMA-1003_P1s    reads/SRR12358170_filtered_337F_805R.fq.gz      runPB1          A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
   SMA-1003_P2s    reads/SRR12371719_filtered_337F_805R.fq.gz      runPB2          A       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
   SMA-1003_P3s    reads/SRR11606871_filtered_337F_805R.fq.gz      runPB3  B       CCTACGGGNGGCWGCAG       GACTACHVGGGTATCTAATCC
-  SMA-1003_P1L    reads/SRR12358170_filtered_27F_1492Rw.fq.gz     runPB1  C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
-  SMA-1003_P2L    reads/SRR12371719_filtered_27F_1492Rw.fq.gz     runPB2  C       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
-  SMA-1003_P3L    reads/SRR11606871_filtered_27F_1492Rw.fq.gz     runPB3  D       AGRGTTYGATYMTGGCTCAG    RGYTACCTTGTTACGACTT
+  SMA-1003_P1L    reads/SRR12358170_filtered_27F_1492Rw.fq.gz     runPB1  C       AGAGTTTGATCMTGGCTCAG    CGGTWACCTTGTTACGACTT
+  SMA-1003_P2L    reads/SRR12371719_filtered_27F_1492Rw.fq.gz     runPB2  C       AGAGTTTGATCMTGGCTCAG    CGGTWACCTTGTTACGACTT
+  SMA-1003_P3L    reads/SRR11606871_filtered_27F_1492Rw.fq.gz     runPB3  D       AGAGTTTGATCMTGGCTCAG    CGGTWACCTTGTTACGACTT
+  SMA-1003_P1X    reads/SRR12358170_filtered_16S_8F_23S_2490R.fq.gz     runPB1  E       AGRGTTYGATYMTGGCTCAG    CGACATCGAGGTGCCAAAC
+  SMA-1003_P2X    reads/SRR12371719_filtered_16S_8F_23S_2490R.fq.gz     runPB2  E       AGRGTTYGATYMTGGCTCAG    CGACATCGAGGTGCCAAAC
+  SMA-1003_P3X    reads/SRR11606871_filtered_16S_8F_23S_2490R.fq.gz     runPB3  F       AGRGTTYGATYMTGGCTCAG    CGACATCGAGGTGCCAAAC
   ```
 
   </sub>

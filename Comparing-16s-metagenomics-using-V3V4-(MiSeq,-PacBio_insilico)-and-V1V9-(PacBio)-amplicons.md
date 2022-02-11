@@ -135,7 +135,7 @@ The InSilico_PCR pipeline is run with two sets of primer sequences in order to p
 
  ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_regions_Yang.png) reproduced from <sup name="a2">[2](#Yang2016)</sup>
 
-* **V1-V9**: full-length 16S (~1.7kb) amplicon<br>
+* **V1-V9**: full-length 16S (~1.5kb) amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>
   **1492Rw**="CGGTWACCTTGTTACGACTT"
 

@@ -1,5 +1,5 @@
 <sub>_(last edit: 2022-02-07)_</sub>
-
+`last-modified`
 ## Aim
 
 This page reports the comparison of two sequencing platforms and several analysis tools for the metagenomics profiling of a synthetic dataset composed of a defined mixture of individual bacterial genomes.

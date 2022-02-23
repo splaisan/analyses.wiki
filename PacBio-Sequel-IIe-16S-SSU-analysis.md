@@ -378,11 +378,11 @@ We ran commands taken from the online DADA2 tutorial posted on github.io <sup na
 
 ## dadasnake
 
-<sup name="a4">[4](#2021)</sup>
+<sup name="a5">[5](#2021)</sup>
 
 ## Lotus2
 
-<sup name="a5">[5](#2021)</sup>
+<sup name="a6">[6](#2021)</sup>
 
 
 

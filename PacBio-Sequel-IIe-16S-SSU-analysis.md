@@ -43,7 +43,7 @@ The amplicon sequencing data used in this project was published by **Park et al*
 
 The paper reports results obtained from 8 different mock communities mixed from Korea registered accessions and detailed in the next tables.
 
-![Park2021_fig1.png](https://github.com/splaisan/analyses/blob/master/pictures/Park2021-fig1.png)
+![Park2021-fig1.png](https://github.com/splaisan/analyses/blob/master/pictures/Park2021-fig1.png)
 
   <details><summary>Accessions</summary>
   <p>

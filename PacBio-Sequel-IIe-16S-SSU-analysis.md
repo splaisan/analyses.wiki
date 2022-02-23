@@ -126,6 +126,8 @@ The paper reports results obtained from 8 different mock communities mixed from 
   </p>
   </details>
 
+*[[back-to-top](#top)]*  
+
 ### Sequencing DATA
 
 The data used in this study was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup>.
@@ -393,6 +395,8 @@ PRJEB45207	SAMEA8898626	ERX5644696	ERR6004136	1869227	bacterium	ftp.sra.ebi.ac.u
   </p>
   </details>
 
+*[[back-to-top](#top)]*  
+
 ## Selected tools
 
 ### DADA2
@@ -401,15 +405,21 @@ The **DADA2** Bioconductor package (v1.22) is an improved version of the origina
 
 We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io <sup name="a4">[4](#dada2tut2021)</sup>
 
+*[[back-to-top](#top)]*  
+
 ### dadasnake
 
  (snakemake workflow)
 
 <sup name="a5">[5](#dadasnake2020)</sup>
 
+*[[back-to-top](#top)]*  
+
 ### Lotus2
 
 <sup name="a6">[6](#lotus22021)</sup>
+
+*[[back-to-top](#top)]*  
 
 ### Ampliseq
 
@@ -417,9 +427,15 @@ We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io
 
 <sup name="a7">[7](#Ampliseq)</sup>
 
+*[[back-to-top](#top)]*  
+
 ## Results
 
+*[[back-to-top](#top)]*  
+
 ## Discussion
+
+*[[back-to-top](#top)]*  
 
 ## References
 
@@ -431,3 +447,4 @@ We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io
 <a name="lotus22021">6</a>: Özkurt et al, 2021 ([doi](https://doi.org/10.1101/2021.12.24.474111)) [↩](#a6)<br>
 <a name="Ampliseq">7</a>: Weißbecker et al, 2020 ([link](https://nf-co.re/ampliseq)) [↩](#a6)<br>
  
+*[[back-to-top](#top)]*

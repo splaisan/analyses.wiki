@@ -15,7 +15,7 @@ This is not a complete comparison and the aim is to find a practical optimum bet
 
 The data used in this study was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup> to meet a similar goal.
 
-Read data was downloaded from **SRA** based on the metadata table shown below and using the NCBI SRA_tools <sup name="a2">[2](#SRAtools)</sup>.
+Read data was downloaded from **SRA** based on the metadata table shown below and converted back to fastQ using *fasterq-dump* as part of NCBI SRA tools <sup name="a2">[2](#SRAtools)</sup> .
 
   <details><summary>SRA metadata</summary>
   <p>

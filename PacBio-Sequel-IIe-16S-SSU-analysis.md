@@ -16,7 +16,7 @@
 * **[[Lotus2](#lotus2)]**
 * **[[Ampliseq](#ampliseq)]**
 
-**[[Discussion](#discussion)]**
+**[[Results](#results)]**
 
 **[[Discussion](#discussion)]**
 

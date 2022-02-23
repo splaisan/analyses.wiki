@@ -371,24 +371,29 @@ The paper reports results obtained from 8 different mock communities mixed from 
 
 ## DADA2
 
-The DADA2 Bioconductor package is an improved version of the original package and was published <sup name="a3">[3](dada2paper#2016)</sup>.
-We ran commands taken from the online DADA2 tutorial posted on github.io <sup name="a4">[4](#dada2tut2021)</sup>
+The **DADA2** Bioconductor package (v1.22) is an improved version of the original package and was published by Callahan et al in 2016 <sup name="a3">[3](#dada22016)</sup>.
 
+We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io <sup name="a4">[4](#dada2tut2021)</sup>
 
+## dadasnake (snakemake workflow)
 
-## dadasnake
-
-<sup name="a5">[5](#2021)</sup>
+<sup name="a5">[5](#dadasnake2020)</sup>
 
 ## Lotus2
 
-<sup name="a6">[6](#2021)</sup>
+<sup name="a6">[6](#lotus22021)</sup>
 
+## Ampliseq (Nextflow workflow)
 
+<sup name="a7">[7](#Ampliseq)</sup>
 
 ## References
 
 <a name="Park2021">1</a>: Park et al, 2021 ([doi](https://doi.org/10.3389/fmicb.2021.715500)) [↩](#a1)<br>
 <a name="SRAtools">2</a>: NCBI SRA tools on github ([link](https://github.com/ncbi/sra-tools)) [↩](#a2)<br>
-<a name="dada2paper">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a3)<br>
+<a name="dada22016">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a3)<br>
 <a name="dada2tut">4</a>: DADA2 v1.16 github.io tutorial ([link](https://benjjneb.github.io/dada2/tutorial.html)) [↩](#a4)<br>
+<a name="dadasnake2020">5</a>: Weißbecker et al, 2020 ([doi](https://doi.org/10.1093/gigascience/giaa135)) [↩](#a5)<br>
+<a name="lotus22021">6</a>: Özkurt et al, 2021 ([doi](https://doi.org/10.1101/2021.12.24.474111)) [↩](#a6)<br>
+<a name="Ampliseq">7</a>: Weißbecker et al, 2020 ([link](https://nf-co.re/ampliseq)) [↩](#a6)<br>
+ 

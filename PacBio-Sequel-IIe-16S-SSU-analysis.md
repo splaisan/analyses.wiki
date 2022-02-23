@@ -1,5 +1,24 @@
 <sub>_(last edit: 2022-02-23)_</sub>
 
+### Table of Contents
+
+**[[Aim](#aim)]**
+
+**[[Sequencing DATA](#sequencingdata)]**
+
+**[[Selected tools](#selectedtools)]**
+
+* **[[DADA2](#dada2)]**
+* **[[dadasnake](#dadasnake)]**
+* **[[Lotus2](#lotus2)]**
+* **[[Ampliseq](#ampliseq)]**
+
+**[[Discussion](#discussion)]**
+
+**[[References](#references)]**
+
+<hr>
+
 ## Aim
 
 This page explores different tools for the analysis of 16S amplicon sequencing data obtained on teh Sequel-IIE
@@ -375,7 +394,9 @@ The **DADA2** Bioconductor package (v1.22) is an improved version of the origina
 
 We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io <sup name="a4">[4](#dada2tut2021)</sup>
 
-## dadasnake (snakemake workflow)
+## dadasnake
+
+ (snakemake workflow)
 
 <sup name="a5">[5](#dadasnake2020)</sup>
 
@@ -383,9 +404,13 @@ We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io
 
 <sup name="a6">[6](#lotus22021)</sup>
 
-## Ampliseq (Nextflow workflow)
+## Ampliseq
+
+ (Nextflow workflow)
 
 <sup name="a7">[7](#Ampliseq)</sup>
+
+## Discussion
 
 ## References
 

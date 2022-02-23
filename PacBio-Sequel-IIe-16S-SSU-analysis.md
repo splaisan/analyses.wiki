@@ -14,7 +14,8 @@ This is not a complete comparison and the aim is to find a practical optimum bet
 ## Sequencing DATA
 
 The data used in this study was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup> to meet a similar goal.
-Read data was downloaded from SRA based on the SRA table shown below.
+
+Read data was downloaded from **SRA** based on the metadata table shown below and using the NCBI SRA_tools <sup name="a2">[2](#SRAtools)</sup>.
 
   <details><summary>SRA metadata</summary>
   <p>
@@ -281,3 +282,4 @@ PRJEB45207	SAMEA8898626	ERX5644696	ERR6004136	1869227	bacterium	ftp.sra.ebi.ac.u
 ## References
 
 <a name="Park2021">1</a>: Park et al, 2021 ([doi](https://doi.org/10.3389/fmicb.2021.715500)) [↩](#a1)<br>
+<a name="SRAtools">2</a>: NCBI SRA tools on github ([link](https://github.com/ncbi/sra-tools)) [↩](#a2)<br>

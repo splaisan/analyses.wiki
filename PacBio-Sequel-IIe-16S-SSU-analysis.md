@@ -391,4 +391,4 @@ We ran commands taken from the online DADA2 tutorial posted on github.io <sup na
 <a name="Park2021">1</a>: Park et al, 2021 ([doi](https://doi.org/10.3389/fmicb.2021.715500)) [↩](#a1)<br>
 <a name="SRAtools">2</a>: NCBI SRA tools on github ([link](https://github.com/ncbi/sra-tools)) [↩](#a2)<br>
 <a name="dada2paper">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a3)<br>
-<a name="dada2tut">4</a>: Callahan et al, 2016 ([link](https://benjjneb.github.io/dada2/tutorial.html)) [↩](#a4)<br>
+<a name="dada2tut">4</a>: DADA2 v1.16 github.io tutorial ([link](https://benjjneb.github.io/dada2/tutorial.html)) [↩](#a4)<br>

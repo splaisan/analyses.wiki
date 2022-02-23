@@ -280,9 +280,42 @@ PRJEB45207	SAMEA8898626	ERX5644696	ERR6004136	1869227	bacterium	ftp.sra.ebi.ac.u
 
 ## Mock communities
 
-The paper reports results obtained from 8 different mock communities mixed as detailed in the newt table.
+The paper reports results obtained from 8 different mock communities mixed from 19 KCTC accessions and detailed in the next tables.
 
-  <details><summary>SRA metadata</summary>
+  <details><summary>Accessions</summary>
+  <p>
+
+<sub>
+
+
+| Number | Genus           | species                                       |
+|--------|-----------------|-----------------------------------------------|
+| 1      | Lactobacillus   | acidophilus                                   |
+| 2      |                 | Lacticaseibacillus casei                      |
+| 3      |                 | delbrueckii subsp. bulgaricus                 |
+| 4      |                 | Limosilactobacillus fermentum                 |
+| 5      |                 | gasseri                                       |
+| 6      |                 | helveticus                                    |
+| 7      |                 | Lacticaseibacillus paracasei subsp. paracasei |
+| 8      |                 | Lactiplantibacillus plantarum                 |
+| 9      |                 | Limosilactobacillus reuteri                   |
+| 10     |                 | Lacticaseibacillus rhamnosus                  |
+| 11     |                 | Ligilactobacillus salivarius                  |
+| 12     | Bifidobacterium | animalis subsp.   lactis                      |
+| 13     |                 | bifudum                                       |
+| 14     |                 | breve                                         |
+| 15     |                 | longum subsp.   longum                        |
+| 16     | Streptococcus   | thermophilus                                  |
+| 17     | Lactococcus     | lactis subsp. lactis                          |
+| 18     | Enterococcus    | faecalis                                      |
+| 19     |                 | faecium                                       |
+
+</sub>
+
+  </p>
+  </details>
+
+  <details><summary>Mock communities</summary>
   <p>
 
 <sub>

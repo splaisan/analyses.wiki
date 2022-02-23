@@ -54,7 +54,7 @@ The paper reports results obtained from 8 different mock communities mixed from 
 |--------|---------------------|----------------------------|
 | 1      | Lactobacillus       | acidophilus                |
 | 2      | Limosilactobacillus | fermentum                  |
-| 3      | Lactobacillus.      | gasseri                    |
+| 3      | Lactobacillus       | gasseri                    |
 | 4      | Lacticaseibacillus  | paracasei subsp. paracasei |
 | 5      | Limosilactobacillus | reuteri                    |
 | 6      | Bifidobacterium     | animalis subsp.   lactis   |

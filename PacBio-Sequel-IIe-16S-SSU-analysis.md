@@ -405,9 +405,9 @@ The tools selected here all use DADA2 for the processing of the amplicon data an
 
 ### DADA2
 
-The **DADA2** Bioconductor package (v1.22) is an improved version of the original package and was published by Callahan et al in 2016 <sup name="a4">[4](#dada22016)</sup>.
+The **DADA2** Bioconductor package (v1.22) is an improved version of the original DADA package and was published by *Callahan et al in 2016* <sup name="a4">[4](#dada22016)</sup>.
 
-We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io <sup name="a5">[5](#dada2tut2021)</sup>
+We ran a selection of commands taken from the online *DADA2 tutorial (v1.16)* posted on github.io <sup name="a5">[5](#dada2tut2021)</sup>
 
 *[[back-to-top](#top)]*  
 
@@ -415,23 +415,22 @@ We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io
 
  (snakemake workflow)
 
-<sup name="a6">[6](#dadasnake2020)</sup>
+The *dadasnake* **snakemake workflow** <sup name="a6">[6](#dadasnake2020)</sup> is based on DADA2 with addition of QC and annotation steps and performs additional tasks like computing of a tree and classification using several optional tools (dada2, mothur, decipher, blast). We did not perform all possible analyses with the pipeline in order to obtain data comparable with the other tools.
+
 
 *[[back-to-top](#top)]*  
 
 ### Lotus2
 
-<sup name="a7">[7](#lotus22021)</sup>
+Similarly to dadasnake, the *Lotus2 tool* <sup name="a7">[7](#lotus22021)</sup> is based on DADA2 for the core analysis but adds extra steps to better classify the data. It can be run on a cluster or on a server (done here) and can scale to a large number of sample (>10'000 reported by the authors).
+
 
 *[[back-to-top](#top)]*  
 
 ### Ampliseq
 
- (Nextflow workflow)
+The *Nextflow workflow* Ampliseq <sup name="a8">[8](#Ampliseq)</sup> is only cited here for completeness and will be evaluated at a later point as it uses QIIME2 which is broadly used for Illumina data and not yet validated for long-read analysis (although it should be applicable too).
 
-Ampliseq will be evaluated at a later point as it uses QIIME2 which is broadly used for Illumina data and not yet validated for long-read analysis (although it should be applicable too)
-
-<sup name="a8">[8](#Ampliseq)</sup>
 
 *[[back-to-top](#top)]*  
 

@@ -26,7 +26,7 @@
 
 ## Aim
 
-This page explores different tools for the analysis of 16S amplicon sequencing data obtained on teh Sequel-IIE
+This page explores different tools for the analysis of 16S amplicon sequencing data obtained on the Sequel-IIE
 
 Several parameters are explored including:
 
@@ -399,11 +399,15 @@ PRJEB45207	SAMEA8898626	ERX5644696	ERR6004136	1869227	bacterium	ftp.sra.ebi.ac.u
 
 ## Selected tools
 
+Several published tools were selected based on their use with PacBio long read amplicons. 
+
+The tools selected here all use DADA2 for the processing of the amplicon data and SILVA as database for the classification of the obtained OTU (Operational taxonomic unit) or ASV (*amplicon sequence variant*) entities. The latest version of SILVA (v138.1) <sup name="a3">[3](#silvadb)</sup> was chosen for classification as it represents the mosty up-to-date normalized set of bacterial references.
+
 ### DADA2
 
-The **DADA2** Bioconductor package (v1.22) is an improved version of the original package and was published by Callahan et al in 2016 <sup name="a3">[3](#dada22016)</sup>.
+The **DADA2** Bioconductor package (v1.22) is an improved version of the original package and was published by Callahan et al in 2016 <sup name="a4">[4](#dada22016)</sup>.
 
-We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io <sup name="a4">[4](#dada2tut2021)</sup>
+We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io <sup name="a5">[5](#dada2tut2021)</sup>
 
 *[[back-to-top](#top)]*  
 
@@ -411,13 +415,13 @@ We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io
 
  (snakemake workflow)
 
-<sup name="a5">[5](#dadasnake2020)</sup>
+<sup name="a6">[6](#dadasnake2020)</sup>
 
 *[[back-to-top](#top)]*  
 
 ### Lotus2
 
-<sup name="a6">[6](#lotus22021)</sup>
+<sup name="a7">[7](#lotus22021)</sup>
 
 *[[back-to-top](#top)]*  
 
@@ -425,7 +429,9 @@ We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io
 
  (Nextflow workflow)
 
-<sup name="a7">[7](#Ampliseq)</sup>
+Ampliseq will be evaluated at a later point as it uses QIIME2 which is broadly used for Illumina data and not yet validated for long-read analysis (although it should be applicable too)
+
+<sup name="a8">[8](#Ampliseq)</sup>
 
 *[[back-to-top](#top)]*  
 
@@ -441,10 +447,11 @@ We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io
 
 <a name="Park2021">1</a>: Park et al, 2021 ([doi](https://doi.org/10.3389/fmicb.2021.715500)) [↩](#a1)<br>
 <a name="SRAtools">2</a>: NCBI SRA tools on github ([link](https://github.com/ncbi/sra-tools)) [↩](#a2)<br>
-<a name="dada22016">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a3)<br>
-<a name="dada2tut">4</a>: DADA2 v1.16 github.io tutorial ([link](https://benjjneb.github.io/dada2/tutorial.html)) [↩](#a4)<br>
-<a name="dadasnake2020">5</a>: Weißbecker et al, 2020 ([doi](https://doi.org/10.1093/gigascience/giaa135)) [↩](#a5)<br>
-<a name="lotus22021">6</a>: Özkurt et al, 2021 ([doi](https://doi.org/10.1101/2021.12.24.474111)) [↩](#a6)<br>
-<a name="Ampliseq">7</a>: Weißbecker et al, 2020 ([link](https://nf-co.re/ampliseq)) [↩](#a6)<br>
+<a name="silvadb">3</a>: Callahan et al, 2016 ([link](https://www.arb-silva.de/documentation/release-1381/)) [↩](#a3)<br>
+<a name="dada22016">4</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a4)<br>
+<a name="dada2tut">5</a>: DADA2 v1.16 github.io tutorial ([link](https://benjjneb.github.io/dada2/tutorial.html)) [↩](#a5)<br>
+<a name="dadasnake2020">6</a>: Weißbecker et al, 2020 ([doi](https://doi.org/10.1093/gigascience/giaa135)) [↩](#a6)<br>
+<a name="lotus22021">7</a>: Özkurt et al, 2021 ([doi](https://doi.org/10.1101/2021.12.24.474111)) [↩](#a7)<br>
+<a name="Ampliseq">8</a>: Weißbecker et al, 2020 ([link](https://nf-co.re/ampliseq)) [↩](#a8)<br>
  
 *[[back-to-top](#top)]*

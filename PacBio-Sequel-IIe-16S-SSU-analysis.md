@@ -37,9 +37,11 @@ This is not a complete comparison and the aim is to find a practical optimum bet
 
 ## Data
 
+The amplicon sequencing data used in this project was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup>.
+
 ### Mock communities
 
-The paper reports results obtained from 8 different mock communities mixed from 19 KCTC accessions and detailed in the next tables.
+The paper reports results obtained from 8 different mock communities mixed from 19 KCTC bacterial accessions and detailed in the next tables.
 
   <details><summary>Accessions</summary>
   <p>
@@ -129,8 +131,6 @@ The paper reports results obtained from 8 different mock communities mixed from 
 *[[back-to-top](#top)]*  
 
 ### Sequencing DATA
-
-The data used in this study was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup>.
 
 The read data was downloaded from **SRA** based on the metadata table shown below and converted back to fastQ using *fasterq-dump* as part of NCBI SRA tools <sup name="a2">[2](#SRAtools)</sup> .
 

@@ -13,9 +13,9 @@ This is not a complete comparison and the aim is to find a practical optimum bet
 
 ## Sequencing DATA
 
-The data used in this study was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup> to meet a similar goal.
+The data used in this study was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup>.
 
-Read data was downloaded from **SRA** based on the metadata table shown below and converted back to fastQ using *fasterq-dump* as part of NCBI SRA tools <sup name="a2">[2](#SRAtools)</sup> .
+The read data was downloaded from **SRA** based on the metadata table shown below and converted back to fastQ using *fasterq-dump* as part of NCBI SRA tools <sup name="a2">[2](#SRAtools)</sup> .
 
   <details><summary>SRA metadata</summary>
   <p>
@@ -367,7 +367,28 @@ The paper reports results obtained from 8 different mock communities mixed from 
   </p>
   </details>
 
+# Selected tools
+
+## DADA2
+
+The DADA2 Bioconductor package is an improved version of the original package and was published <sup name="a3">[3](dada2paper#2016)</sup>.
+We ran commands taken from the online DADA2 tutorial posted on github.io <sup name="a4">[4](#dada2tut2021)</sup>
+
+
+
+## dadasnake
+
+<sup name="a4">[4](#2021)</sup>
+
+## Lotus2
+
+<sup name="a5">[5](#2021)</sup>
+
+
+
 ## References
 
 <a name="Park2021">1</a>: Park et al, 2021 ([doi](https://doi.org/10.3389/fmicb.2021.715500)) [↩](#a1)<br>
 <a name="SRAtools">2</a>: NCBI SRA tools on github ([link](https://github.com/ncbi/sra-tools)) [↩](#a2)<br>
+<a name="dada2paper">3</a>: Callahan et al, 2016 ([doi](https://doi.org/10.1038/nmeth.3869)) [↩](#a3)<br>
+<a name="dada2tut">4</a>: Callahan et al, 2016 ([link](https://benjjneb.github.io/dada2/tutorial.html)) [↩](#a4)<br>

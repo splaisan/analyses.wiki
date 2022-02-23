@@ -4,14 +4,19 @@
 
 **[[Aim](#aim)]**
 
-**[[Sequencing DATA](#sequencingdata)]**
+**[[DATA](#data)]**
 
-**[[Selected tools](#selectedtools)]**
+* **[[Mock communities](#mock-communities)]**
+* **[[Sequencing DATA](#sequencing-data)]**
+
+**[[Selected tools](#selected-tools)]**
 
 * **[[DADA2](#dada2)]**
 * **[[dadasnake](#dadasnake)]**
 * **[[Lotus2](#lotus2)]**
 * **[[Ampliseq](#ampliseq)]**
+
+**[[Discussion](#discussion)]**
 
 **[[Discussion](#discussion)]**
 
@@ -30,7 +35,98 @@ Several parameters are explored including:
 
 This is not a complete comparison and the aim is to find a practical optimum between hands-on and result quality.
 
-## Sequencing DATA
+## Data
+
+### Mock communities
+
+The paper reports results obtained from 8 different mock communities mixed from 19 KCTC accessions and detailed in the next tables.
+
+  <details><summary>Accessions</summary>
+  <p>
+
+<sub>
+
+
+| Number | Genus           | species                                       |
+|--------|-----------------|-----------------------------------------------|
+| 1      | Lactobacillus   | acidophilus                                   |
+| 2      |                 | Lacticaseibacillus casei                      |
+| 3      |                 | delbrueckii subsp. bulgaricus                 |
+| 4      |                 | Limosilactobacillus fermentum                 |
+| 5      |                 | gasseri                                       |
+| 6      |                 | helveticus                                    |
+| 7      |                 | Lacticaseibacillus paracasei subsp. paracasei |
+| 8      |                 | Lactiplantibacillus plantarum                 |
+| 9      |                 | Limosilactobacillus reuteri                   |
+| 10     |                 | Lacticaseibacillus rhamnosus                  |
+| 11     |                 | Ligilactobacillus salivarius                  |
+| 12     | Bifidobacterium | animalis subsp.   lactis                      |
+| 13     |                 | bifudum                                       |
+| 14     |                 | breve                                         |
+| 15     |                 | longum subsp.   longum                        |
+| 16     | Streptococcus   | thermophilus                                  |
+| 17     | Lactococcus     | lactis subsp. lactis                          |
+| 18     | Enterococcus    | faecalis                                      |
+| 19     |                 | faecium                                       |
+
+</sub>
+
+  </p>
+  </details>
+
+  <details><summary>Mock communities</summary>
+  <p>
+
+<sub>
+
+| Mock name | Strain                                          | Total copy Number (copies/µL) | Ratio (%) |
+|-----------|-------------------------------------------------|-------------------------------|-----------|
+| Mock A    | Lactobacillus acidophilus                       | 1,40E+08                      | 18,60     |
+|           | Limosilactobacillus fermentum                   | 1,39E+08                      | 18,45     |
+|           | Lactobacillus gasseri                           | 1,31E+08                      | 17,48     |
+|           | Lacticaseibacillus paracasei   subsp. paracasei | 1,52E+08                      | 20,18     |
+|           | Limosilactobacillus reuteri                     | 1,90E+08                      | 25,30     |
+| Mock B    | Bifidobacterium   animalis subsp. lactis        | 2,58E+08                      | 46,55     |
+|           | Bifidobacterium breve                           | 2,96E+08                      | 53,45     |
+| Mock C    | Lactobacillus acidophilus                       | 1,39E+08                      | 16,62     |
+|           | Limosilactobacillus fermentum                   | 1,40E+08                      | 16,79     |
+|           | Lactobacillus gasseri                           | 1,34E+08                      | 15,98     |
+|           | Lacticaseibacillus paracasei   subsp. paracasei | 1,52E+08                      | 18,16     |
+|           | Limosilactobacillus reuteri                     | 1,28E+08                      | 15,32     |
+|           | Lactococcus lactis subsp. lactis                | 1,43E+08                      | 17,13     |
+| Mock D    | Bifidobacterium animalis subsp. lactis          | 1,29E+08                      | 30,73     |
+|           | Bifidobacterium breve                           | 1,48E+08                      | 35,14     |
+|           | Lactococcus lactis subsp. lactis                | 1,44E+08                      | 34,13     |
+| Mock E    | Lactobacillus acidophilus                       | 6,96E+08                      | 33,41     |
+|           | Limosilactobacillus fermentum                   | 5,57E+08                      | 26,73     |
+|           | Lactobacillus gasseri                           | 3,98E+08                      | 19,12     |
+|           | Lacticaseibacillus paracasei   subsp. paracasei | 3,03E+08                      | 14,57     |
+|           | Limosilactobacillus reuteri                     | 1,28E+08                      | 6,16      |
+| Mock F    | Bifidobacterium animalis subsp. lactis          | 3,87E+08                      | 56,64     |
+|           | Bifidobacterium breve                           | 2,96E+08                      | 43,36     |
+| Mock G    | Lactobacillus acidophilus                       | 3,83E+05                      | 8,11      |
+|           | Limosilactobacillus fermentum                   | 3,81E+05                      | 8,08      |
+|           | Lactobacillus gasseri                           | 3,67E+05                      | 7,78      |
+|           | Lacticaseibacillus paracasei   subsp. paracasei | 4,19E+05                      | 8,88      |
+|           | Limosilactobacillus reuteri                     | 3,55E+05                      | 7,53      |
+|           | Bifidobacterium animalis subsp. lactis          | 8,02E+05                      | 16,99     |
+|           | Bifidobacterium breve                           | 9,17E+05                      | 19,43     |
+|           | Lactococcus lactis subsp. lactis                | 1,10E+06                      | 23,21     |
+| Mock H    | Lactobacillus acidophilus                       | 1,40E+08                      | 12,56     |
+|           | Limosilactobacillus fermentum                   | 1,39E+08                      | 12,51     |
+|           | Lactobacillus gasseri                           | 1,33E+08                      | 11,96     |
+|           | Lacticaseibacillus paracasei   subsp. paracasei | 1,52E+08                      | 13,63     |
+|           | Limosilactobacillus reuteri                     | 1,29E+08                      | 11,58     |
+|           | Bifidobacterium animalis subsp. lactis          | 1,28E+08                      | 11,55     |
+|           | Bifidobacterium breve                           | 1,48E+08                      | 13,30     |
+|           | Lactococcus lactis subsp. lactis                | 1,44E+08                      | 12,91     |
+
+</sub>
+
+  </p>
+  </details>
+
+### Sequencing DATA
 
 The data used in this study was published by **Park et al** in "Comparison of 16S rRNA Gene Based Microbial Profiling Using Five Next-Generation Sequencers and Various Primers" <sup name="a1">[1](#Park2021)</sup>.
 
@@ -297,118 +393,31 @@ PRJEB45207	SAMEA8898626	ERX5644696	ERR6004136	1869227	bacterium	ftp.sra.ebi.ac.u
   </p>
   </details>
 
-## Mock communities
+## Selected tools
 
-The paper reports results obtained from 8 different mock communities mixed from 19 KCTC accessions and detailed in the next tables.
-
-  <details><summary>Accessions</summary>
-  <p>
-
-<sub>
-
-
-| Number | Genus           | species                                       |
-|--------|-----------------|-----------------------------------------------|
-| 1      | Lactobacillus   | acidophilus                                   |
-| 2      |                 | Lacticaseibacillus casei                      |
-| 3      |                 | delbrueckii subsp. bulgaricus                 |
-| 4      |                 | Limosilactobacillus fermentum                 |
-| 5      |                 | gasseri                                       |
-| 6      |                 | helveticus                                    |
-| 7      |                 | Lacticaseibacillus paracasei subsp. paracasei |
-| 8      |                 | Lactiplantibacillus plantarum                 |
-| 9      |                 | Limosilactobacillus reuteri                   |
-| 10     |                 | Lacticaseibacillus rhamnosus                  |
-| 11     |                 | Ligilactobacillus salivarius                  |
-| 12     | Bifidobacterium | animalis subsp.   lactis                      |
-| 13     |                 | bifudum                                       |
-| 14     |                 | breve                                         |
-| 15     |                 | longum subsp.   longum                        |
-| 16     | Streptococcus   | thermophilus                                  |
-| 17     | Lactococcus     | lactis subsp. lactis                          |
-| 18     | Enterococcus    | faecalis                                      |
-| 19     |                 | faecium                                       |
-
-</sub>
-
-  </p>
-  </details>
-
-  <details><summary>Mock communities</summary>
-  <p>
-
-<sub>
-
-| Mock name | Strain                                          | Total copy Number (copies/µL) | Ratio (%) |
-|-----------|-------------------------------------------------|-------------------------------|-----------|
-| Mock A    | Lactobacillus acidophilus                       | 1,40E+08                      | 18,60     |
-|           | Limosilactobacillus fermentum                   | 1,39E+08                      | 18,45     |
-|           | Lactobacillus gasseri                           | 1,31E+08                      | 17,48     |
-|           | Lacticaseibacillus paracasei   subsp. paracasei | 1,52E+08                      | 20,18     |
-|           | Limosilactobacillus reuteri                     | 1,90E+08                      | 25,30     |
-| Mock B    | Bifidobacterium   animalis subsp. lactis        | 2,58E+08                      | 46,55     |
-|           | Bifidobacterium breve                           | 2,96E+08                      | 53,45     |
-| Mock C    | Lactobacillus acidophilus                       | 1,39E+08                      | 16,62     |
-|           | Limosilactobacillus fermentum                   | 1,40E+08                      | 16,79     |
-|           | Lactobacillus gasseri                           | 1,34E+08                      | 15,98     |
-|           | Lacticaseibacillus paracasei   subsp. paracasei | 1,52E+08                      | 18,16     |
-|           | Limosilactobacillus reuteri                     | 1,28E+08                      | 15,32     |
-|           | Lactococcus lactis subsp. lactis                | 1,43E+08                      | 17,13     |
-| Mock D    | Bifidobacterium animalis subsp. lactis          | 1,29E+08                      | 30,73     |
-|           | Bifidobacterium breve                           | 1,48E+08                      | 35,14     |
-|           | Lactococcus lactis subsp. lactis                | 1,44E+08                      | 34,13     |
-| Mock E    | Lactobacillus acidophilus                       | 6,96E+08                      | 33,41     |
-|           | Limosilactobacillus fermentum                   | 5,57E+08                      | 26,73     |
-|           | Lactobacillus gasseri                           | 3,98E+08                      | 19,12     |
-|           | Lacticaseibacillus paracasei   subsp. paracasei | 3,03E+08                      | 14,57     |
-|           | Limosilactobacillus reuteri                     | 1,28E+08                      | 6,16      |
-| Mock F    | Bifidobacterium animalis subsp. lactis          | 3,87E+08                      | 56,64     |
-|           | Bifidobacterium breve                           | 2,96E+08                      | 43,36     |
-| Mock G    | Lactobacillus acidophilus                       | 3,83E+05                      | 8,11      |
-|           | Limosilactobacillus fermentum                   | 3,81E+05                      | 8,08      |
-|           | Lactobacillus gasseri                           | 3,67E+05                      | 7,78      |
-|           | Lacticaseibacillus paracasei   subsp. paracasei | 4,19E+05                      | 8,88      |
-|           | Limosilactobacillus reuteri                     | 3,55E+05                      | 7,53      |
-|           | Bifidobacterium animalis subsp. lactis          | 8,02E+05                      | 16,99     |
-|           | Bifidobacterium breve                           | 9,17E+05                      | 19,43     |
-|           | Lactococcus lactis subsp. lactis                | 1,10E+06                      | 23,21     |
-| Mock H    | Lactobacillus acidophilus                       | 1,40E+08                      | 12,56     |
-|           | Limosilactobacillus fermentum                   | 1,39E+08                      | 12,51     |
-|           | Lactobacillus gasseri                           | 1,33E+08                      | 11,96     |
-|           | Lacticaseibacillus paracasei   subsp. paracasei | 1,52E+08                      | 13,63     |
-|           | Limosilactobacillus reuteri                     | 1,29E+08                      | 11,58     |
-|           | Bifidobacterium animalis subsp. lactis          | 1,28E+08                      | 11,55     |
-|           | Bifidobacterium breve                           | 1,48E+08                      | 13,30     |
-|           | Lactococcus lactis subsp. lactis                | 1,44E+08                      | 12,91     |
-
-</sub>
-
-  </p>
-  </details>
-
-# Selected tools
-
-## DADA2
+### DADA2
 
 The **DADA2** Bioconductor package (v1.22) is an improved version of the original package and was published by Callahan et al in 2016 <sup name="a3">[3](#dada22016)</sup>.
 
 We ran commands taken from the online DADA2 tutorial (v1.16) posted on github.io <sup name="a4">[4](#dada2tut2021)</sup>
 
-## dadasnake
+### dadasnake
 
  (snakemake workflow)
 
 <sup name="a5">[5](#dadasnake2020)</sup>
 
-## Lotus2
+### Lotus2
 
 <sup name="a6">[6](#lotus22021)</sup>
 
-## Ampliseq
+### Ampliseq
 
  (Nextflow workflow)
 
 <sup name="a7">[7](#Ampliseq)</sup>
+
+## Results
 
 ## Discussion
 

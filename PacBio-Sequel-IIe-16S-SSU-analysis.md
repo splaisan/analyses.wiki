@@ -20,6 +20,7 @@ Read data was downloaded from SRA based on the SRA table shown below.
   <p>
 
 <sub>
+
 ```
 study_accession	sample_accession	experiment_accession	run_accession	tax_id	scientific_name	fastq_ftp	submitted_ftp	sra_ftp
 PRJEB45207	SAMEA8898619	ERX5642659	ERR6001903	1869227	bacterium	ftp.sra.ebi.ac.uk/vol1/fastq/ERR600/003/ERR6001903/ERR6001903.fastq.gz	ftp.sra.ebi.ac.uk/vol1/run/ERR600/ERR6001903/Ion_A1_1.IonCode_0170.fastq.gz	

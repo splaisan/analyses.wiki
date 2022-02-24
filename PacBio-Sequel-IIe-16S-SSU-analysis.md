@@ -52,14 +52,14 @@ The paper reports results obtained from 8 different mock communities mixed from 
 
 | Number | Genus               | species                    | SILVA 138.1 with species (records) |
 |--------|---------------------|----------------------------|-|
-| 1      | Lactobacillus       | acidophilus                | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;acidophilus; (58)
-| 2*      | Limosilactobacillus | fermentum                  | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; (747) |
-| 3      | Lactobacillus       | gasseri                    | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;gasseri; (36) |
-| 4*      | Lacticaseibacillus  | paracasei subsp. paracasei | Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lacticaseibacillus; (587) |
-| 5*      | Limosilactobacillus | reuteri                    | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; (747) |
-| 6      | Bifidobacterium     | animalis subsp.   lactis   | >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;animalis; (96) |
-| 7      | Bifidobacterium     | breve                      | >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;breve; (111) |
-| 8      | Lactococcus         | lactis subsp. lactis       | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus;lactis; (389) |
+| 1      | Lactobacillus       | acidophilus                | (58) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;acidophilus;|
+ 2*      | Limosilactobacillus | fermentum                  | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
+| 3      | Lactobacillus       | gasseri                    |  (36)>Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;gasseri; |
+| 4*      | Lacticaseibacillus  | paracasei subsp. paracasei | (587) Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lacticaseibacillus; |
+| 5*      | Limosilactobacillus | reuteri                    | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
+| 6      | Bifidobacterium     | animalis subsp.   lactis   | (96) >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;animalis; |
+| 7      | Bifidobacterium     | breve                      | (111) >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;breve; |
+| 8      | Lactococcus         | lactis subsp. lactis       | (389) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus;lactis; |
 
 (*) records without Species level annotation
 

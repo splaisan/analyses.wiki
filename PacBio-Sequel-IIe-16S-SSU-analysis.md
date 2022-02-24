@@ -2,7 +2,7 @@
 
 ### Table of Contents
 
-**[[Aim](#aim)]**
+**[Aim](#aim)**
 
 **[[DATA](#data)]**
 

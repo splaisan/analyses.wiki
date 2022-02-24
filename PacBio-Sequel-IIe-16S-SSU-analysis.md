@@ -51,10 +51,10 @@ The paper reports results obtained from 8 different mock communities mixed from 
 | Number | Genus               | species                    | SILVA 138.1 with species (records) |
 |--------|---------------------|----------------------------|-|
 | 1      | Lactobacillus       | acidophilus                | (58) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;acidophilus;|
- 2*      | Limosilactobacillus | fermentum                  | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
+ 2*      | Limosilactobacillus | fermentum                  | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus;NA |
 | 3      | Lactobacillus       | gasseri                    | (36) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;gasseri; |
-| 4*      | Lacticaseibacillus  | paracasei subsp. paracasei | (587) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lacticaseibacillus; |
-| 5*      | Limosilactobacillus | reuteri                    | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
+| 4*      | Lacticaseibacillus  | paracasei subsp. paracasei | (587) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lacticaseibacillus;NA |
+| 5*      | Limosilactobacillus | reuteri                    | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus;NA |
 | 6      | Bifidobacterium     | animalis subsp.   lactis   | (96) >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;animalis; |
 | 7      | Bifidobacterium     | breve                      | (111) >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;breve; |
 | 8      | Lactococcus         | lactis subsp. lactis       | (389) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus;lactis; |

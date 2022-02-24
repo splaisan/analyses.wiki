@@ -1,10 +1,10 @@
 <sub>_(last edit: 2022-02-23)_</sub>
 
-  ### Table of Contents
+### Table of Contents
 
-  **[Aim](#aim)**
+**[Aim](#aim)**
 
-  **[DATA](#data)**
+**[DATA](#data)**
 
 * **[Mock communities](#mock-communities)**
 * **[Sequencing DATA](#sequencing-data)**

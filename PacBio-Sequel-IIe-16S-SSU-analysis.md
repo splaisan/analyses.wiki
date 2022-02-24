@@ -2,9 +2,9 @@
 
 ### Table of Contents
 
-**[Aim](#aim)**
+  **[Aim](#aim)**
 
-**[DATA](#data)**
+  **[DATA](#data)**
 
 * **[Mock communities](#mock-communities)**
 * **[Sequencing DATA](#sequencing-data)**

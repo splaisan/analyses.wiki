@@ -41,21 +41,14 @@ The amplicon sequencing data used in this project was published by **Park et al*
 
 ### Mock communities
 
-Normal text
-<sub><sup>Small text</sup></sub>
-<sub><sup><sub><sup>Tiny text</sup></sub></sup></sub>
-<sub><sup><sub><sup><sub><sup><sub><sup><sub><sup><sub><sup><sub><sup><sub><sup>REALLY SMALL TEXT</sup></sub></sup></sub></sup></sub></sup></sub></sup></sub></sup></sub></sup></sub></sup></sub>
-
-
 The paper reports results obtained from 8 different mock communities mixed from Korea registered accessions and detailed in the next tables.
 
 ![Park2021-fig1.png](https://github.com/splaisan/analyses/blob/master/pictures/Park2021-fig1.png)
 
-<!--  <details><summary>Accessions</summary>
+<details><summary>Accessions</summary>
   <p>
--->
 
-<sub><sup>| Number | Genus               | species                    | SILVA 138.1 with species (records) |
+| Number | Genus               | species                    | SILVA 138.1 with species (records) |
 |--------|---------------------|----------------------------|-|
 | 1      | Lactobacillus       | acidophilus                | (58) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;acidophilus;|
  2*      | Limosilactobacillus | fermentum                  | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
@@ -66,12 +59,10 @@ The paper reports results obtained from 8 different mock communities mixed from 
 | 7      | Bifidobacterium     | breve                      | (111) >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;breve; |
 | 8      | Lactococcus         | lactis subsp. lactis       | (389) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus;lactis; |
 
-(*) records without Species level annotation</sup></sub>
+(*) records without Species level annotation
 
-<!--
   </p>
   </details>
--->
 
   <details><summary>Mock communities</summary>
   <p>

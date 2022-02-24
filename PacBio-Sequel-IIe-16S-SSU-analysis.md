@@ -54,7 +54,7 @@ The paper reports results obtained from 8 different mock communities mixed from 
 |--------|---------------------|----------------------------|-|
 | 1      | Lactobacillus       | acidophilus                | (58) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;acidophilus;|
  2*      | Limosilactobacillus | fermentum                  | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
-| 3      | Lactobacillus       | gasseri                    |  (36)>Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;gasseri; |
+| 3      | Lactobacillus       | gasseri                    | (36) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;gasseri; |
 | 4*      | Lacticaseibacillus  | paracasei subsp. paracasei | (587) Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lacticaseibacillus; |
 | 5*      | Limosilactobacillus | reuteri                    | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
 | 6      | Bifidobacterium     | animalis subsp.   lactis   | (96) >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;animalis; |

@@ -4,23 +4,23 @@
 
 **[Aim](#aim)**
 
-**[[DATA](#data)]**
+**[DATA](#data)**
 
-* **[[Mock communities](#mock-communities)]**
-* **[[Sequencing DATA](#sequencing-data)]**
+* **[Mock communities](#mock-communities)**
+* **[Sequencing DATA](#sequencing-data)**
 
-**[[Selected tools](#selected-tools)]**
+**[Selected tools](#selected-tools)**
 
-* **[[DADA2](#dada2)]**
-* **[[dadasnake](#dadasnake)]**
-* **[[Lotus2](#lotus2)]**
-* **[[Ampliseq](#ampliseq)]**
+* **[DADA2](#dada2)**
+* **[dadasnake](#dadasnake)**
+* **[Lotus2](#lotus2)**
+* **[Ampliseq](#ampliseq)**
 
-**[[Results](#results)]**
+**[Results](#results)**
 
-**[[Discussion](#discussion)]**
+**[Discussion](#discussion)**
 
-**[[References](#references)]**
+**[References](#references)**
 
 <hr>
 

@@ -55,8 +55,7 @@ The paper reports results obtained from 8 different mock communities mixed from 
   <p>
 -->
 
-<sub><sup><sub><sup>
-| Number | Genus               | species                    | SILVA 138.1 with species (records) |
+<sub><sup>| Number | Genus               | species                    | SILVA 138.1 with species (records) |
 |--------|---------------------|----------------------------|-|
 | 1      | Lactobacillus       | acidophilus                | (58) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;acidophilus;|
  2*      | Limosilactobacillus | fermentum                  | (747) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; |
@@ -67,7 +66,7 @@ The paper reports results obtained from 8 different mock communities mixed from 
 | 7      | Bifidobacterium     | breve                      | (111) >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;breve; |
 | 8      | Lactococcus         | lactis subsp. lactis       | (389) >Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus;lactis; |
 
-<sub><sup><sub><sup>(*) records without Species level annotation</sup></sub></sup></sub>
+(*) records without Species level annotation</sup></sub>
 
 <!--
   </p>

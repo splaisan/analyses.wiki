@@ -53,13 +53,15 @@ The paper reports results obtained from 8 different mock communities mixed from 
 | Number | Genus               | species                    | SILVA 138.1 with species (records) |
 |--------|---------------------|----------------------------|-|
 | 1      | Lactobacillus       | acidophilus                | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;acidophilus; (58)
-| 2      | Limosilactobacillus | fermentum                  | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; (747) |
+| 2*      | Limosilactobacillus | fermentum                  | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; (747) |
 | 3      | Lactobacillus       | gasseri                    | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus;gasseri; (36) |
-| 4      | Lacticaseibacillus  | paracasei subsp. paracasei | Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lacticaseibacillus; (587) |
-| 5      | Limosilactobacillus | reuteri                    | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; (747) |
+| 4*      | Lacticaseibacillus  | paracasei subsp. paracasei | Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lacticaseibacillus; (587) |
+| 5*      | Limosilactobacillus | reuteri                    | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Limosilactobacillus; (747) |
 | 6      | Bifidobacterium     | animalis subsp.   lactis   | >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;animalis; (96) |
 | 7      | Bifidobacterium     | breve                      | >Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium;breve; (111) |
 | 8      | Lactococcus         | lactis subsp. lactis       | >Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus;lactis; (389) |
+
+(*) records without Species level annotation
 
 </sub>
 

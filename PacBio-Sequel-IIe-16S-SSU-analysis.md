@@ -48,7 +48,7 @@ The paper reports results obtained from 8 different mock communities mixed from 
   <details><summary>Accessions</summary>
   <p>
 
-<sup><sub>
+<sub><sup>
 
 | Number | Genus               | species                    | SILVA 138.1 with species (records) |
 |--------|---------------------|----------------------------|-|
@@ -63,7 +63,7 @@ The paper reports results obtained from 8 different mock communities mixed from 
 
 (*) records without Species level annotation
 
-</sub></sup>
+</sup></sub>
 
   </p>
   </details>

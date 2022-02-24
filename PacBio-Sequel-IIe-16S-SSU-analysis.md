@@ -51,8 +51,9 @@ The paper reports results obtained from 8 different mock communities mixed from 
 
 ![Park2021-fig1.png](https://github.com/splaisan/analyses/blob/master/pictures/Park2021-fig1.png)
 
-  <details><summary>Accessions</summary>
+<!--  <details><summary>Accessions</summary>
   <p>
+-->
 
 <sub><sup><sub><sup>
 
@@ -70,9 +71,10 @@ The paper reports results obtained from 8 different mock communities mixed from 
 (*) records without Species level annotation
 
 </sup></sub></sup></sub>
-
+<!--
   </p>
   </details>
+-->
 
   <details><summary>Mock communities</summary>
   <p>

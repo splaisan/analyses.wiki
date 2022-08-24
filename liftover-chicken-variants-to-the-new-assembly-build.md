@@ -33,24 +33,26 @@ The following files were downloaded from the internet to perform the project:
 * the simplified VCF file reporting the variants and based on the galGal4 assembly build. This file was provided by the authors after cutting the genotype columns (>8) which made the originaal database impossible to download (>400GB). Both files can be found on the MGI FTP repository at: 
 
 * ensEMBL Fasta assembly sequence corresponding to the galGal6a assembly (chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
-** ftp://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3.vcf
-** https://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3-cut.vcf.gz
+
+  * ftp://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3.vcf
+
+  * https://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3-cut.vcf.gz
 
 * ensEMBL Fasta assembly sequence corresponding to the galGal6a assembly (chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
 
-** http://ftp.ensembl.org/pub/release-106/fasta/gallus_gallus/dna/Gallus_gallus.GRCg6a.dna.toplevel.fa.gz
+  * http://ftp.ensembl.org/pub/release-106/fasta/gallus_gallus/dna/Gallus_gallus.GRCg6a.dna.toplevel.fa.gz
 
 * ensEMBL Fasta assembly sequence corresponding to the galGal7b assembly (chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
 
-** http://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz
+  * http://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz
 
 * liftover chain file for gal4ToGal6 conversion (with UCSC/NCBI contig/chromosome names)
 
-** https://hgdownload.soe.ucsc.edu/goldenPath/galGal4/liftOver/galGal4ToGalGal6.over.chain.gz
+  * https://hgdownload.soe.ucsc.edu/goldenPath/galGal4/liftOver/galGal4ToGalGal6.over.chain.gz
 
 * liftover chain file for gal6ToGal7 conversion (with UCSC/NCBI contig/chromosome names)
 
-** https://hgdownload.soe.ucsc.edu/goldenPath/galGal6/liftOver/galGal6ToGCF_016699485.2.over.chain.gz
+  * https://hgdownload.soe.ucsc.edu/goldenPath/galGal6/liftOver/galGal6ToGCF_016699485.2.over.chain.gz
 
 
 *[[back-to-top](#top)]*  

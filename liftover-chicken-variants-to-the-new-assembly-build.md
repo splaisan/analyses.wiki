@@ -64,38 +64,71 @@ The following files were downloaded from the internet to perform the project:
 The galGal4 original merged data is distributed as follows:
 
 <sub>| chr |   count |</sub>
+
 <sub>| chr |   count |</sub>
+
 <sub>|-----|--------:|</sub>
+
 <sub>| 1   | 6627786 |</sub>
+
 <sub>| 2   | 5035344 |</sub>
+
 <sub>| 3   | 3819303 |</sub>
+
 <sub>| 4   | 3087744 |</sub>
+
 <sub>| 5   | 2009099 |</sub>
+
 <sub>| 6   | 1246694 |</sub>
+
 <sub>| 7   | 1242964 |</sub>
+
 <sub>| 8   |  962781 |</sub>
+
 <sub>| 9   |  829167 |</sub>
+
 <sub>| 10  |  684155 |</sub>
+
 <sub>| 11  |  628646 |</sub>
+
 <sub>| 12  |  682109 |</sub>
+
 <sub>| 13  |  606985 |</sub>
+
 <sub>| 14  |  518058 |</sub>
+
 <sub>| 15  |  414081 |</sub>
+
 <sub>| 16  |   10553 |</sub>
+
 <sub>| 17  |  337482 |</sub>
+
 <sub>| 18  |  358253 |</sub>
+
 <sub>| 19  |  322324 |</sub>
+
 <sub>| 20  |  460561 |</sub>
+
 <sub>| 21  |  223890 |</sub>
+
 <sub>| 22  |  128111 |</sub>
+
 <sub>| 23  |  190667 |</sub>
+
 <sub>| 24  |  211985 |</sub>
+
 <sub>| 25  |   56376 |</sub>
+
 <sub>| 26  |  171461 |</sub>
+
 <sub>| 27  |  152618 |</sub>
+
 <sub>| 28  |  146739 |</sub>
+
 <sub>| 32  |      34 |</sub>
+
 <sub>| W   |   14165 |</sub>
+
 <sub>| Z   | 2220612 |</sub>
 
 *[[back-to-top](#top)]*  

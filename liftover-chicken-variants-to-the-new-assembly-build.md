@@ -63,7 +63,7 @@ The following files were downloaded from the internet to perform the project:
 
 The galGal4 original merged data is distributed as follows:
 
- <sub><sup>
+<sub><sup>| chr |   count |</sup></sub>
 | chr |   count |
 |-----|--------:|
 | 1   | 6627786 |

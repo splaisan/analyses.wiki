@@ -63,6 +63,7 @@ The following files were downloaded from the internet to perform the project:
 
 The galGal4 original merged data is distributed as follows:
 
+<div size=6>
 | chr |   count |
 |-----|--------:|
 | 1   | 6627786 |
@@ -96,6 +97,7 @@ The galGal4 original merged data is distributed as follows:
 | 32  |      34 |
 | W   |   14165 |
 | Z   | 2220612 |
+</div>
 
 *[[back-to-top](#top)]*  
 

@@ -12,19 +12,19 @@
 
 # Rationale
 
-A very large database of chicken variants from 863 different individuals was published by '''[Wang et al](https://www.nature.com/articles/s41422-020-)''' but was obtained after aligning the NGS data to an older cheicken reference build (galGal4).
+A very large database of chicken variants from 863 different individuals was published by **[Wang et al](https://www.nature.com/articles/s41422-020-)** but was obtained after aligning the NGS data to an older chicken reference build (galGal4).
 
-In this short project, we will lift-over the variants to the latest chicken assembly. 
+In this short project, we will lift-over the variants to the latest chicken assembly obgtained by the Vertebrate Genomes Consortium using current technologies (galGal7b). 
 
-This multistep process requires:
+In order to perform the lift-over, the chromosome names used in the original data first need be adapted to match the UCSC liftover chain content ('chr' is added as contig name prefix)
 
-* the reference sequence of the new assembly (Fasta) 
+This project requires the following input files:
 
-* the correct lift chain file matching both the assembly used to call the variants and the new assembly (contigs/chromosomes names need to fully match the two assemblies)
+* the different reference assemblies (Fasta + .fai + .dict) 
 
-Because we use an EnsEMBl fasta file for the new assembly (), the names of the contigs do n,oot match those present in the chain file (obtained from the UCSC and using NCBI sequence names)
+* the correct lift chain files for the two liftover runs
 
-For this reason, we also need to swap names at different stages of the analysis, which will be done using custom scripts.
+Additional scripts were made in order to rename the contigs and are included below. Other simple unix CLI commands are also documented.
 
 *[[back-to-top](#top)]*  
 
@@ -32,21 +32,27 @@ For this reason, we also need to swap names at different stages of the analysis,
 
 The following files were downloaded from the internet to perform the project:
 
-* the simplified VCF file reporting the variants and based on the galGal4 assembly build. This file was provided by the authors after cutting the genotype columns (>8) which made the originaal database impossible to download (>400GB). Both files can be found on the MGI FTP repository at: 
+* the simplified VCF file reporting the variants and based on the **galGal4** assembly build. This file was provided by the authors after cutting the genotype columns (>8) which made the original database impossible to download (>400GB). Both files can be found on the MGI FTP repository at: 
 
-* ensEMBL Fasta assembly sequence corresponding to the galGal6a assembly (chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
+  * https://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3.vcf # (not downloaded due to its size)
 
-  * ftp://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3.vcf
+  * https://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3-cut.vcf.gz # (smaller version added in March 2022)
 
-  * https://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3-cut.vcf.gz
+  REM: the chromosome names in this VCF data do not contain the prefix 'chr' and therefore do not match UCSC standards
 
-* ensEMBL Fasta assembly sequence corresponding to the galGal6a assembly (chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
+* ensEMBL Fasta assembly sequence corresponding to the **galGal4** assembly
 
-  * http://ftp.ensembl.org/pub/release-106/fasta/gallus_gallus/dna/Gallus_gallus.GRCg6a.dna.toplevel.fa.gz
+  * ftp://ftp.ensembl.org//pub/release-80/fasta/gallus_gallus/dna/Gallus_gallus.Galgal4.dna.toplevel.fa.gz
 
-* ensEMBL Fasta assembly sequence corresponding to the galGal7b assembly (chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
+* ensEMBL Fasta assembly sequence corresponding to the **galGal6a** assembly
 
-  * http://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz
+  * ftp://ftp.ensembl.org/pub/release-106/fasta/gallus_gallus/dna/Gallus_gallus.GRCg6a.dna.toplevel.fa.gz
+
+* ensEMBL Fasta assembly sequence corresponding to the galGal7b assembly
+
+  * ftp://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz
+
+REM: EnsEMBL chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
 
 * liftover chain file for gal4ToGal6 conversion (with UCSC/NCBI contig/chromosome names)
 

@@ -8,6 +8,8 @@
 
 **[[Results](#results)]**
 
+**[[Conclusion](#conclusion)]**
+
 <hr>
 
 # Rationale
@@ -339,7 +341,7 @@ grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 ```
 
-##Liftover Results##
+## Liftover Results ##
 
 The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant ref (MismatchedRefAllele) and other because the reference region was absent in the target reference (NoTarget). 
 
@@ -347,7 +349,7 @@ However, the amount of rejected data remains relatively small and can be neglect
 
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 
-# Discussion and Conclusion
+# Conclusion
 
 *[[back-to-top](#top)]*  
 

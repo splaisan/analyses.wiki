@@ -252,6 +252,8 @@ vcf_rename_chr.sh \
 
 The resulting VCF file is ready for lift-over
 
+*[[back-to-top](#top)]*  
+
 ## lift-over the adapted VCF data **from galGal4 to galGal6a**
 
 The lift-over command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4). 
@@ -299,6 +301,8 @@ grep -v "^#" liftover_4To6_rejected_variants.vcf | cut -f 7 | sort | uniq -c
   47852 NoTarget
 ```
 
+*[[back-to-top](#top)]*  
+
 ## lift over the intermediate file **from galGal6a to galGal7b**
 
 The second lift-over step can be done directly on the previous output.
@@ -343,6 +347,8 @@ grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 2971191 MismatchedRefAllele
   72807 NoTarget
 ```
+
+*[[back-to-top](#top)]*  
 
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 

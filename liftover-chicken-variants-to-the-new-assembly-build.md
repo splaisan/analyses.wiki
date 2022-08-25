@@ -32,7 +32,7 @@ Additional scripts were made in order to rename the contigs and are included bel
 
 The following files were downloaded from the internet to perform the project:
 
-* the simplified VCF file reporting the variants and based on the **galGal4** assembly build. This file was provided by the authors after cutting the genotype columns (>8) which made the original database impossible to download (>400GB). Both files can be found on the MGI FTP repository at: 
+* the simplified **CNDB** VCF file reporting the variants and based on the **galGal4** assembly build. This file was provided by the authors after cutting the genotype columns (>8) which made the original database impossible to download (>400GB). Both files can be found on the MGI FTP repository at: 
 
   * https://download.big.ac.cn/chickensd/vcf/Global_chicken.GA_without.merge.raw.filter4_final_no3.vcf # (not downloaded due to its size)
 
@@ -48,7 +48,7 @@ The following files were downloaded from the internet to perform the project:
 
   * ftp://ftp.ensembl.org/pub/release-106/fasta/gallus_gallus/dna/Gallus_gallus.GRCg6a.dna.toplevel.fa.gz
 
-* ensEMBL Fasta assembly sequence corresponding to the galGal7b assembly
+* ensEMBL Fasta assembly sequence corresponding to the **galGal7b** assembly
 
   * ftp://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz
 

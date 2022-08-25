@@ -239,7 +239,7 @@ The resulting VCF file is ready for liftover
 
 ## lift-over the adapted VCF data **from galGal4 to galGal6a**
 
-The liftover command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4)
+The liftover command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4). _picard.jar LiftoverVcf_ requires a dict file for the reference genome, this was create as shown below with _picard.jar CreateSequenceDictionary_.
 
 The applied command was:
 

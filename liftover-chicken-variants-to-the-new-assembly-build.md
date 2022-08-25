@@ -79,6 +79,8 @@ The latest build **galGal7b** was obtained using recent technologies (RSII PacBi
 
 Chromosomes, absent in a given assembly are left blanc. The corresponding missing sequences used to be misassembled within other chromosome scaffolds or were placed in un-scaffolded contigs and are not shown in this simple chromosome list.
 
+<details><summary>Click to show the table</summary>
+
 |  chr  | galGal4 (2011)|galGal6a (2018)|galGal7b (2021)|
 |:-----:|--------------:|--------------:|--------------:|
 |   1   |   195.276.750 |   197.608.386 |   196.449.156 |
@@ -125,6 +127,8 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 |   Z   |    82.363.669 |    82.529.921 |    86.044.486 |
 | ----- | ------------- | ------------- | ------------- |
 | Total | 1.003.053.316 | 1.050.156.598 | 1.041.139.641 |
+
+</details>
 
 ## reformatting the CNDB VCF data to include chr prefix in names
 

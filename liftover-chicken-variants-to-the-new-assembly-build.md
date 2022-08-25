@@ -54,11 +54,11 @@ The following files were downloaded from the internet to perform the project:
 
 REM: EnsEMBL chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
 
-* liftover chain file for gal4ToGal6 conversion (with UCSC/NCBI contig/chromosome names)
+* **UCSC Table** liftover chain file for gal4ToGal6 conversion (with UCSC/NCBI contig/chromosome names)
 
   * https://hgdownload.soe.ucsc.edu/goldenPath/galGal4/liftOver/galGal4ToGalGal6.over.chain.gz
 
-* liftover chain file for gal6ToGal7 conversion (with UCSC/NCBI contig/chromosome names)
+* **UCSC Table** liftover chain file for gal6ToGal7 conversion (with UCSC/NCBI contig/chromosome names)
 
   * https://hgdownload.soe.ucsc.edu/goldenPath/galGal6/liftOver/galGal6ToGCF_016699485.2.over.chain.gz
 

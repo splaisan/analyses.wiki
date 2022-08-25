@@ -69,11 +69,15 @@ REM: EnsEMBL chromosome names do not contain the prefix 'chr' and additional con
 
 # Results
 
-The following table shows how dramatically the chicken assembly has evolved across the last four assembly builds. 
+## Comparing 3 different chicken assemblies
 
-The latest build **galGal7b** was obtained using current technologies (PacBio long-reads and genome Hi-C scaffolding) and is therefore much more accurate and complete. 
+The following table shows how dramatically the chicken assembly has evolved across the last four assembly builds (rem: build 5 was not included here arbitrarily as we did not have to work with it). 
 
-Chromosomes, absent from previous assemblies, are left blanc. The corresponding missing sequences used to be misassembled within other chromosome scaffolds or placed in un-scaffolded contigs and are not shown in this simple chromosome list.
+The latest build **galGal7b** was obtained using recent technologies (RSII PacBio long-reads, Illumina short reads, as well as Bionano optical and NGS Hi-C scaffolding) and is therefore much more accurate and complete than the former references.
+
+**Table of the chromosome sizes in the three assemblies:**
+
+Chromosomes, absent in a given assembly are left blanc. The corresponding missing sequences used to be misassembled within other chromosome scaffolds or were placed in un-scaffolded contigs and are not shown in this simple chromosome list.
 
 |  chr  | galGal4 (2011)|galGal6a (2018)|galGal7b (2021)|
 |:-----:|--------------:|--------------:|--------------:|
@@ -122,6 +126,55 @@ Chromosomes, absent from previous assemblies, are left blanc. The corresponding 
 | ----- | ------------- | ------------- | ------------- |
 | Total | 1.003.053.316 | 1.050.156.598 | 1.041.139.641 |
 
+## reformatting the CNDB VCF data to include chr prefix in names
+
+A table was built based on the reference genome galGal4 to translate contig names and add the prefix 'chr' as well as replace chrM by MT. Other, non-chromosome contigs are not present in the CNDB data and were ignored here.
+
+**The translation table is as follows (tab-separated columns)**
+
+| 1  | chr1  | 195276750 |
+| 2  | chr2  | 148809762 |
+| 3  | chr3  | 110447801 |
+| 4  | chr4  | 90216835  |
+| 5  | chr5  | 59580361  |
+| 6  | chr6  | 34951654  |
+| 7  | chr7  | 36245040  |
+| 8  | chr8  | 28767244  |
+| 9  | chr9  | 23441680  |
+| 10 | chr10 | 19911089  |
+| 11 | chr11 | 19401079  |
+| 12 | chr12 | 19897011  |
+| 13 | chr13 | 17760035  |
+| 14 | chr14 | 15161805  |
+| 15 | chr15 | 12656803  |
+| 16 | chr16 | 535270    |
+| 17 | chr17 | 10454150  |
+| 18 | chr18 | 11219875  |
+| 19 | chr19 | 9983394   |
+| 20 | chr20 | 14302601  |
+| 21 | chr21 | 6802778   |
+| 22 | chr22 | 4081097   |
+| 23 | chr23 | 5723239   |
+| 24 | chr24 | 6323281   |
+| 25 | chr25 | 2191139   |
+| 26 | chr26 | 5329985   |
+| 27 | chr27 | 5209285   |
+| 28 | chr28 | 4742627   |
+| 32 | chr32 | 1028      |
+| MT | chrM  | 16775     |
+| W  | chrW  | 1248174   |
+| Z  | chrZ  | 82363669  |
+
+
+A custom **awk** script was made to replace the original names both in the header and in the data part of the VCF file based on the table above
+
+## lift-over the adapted VCF data **from galGal4 to galGal6a**
+
+## lift over the intermediate file **from galGal6a to galGal7b**
+
+## adapt the chromosome names to match the ensEMBL reference used in later analyses
+
+# Discussion and Conclusion
 
 *[[back-to-top](#top)]*  
 

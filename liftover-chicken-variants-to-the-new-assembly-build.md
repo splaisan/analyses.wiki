@@ -170,7 +170,7 @@ A table was built based on the reference genome galGal4 to translate contig name
 
 A custom **awk** script was made to replace the original names both in the header and in the data part of the VCF file based on the table above
 
-`
+```
 #! /bin/bash
 # scriptname: vcf_rename_chr.sh
 # ©SP Nucleomics Core 2022-08-24
@@ -213,7 +213,7 @@ else {
 # end BEGIN
 close("'"${vcf_in}"'");
 }'
-`
+```
 
 ## lift-over the adapted VCF data **from galGal4 to galGal6a**
 

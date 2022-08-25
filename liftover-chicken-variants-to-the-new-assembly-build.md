@@ -144,6 +144,8 @@ join -1 2 -2 2 galGal4.sizes galGal4_no-chr.sizes \
 
 **The translation table is as follows (tab-separated columns)**
 
+<details><summary>Click to expand</summary>
+
 |    |       |           |
 |----|-------|-----------|
 | 1  | chr1  | 195276750 |
@@ -178,6 +180,8 @@ join -1 2 -2 2 galGal4.sizes galGal4_no-chr.sizes \
 | MT | chrM  | 16775     |
 | W  | chrW  | 1248174   |
 | Z  | chrZ  | 82363669  |
+
+</details>
 
 A custom **awk** script was made to replace the original names both in the header and in the data part of the VCF file based on the table above
 

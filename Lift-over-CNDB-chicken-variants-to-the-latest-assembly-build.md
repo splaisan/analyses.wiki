@@ -653,9 +653,11 @@ The following table summaries the number of variants in each version of the VCF 
 # Conclusion
 
 This concludes this tutorial on how to lift-over variants from an old assembly build of _Gallus gallus_ to the most recent assembly.
-This method does not pretend to be exact and was applied in order to benefit from this large database of variant in a new variant calling project performed with galGal7b as reference.
+This method does not pretend to be exact and was applied in order to benefit from this new VCF file: **cndb_liftover_galGal7b_renamed.vcf** in a new variant calling project performed with galGal7b as reference.
 
 It can be noted that most of the failed lift-over indicate _MismatchedRefAllele_ as cause. This can be due to the improvement of the assembly as compared to the original galGal4 reference, making that a lot of **Alt** calls obtained with gallGal4 are now **Ref** alleles in the new assembly.
+
+To test if the lift-over had an impact on the fraction of dbSNP calls in the CNDB data, we filtered and counted the calls with ann,otated dbSNP rsID in the different VCF files.
 
 ```
 # dbsnp variant calls in the original galGal4 data
@@ -688,7 +690,7 @@ dbsnp:3174523
 
 The fraction of dbSNP calls in CNDB has been notably reduced by the second lift-over. These known SNPs can be used to recalibrate the future variant data as they come from a dataset unrelated to the dbSNP dataset used for basic recalibration (see GATK best practices) and are therefore likely to be true calls.
 
-The subset of **3'174'523 known variants** was extracted to a new file with:
+The subset of **3'174'523 known variants** was extracted to ***cndb_liftover_galGal7b_renamed_dbSNP.vcf* with:
 
 ```
 gawk 'BEGIN{FS="\t"; OFS="\t"}

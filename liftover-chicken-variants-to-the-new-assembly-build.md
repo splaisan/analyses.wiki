@@ -274,6 +274,11 @@ Counting the resulting calls in the converted file and the rejected count return
 grep -c -v "^#" cndb_liftover_galGal6a.vcf liftover_4To6_rejected_variants.vcf
 cndb_liftover_galGal6a.vcf:33133117
 liftover_4To6_rejected_variants.vcf:267630
+
+# count by cause
+grep -v "^#" liftover_4To6_rejected_variants.vcf | cut -f 7 | sort | uniq -c
+ 219778 MismatchedRefAllele
+  47852 NoTarget
 ```
 
 ## lift over the intermediate file **from galGal6a to galGal7b**
@@ -307,6 +312,9 @@ Counting the resulting calls in the converted file and the rejected count return
 
 ```
 grep -c -v "^#" cndb_liftover_galGal7b.vcf liftover_6To7_rejected_variants.vcf
+
+
+grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 
 ```

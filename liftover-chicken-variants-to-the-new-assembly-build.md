@@ -271,11 +271,12 @@ java -jar $PICARD/picard.jar LiftoverVcf \
 Counting the resulting calls in the converted file and the rejected count returned the following:
 
 ```
+# count variants per chr
 grep -c -v "^#" cndb_liftover_galGal6a.vcf liftover_4To6_rejected_variants.vcf
 cndb_liftover_galGal6a.vcf:33133117
 liftover_4To6_rejected_variants.vcf:267630
 
-# count by cause
+# count rejected by cause
 grep -v "^#" liftover_4To6_rejected_variants.vcf | cut -f 7 | sort | uniq -c
  219778 MismatchedRefAllele
   47852 NoTarget
@@ -311,9 +312,10 @@ java -jar $PICARD/picard.jar LiftoverVcf \
 Counting the resulting calls in the converted file and the rejected count returned the following:
 
 ```
+# count variants per chr
 grep -c -v "^#" cndb_liftover_galGal7b.vcf liftover_6To7_rejected_variants.vcf
 
-
+# count rejected by cause
 grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 
@@ -321,7 +323,9 @@ grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 ##Liftover Results##
 
-The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant call and other because the reference region was absent in the target reference. However, the amount of rejected data remains relatively small and can be neglected (rem: a larger rejection would be indicative of a technical issue with the data like error in chromosome names or a wrong coordinate system).
+The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant ref (MismatchedRefAllele) and other because the reference region was absent in the target reference (NoTarget). 
+
+However, the amount of rejected data remains relatively small and can be neglected (rem: a larger rejection would be indicative of a technical issue with the data like error in chromosome names or a wrong coordinate system).
 
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 

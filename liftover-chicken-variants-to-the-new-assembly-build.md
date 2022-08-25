@@ -67,7 +67,7 @@ REM: EnsEMBL chromosome names do not contain the prefix 'chr' and additional con
 
 # Results
 
-The following table shows how dramatically teh chicken assembly has changed across the four last assembly builds. The latest build was obtained using current technologies (long-reads and genome scaffolding) and is therefore much more accurate and complete. Chromosomes absent from previous assemblies are left blanc. The corresponding missing sequences used to be placed in un-scaffolded contigs not shown in this chromosome list.
+The following table shows how dramatically the chicken assembly has evolved across the last four assembly builds. The latest build **galGal7b** was obtained using current technologies (PacBio long-reads and genome Hi-C scaffolding) and is therefore much more accurate and complete. Chromosomes, absent from previous assemblies are left blanc. The corresponding missing sequences used to be placed in un-scaffolded contigs are not shown in this simple chromosome list.
 
 | chr | galGal4   | galGal6a  | galGal7b  |
 |-----|-----------|-----------|-----------|

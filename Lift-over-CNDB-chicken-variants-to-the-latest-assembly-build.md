@@ -66,7 +66,6 @@ REM: EnsEMBL chromosome names do not contain the prefix 'chr' and additional con
 
   * https://hgdownload.soe.ucsc.edu/goldenPath/galGal6/liftOver/galGal6ToGCF_016699485.2.over.chain.gz
 
-
 *[[back-to-top](#top)]*  
 
 # Results
@@ -131,6 +130,8 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 | Total | 1.003.053.316 | 1.050.156.598 | 1.041.139.641 |
 
 </details>
+
+*[[back-to-top](#top)]*  
 
 ## reformatting the CNDB VCF data to include chr prefix in names
 
@@ -590,6 +591,8 @@ The command used to translate contig numbers and produce the final VCF file is:
   > cndb_liftover_galGal7b_renamed.vcf
 ```
 
+*[[back-to-top](#top)]*  
+
 ## Lift-over Results ##
 
 The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant ref (MismatchedRefAllele) and other because the reference region was absent in the target reference (NoTarget). 
@@ -649,6 +652,8 @@ The following table summaries the number of variants in each version of the VCF 
 | rejected |            |    267.630 |  3.043.998 |
 
 </details>
+
+*[[back-to-top](#top)]*  
 
 # Conclusion
 

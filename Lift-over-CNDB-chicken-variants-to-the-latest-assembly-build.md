@@ -345,17 +345,21 @@ grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 
-A table was created to translate UCSC/NCBI contig names into EnsEMBL-like names and used to create a copy of the lift-over VCF
+A table was created to translate UCSC/NCBI contig names into EnsEMBL-like names and used to create a new copy of the lift-over VCF
 
+```
 # create translation table for galGal7b
 ucscfai=GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.fa.fai
 ensemblfai=Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.fai
+
 cut -f 1,2 ${ucscfai} | sort -k 2n,2 > ucsc.sizes
 cut -f 1,2 ${ensblfai} | sort -k 2n,2 > ensembl.sizes
+
 join -1 2 -2 2 ensembl.sizes ucsc.sizes \
   | sort -k2V,2 \
   | awk 'BEGIN{FS=" "; OFS="\t"}{print $3,$2,$1}' \
   > galGal7b.names.txt
+```
 
 <details><summary>Click to expand</summary>
 

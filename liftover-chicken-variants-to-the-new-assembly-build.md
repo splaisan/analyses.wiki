@@ -128,7 +128,19 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 
 ## reformatting the CNDB VCF data to include chr prefix in names
 
-A table was built based on the reference genome galGal4 to translate contig names and add the prefix 'chr' as well as replace chrM by MT. Other, non-chromosome contigs are not present in the CNDB data and were ignored here.
+A table was built by matching chromosome sizes between the ensembl and UCSC galGal4 reference genomes.
+The table shows that chromosomes get a 'chr' prefix and that the MT chromosome is called chrM in the UCSC version.
+Other, non-chromosome contigs are not present in the CNDB data and were ignored here as well.
+
+```
+# add 'chr' to the original input to match the liftover chain file
+cut -f 1,2 galGal4.fa.fai | sort -k 2n,2 | grep -v "_" | grep -v "LGE" >  galGal4.sizes
+cat galGal4.sizes | sed -e 's/chr//g' | sed -e 's/M/MT/g' | grep -v "_" > galGal4_no-chr.sizes
+join -1 2 -2 2 galGal4.sizes galGal4_no-chr.sizes \
+  | sort -k2V,2 \
+  | awk 'BEGIN{FS=" "; OFS="\t"}{print $3,$2,$1}' \
+  > galGal4.addchr.names.txt
+```
 
 **The translation table is as follows (tab-separated columns)**
 
@@ -166,7 +178,6 @@ A table was built based on the reference genome galGal4 to translate contig name
 | MT | chrM  | 16775     |
 | W  | chrW  | 1248174   |
 | Z  | chrZ  | 82363669  |
-
 
 A custom **awk** script was made to replace the original names both in the header and in the data part of the VCF file based on the table above
 
@@ -215,9 +226,88 @@ close("'"${vcf_in}"'");
 }'
 ```
 
+The script was applied with:
+
+```
+vcf_rename_chr.sh \
+  galGal4.addchr.names.txt \
+  <(zcat Global_chicken.GA_without.merge.raw.filter4_final_no3-cut.vcf.gz) \
+  > cndb_galGal4_added-chr.vcf
+```
+
+The resulting VCF file is ready for liftover
+
 ## lift-over the adapted VCF data **from galGal4 to galGal6a**
 
+The liftover command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4)
+
+The applied command was:
+
+```
+########################
+# lift from build 4 to 6
+########################
+
+vcf_in=cndb_galGal4_added-chr.vcf
+vcf_out=cndb_liftover_galGal6a.vcf
+chain=galGal4ToGalGal6.over.chain.gz
+reference=galGal6.fa
+reject=liftover_4To6_rejected_variants.vcf
+
+# create .dict for target reference
+java -jar $PICARD/picard.jar CreateSequenceDictionary -R ${reference}
+
+java -jar $PICARD/picard.jar LiftoverVcf \
+  I=${vcf_in} \
+  O=${vcf_out} \
+  C=${chain} \
+  R=${reference} \
+  REJECT=${reject} \
+  WMC=TRUE
+```
+
+Counting the resulting calls in the converted file and the rejected count returned the following:
+
+```
+grep -c -v "^#" cndb_liftover_galGal6a.vcf liftover_4To6_rejected_variants.vcf
+cndb_liftover_galGal6a.vcf:33133117
+liftover_4To6_rejected_variants.vcf:267630
+```
+
 ## lift over the intermediate file **from galGal6a to galGal7b**
+
+The second liftover step can be done directly on the previous output as follows:
+
+```
+########################
+# lift from build 6 to 7
+########################
+
+vcf_in=cndb_liftover_galGal6a.vcf
+vcf_out=cndb_liftover_galGal7b.vcf
+chain=galGal6ToGCF_016699485.2.over.chain.gz
+reference=GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.fa
+reject=liftover_6To7_rejected_variants.vcf
+
+# create .dict for target reference
+java -jar $PICARD/picard.jar CreateSequenceDictionary -R ${reference}
+
+java -jar $PICARD/picard.jar LiftoverVcf \
+  I=${vcf_in} \
+  O=${vcf_out} \
+  C=${chain} \
+  R=${reference} \
+  REJECT=${reject} \
+  WMC=TRUE
+```
+
+Counting the resulting calls in the converted file and the rejected count returned the following:
+
+```
+grep -c -v "^#" cndb_liftover_galGal7b.vcf liftover_6To7_rejected_variants.vcf
+
+
+```
 
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 

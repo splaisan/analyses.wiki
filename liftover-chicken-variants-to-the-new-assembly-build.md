@@ -239,7 +239,9 @@ The resulting VCF file is ready for liftover
 
 ## lift-over the adapted VCF data **from galGal4 to galGal6a**
 
-The liftover command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4). _picard.jar LiftoverVcf_ requires a dict file for the reference genome, this was create as shown below with _picard.jar CreateSequenceDictionary_.
+The liftover command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4). 
+
+**NOTE:** _picard.jar LiftoverVcf_ requires a dict file for the reference genome, this was create as shown below with _picard.jar CreateSequenceDictionary_.
 
 The applied command was:
 
@@ -308,6 +310,10 @@ grep -c -v "^#" cndb_liftover_galGal7b.vcf liftover_6To7_rejected_variants.vcf
 
 
 ```
+
+##Liftover Results##
+
+The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant call and other because the reference region was absent in the target reference. However, the amount of rejected data remains relatively small and can be neglected (rem: a larger rejection would be indicative of a technical issue with the data like error in chromosome names or a wrong coordinate system).
 
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 

@@ -185,6 +185,8 @@ join -1 2 -2 2 galGal4.sizes galGal4_no-chr.sizes \
 
 A custom **awk** script was made to replace the original names both in the header and in the data part of the VCF file based on the table above
 
+<details><summary>Click to show the code</summary>
+
 ```
 #! /bin/bash
 # scriptname: vcf_rename_chr.sh
@@ -229,6 +231,8 @@ else {
 close("'"${vcf_in}"'");
 }'
 ```
+
+</details>
 
 The script was applied with:
 

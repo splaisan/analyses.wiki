@@ -16,19 +16,19 @@
 
 A very large database of chicken variants from 863 different individuals was published by **[Wang et al](https://www.nature.com/articles/s41422-020-)** but was obtained after aligning the NGS data to an older chicken reference build (**galGal4**).
 
-In this short project, we will lift-over the variants to the latest chicken assembly obgtained by the Vertebrate Genomes Consortium using current technologies (**galGal7b | GCF_016699485.2**). 
+In this short project, we will lift-over the variants to the latest chicken assembly obtained by the Vertebrate Genomes Consortium using current technologies (**galGal7b | GCF_016699485.2**). 
 
-In order to perform the lift-over, the chromosome names used in the original data first need be adapted to match the UCSC liftover chain content ('chr' is added as contig name prefix)
+In order to perform the lift-over, the chromosome names used in the original data first need be adapted to match the UCSC lift-over chain content ('chr' is added as contig name prefix)
 
 This project requires the following input files:
 
 * the different reference assemblies (Fasta + .fai + .dict) 
 
-* the correct lift chain files for the two liftover runs
+* the correct lift chain files for the two lift-over runs
 
 Additional scripts were made in order to rename the contigs and are included below. Other simple unix CLI commands are also documented.
 
-**NOTE**: Liftover is not a perfect process and introduces errors as well as looses information. It is always better to re-align reads to a new assembly and re-call variants rather than lift-over existing variants between builds. However, as this is clearly impossible in the current project, we must take the results as-is and accept that they will contain mistakes.
+**NOTE**: Lift-over is not a perfect process and introduces errors as well as looses information. It is always better to re-align reads to a new assembly and re-call variants rather than lift-over existing variants between builds. However, as this is clearly impossible in the current project, we must take the results as-is and accept that they will contain mistakes.
 
 *[[back-to-top](#top)]*  
 
@@ -58,11 +58,11 @@ The following files were downloaded from the internet to perform the project:
 
 REM: EnsEMBL chromosome names do not contain the prefix 'chr' and additional contigs have ensEMBL names.
 
-* **UCSC Table** liftover chain file for gal4ToGal6 conversion (with UCSC/NCBI contig/chromosome names)
+* **UCSC Table** lift-over chain file for gal4ToGal6 conversion (with UCSC/NCBI contig/chromosome names)
 
   * https://hgdownload.soe.ucsc.edu/goldenPath/galGal4/liftOver/galGal4ToGalGal6.over.chain.gz
 
-* **UCSC Table** liftover chain file for gal6ToGal7 conversion (with UCSC/NCBI contig/chromosome names)
+* **UCSC Table** lift-over chain file for gal6ToGal7 conversion (with UCSC/NCBI contig/chromosome names)
 
   * https://hgdownload.soe.ucsc.edu/goldenPath/galGal6/liftOver/galGal6ToGCF_016699485.2.over.chain.gz
 
@@ -134,12 +134,12 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 
 ## reformatting the CNDB VCF data to include chr prefix in names
 
-A table was built by matching chromosome sizes between the ensembl and UCSC galGal4 reference genomes.
+A table was built by matching chromosome sizes between the ensEMBL and UCSC galGal4 reference genomes.
 The table shows that chromosomes get a 'chr' prefix and that the MT chromosome is called chrM in the UCSC version.
 Other, non-chromosome contigs are not present in the CNDB data and were ignored here as well.
 
 ```
-# add 'chr' to the original input to match the liftover chain file
+# add 'chr' to the original input to match the lift-over chain file
 cut -f 1,2 galGal4.fa.fai | sort -k 2n,2 | grep -v "_" | grep -v "LGE" >  galGal4.sizes
 cat galGal4.sizes | sed -e 's/chr//g' | sed -e 's/M/MT/g' | grep -v "_" > galGal4_no-chr.sizes
 join -1 2 -2 2 galGal4.sizes galGal4_no-chr.sizes \
@@ -249,11 +249,11 @@ vcf_rename_chr.sh \
   > cndb_galGal4_added-chr.vcf
 ```
 
-The resulting VCF file is ready for liftover
+The resulting VCF file is ready for lift-over
 
 ## lift-over the adapted VCF data **from galGal4 to galGal6a**
 
-The liftover command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4). 
+The lift-over command is part of the popular Broad Institute **[Picard toolbox](https://broadinstitute.github.io/picard/)** (version used:2.27.4). 
 
 **NOTE:** _picard.jar LiftoverVcf_ requires a dict file for the reference genome, this was create as shown below with _picard.jar CreateSequenceDictionary_.
 
@@ -300,7 +300,7 @@ grep -v "^#" liftover_4To6_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 ## lift over the intermediate file **from galGal6a to galGal7b**
 
-The second liftover step can be done directly on the previous output.
+The second lift-over step can be done directly on the previous output.
 
 <details><summary>Click to show the command</summary>
 
@@ -345,7 +345,7 @@ grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 
-A table was created to translate UCSC/NCBI contig names into EnsEMBL-like names and used to create a copy of the liftover VCF
+A table was created to translate UCSC/NCBI contig names into EnsEMBL-like names and used to create a copy of the lift-over VCF
 
 <details><summary>Click to expand</summary>
 
@@ -576,7 +576,7 @@ The command used to translate contig numbers and produce the final VCF file is:
   > cndb_liftover_galGal7b_renamed.vcf
 ```
 
-## Liftover Results ##
+## Lift-over Results ##
 
 The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant ref (MismatchedRefAllele) and other because the reference region was absent in the target reference (NoTarget). 
 
@@ -638,7 +638,7 @@ The following table summaries the number of variants in each version of the VCF 
 
 # Conclusion
 
-This concludes this tutorial on how to lift-over variants from an old assembly build of Gallus gallus to the most recent assembly.
+This concludes this tutorial on how to lift-over variants from an old assembly build of _Gallus gallus_ to the most recent assembly.
 This method does not pretend to be exact and was applied in order to benefit from this large database of variant in a new variant calling project performed with galGal7b as reference.
 
 It can be noted that most of the failed lift-over indicate _MismatchedRefAllele_ as cause. This can be due to the improvement of the assembly as compared to the original galGal4 reference, making that a lot of **Alt** calls obtained with gallGal4 are now **Ref** alleles in the new assembly.

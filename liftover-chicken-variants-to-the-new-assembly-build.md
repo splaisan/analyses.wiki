@@ -255,7 +255,7 @@ The liftover command is part of the popular Broad Institute **[Picard toolbox](h
 
 **NOTE:** _picard.jar LiftoverVcf_ requires a dict file for the reference genome, this was create as shown below with _picard.jar CreateSequenceDictionary_.
 
-The applied command was:
+<details><summary>Click to show the command</summary>
 
 ```
 ########################
@@ -280,6 +280,8 @@ java -jar $PICARD/picard.jar LiftoverVcf \
   WMC=TRUE
 ```
 
+</details>
+
 Counting the resulting calls in the converted file and the rejected count returned the following:
 
 ```
@@ -296,7 +298,9 @@ grep -v "^#" liftover_4To6_rejected_variants.vcf | cut -f 7 | sort | uniq -c
 
 ## lift over the intermediate file **from galGal6a to galGal7b**
 
-The second liftover step can be done directly on the previous output as follows:
+The second liftover step can be done directly on the previous output.
+
+<details><summary>Click to show the command</summary>
 
 ```
 ########################
@@ -320,6 +324,8 @@ java -jar $PICARD/picard.jar LiftoverVcf \
   REJECT=${reject} \
   WMC=TRUE
 ```
+
+</details>
 
 Counting the resulting calls in the converted file and the rejected count returned the following:
 

@@ -157,6 +157,8 @@ join -1 2 -2 2 galGal4.sizes galGal4_no-chr.sizes \
 
 <details><summary>Click to expand</summary>
 
+<sup>
+
 |    |       |           |
 |----|-------|-----------|
 | 1  | chr1  | 195276750 |
@@ -191,6 +193,8 @@ join -1 2 -2 2 galGal4.sizes galGal4_no-chr.sizes \
 | MT | chrM  | 16775     |
 | W  | chrW  | 1248174   |
 | Z  | chrZ  | 82363669  |
+
+</sup>
 
 </details>
 
@@ -373,6 +377,8 @@ join -1 2 -2 2 ensembl.sizes ucsc.sizes \
 ```
 
 <details><summary>Click to expand</summary>
+
+<sup>
 
 |                |                   |           |
 |----------------|-------------------|----------:|
@@ -591,6 +597,8 @@ join -1 2 -2 2 ensembl.sizes ucsc.sizes \
 | NC_052571.1    | W                 |   9109940 |
 | NC_052572.1    | Z                 |  86044486 |
 
+</sup>
+
 </details>
 
 The command used to translate contig numbers and produce the final VCF file is:
@@ -612,6 +620,8 @@ However, the amount of rejected data remains relatively small and can be neglect
 The following table summaries the number of variants in each version of the VCF data
 
 <details><summary>Click to show the table</summary>
+
+<sup>
 
 |      chr |  CNDB_gal4 | CNDB_gal6a | CNDB_gal7b |
 |---------:|-----------:|-----------:|-----------:|
@@ -660,6 +670,8 @@ The following table summaries the number of variants in each version of the VCF 
 | -------- | ---------- | ---------- | ---------- |
 |    Total | 25.370.674 | 25.175.816 | 22.857.579 |
 | rejected |            |    267.630 |  3.043.998 |
+
+</sup>
 
 </details>
 

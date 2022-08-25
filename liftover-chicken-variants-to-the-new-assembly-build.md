@@ -170,48 +170,50 @@ A table was built based on the reference genome galGal4 to translate contig name
 
 A custom **awk** script was made to replace the original names both in the header and in the data part of the VCF file based on the table above
 
-`#! /bin/bash`
-`# scriptname: vcf_rename_chr.sh`
-`# ©SP Nucleomics Core 2022-08-24`
+`
+#! /bin/bash
+# scriptname: vcf_rename_chr.sh
+# ©SP Nucleomics Core 2022-08-24
 
-`names=${1}`
-`vcf_in=${2}`
+names=${1}
+vcf_in=${2}
 
-`awk 'BEGIN{`
-`FS="\t";`
-`OFS="\t";`
-`while (getline < "'"${names}"'")`
-`{`
-`split(,ft,"\t");`
-`ori=ft[1];`
-`target=ft[2];`
-`nameArr[ori]=target;`
-`}`
-`close("'"${names}"'");`
+awk 'BEGIN{
+FS="\t";
+OFS="\t";
+while (getline < "'"${names}"'")
+{
+split($0,ft,"\t");
+ori=ft[1];
+target=ft[2];
+nameArr[ori]=target;
+}
+close("'"${names}"'");
 
-`# start main`
-`while (getline < "'"${vcf_in}"'")`
-`{`
-`if (~/^#/){`
-  `if (~/##contig=/){`
-    `##contig=<ID=NW_024096042.1,length=58765>`
-    `split(,ctg,"=");`
-    `split(ctg[3],cname,",");`
-    `contig_ori=cname[1];`
-    `# replace name`
-    `gsub("ID="contig_ori",", "ID="nameArr[contig_ori]",", );`
-    `print ;}`
-  `else {`
-    `print ;}`
-  `}`
-`else {`
-  `split(,ft,"\t");`
-  `=nameArr[];`
-  `print ;}`
-`}`
-`# end BEGIN`
-`close("'"${vcf_in}"'");`
-`}'`
+# start main
+while (getline < "'"${vcf_in}"'")
+{
+if ($0~/^#/){
+  if ($0~/##contig=/){
+    ##contig=<ID=NW_024096042.1,length=58765>
+    split($0,ctg,"=");
+    split(ctg[3],cname,",");
+    contig_ori=cname[1];
+    # replace name
+    gsub("ID="contig_ori",", "ID="nameArr[contig_ori]",", $0);
+    print $0;}
+  else {
+    print $0;}
+  }
+else {
+  split($0,ft,"\t");
+  $1=nameArr[$1];
+  print $0;}
+}
+# end BEGIN
+close("'"${vcf_in}"'");
+}'
+`
 
 ## lift-over the adapted VCF data **from galGal4 to galGal6a**
 

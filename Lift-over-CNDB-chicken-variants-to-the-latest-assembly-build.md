@@ -82,7 +82,7 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 
 <details><summary>Click to show the table</summary>
 
-<small>
+<sup>
 
 |  chr  | galGal4 (2011)|galGal6a (2018)|galGal7b (2021)|
 |:-----:|--------------:|--------------:|--------------:|
@@ -131,13 +131,13 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 | ----- | ------------- | ------------- | ------------- |
 | Total | 1.003.053.316 | 1.050.156.598 | 1.041.139.641 |
 
-</small>
+</sup>
 
 </details>
 
 *[[back-to-top](#top)]*  
 
-## reformatting the CNDB VCF data to include chr prefix in names
+## Reformatting the CNDB VCF data to include chr prefix in names
 
 A table was built by matching chromosome sizes between the ensEMBL and UCSC galGal4 reference genomes.
 The table shows that chromosomes get a 'chr' prefix and that the MT chromosome is called chrM in the UCSC version.

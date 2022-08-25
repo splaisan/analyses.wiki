@@ -73,7 +73,7 @@ The latest build **galGal7b** was obtained using current technologies (PacBio lo
 
 Chromosomes, absent from previous assemblies, are left blanc. The corresponding missing sequences used to be misassembled within other chromosome scaffolds or placed in un-scaffolded contigs and are not shown in this simple chromosome list.
 
-|  chr  |       galGal4 |      galGal6a |      galGal7b |
+|  chr  | galGal4 (2011)|galGal6a (2018)|galGal7b (2021)|
 |:-----:|--------------:|--------------:|--------------:|
 |   1   |   195.276.750 |   197.608.386 |   196.449.156 |
 |   2   |   148.809.762 |   149.682.049 |   149.539.284 |

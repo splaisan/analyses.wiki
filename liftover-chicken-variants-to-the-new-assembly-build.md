@@ -132,6 +132,7 @@ A table was built based on the reference genome galGal4 to translate contig name
 
 **The translation table is as follows (tab-separated columns)**
 
+|    |       |           |
 |----|-------|-----------|
 | 1  | chr1  | 195276750 |
 | 2  | chr2  | 148809762 |

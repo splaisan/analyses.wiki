@@ -10,6 +10,7 @@
 * [Arabidopsis thaliana EMS mutagenesis - GATK4 variant analysis](GATK4_EMS_PRJNA574113)
 * [PacBio RSII read polishing using racon](racon_pacbio_polishing)
 * [Comparing 16S V3V4 and V1V9 §](Comparing-16s-metagenomics-using-V3V4-(MiSeq,-PacBio_insilico)-and-V1V9-(PacBio)-amplicons)
-* [PacBio Sequel-IIe 16S SSU analysis §](https://github.com/Nucleomics-VIB/16S_analysis_pipeline/wiki/PacBio-Sequel-IIe-16S-SSU-analysis)
+* [Lift-Over chicken variants from galGal4 to galGal7](liftover-chicken-variants-to-the-new-assembly-build)
 
+* [PacBio Sequel-IIe 16S SSU analysis §](https://github.com/Nucleomics-VIB/16S_analysis_pipeline/wiki/PacBio-Sequel-IIe-16S-SSU-analysis)
 (§)at work

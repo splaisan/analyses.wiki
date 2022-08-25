@@ -26,6 +26,8 @@ This project requires the following input files:
 
 Additional scripts were made in order to rename the contigs and are included below. Other simple unix CLI commands are also documented.
 
+**NOTE**: Liftover is not a perfect process and introduces errors as well as looses information. It is always better to re-align reads to a new assembly and re-call variants rather than lift-over existing variants between builds. However, as this is clearly impossible in the current project, we must take the results as-is and accept that they will contain mistakes.
+
 *[[back-to-top](#top)]*  
 
 # Material

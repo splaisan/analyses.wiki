@@ -334,11 +334,13 @@ Counting the resulting calls in the converted file and the rejected count return
 ```
 # count variants per chr
 grep -c -v "^#" cndb_liftover_galGal7b.vcf liftover_6To7_rejected_variants.vcf
+cndb_liftover_galGal7b.vcf:30089119
+liftover_6To7_rejected_variants.vcf:3043998
 
-# count rejected by cause
+# count by cause
 grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
-
-
+2971191 MismatchedRefAllele
+  72807 NoTarget
 ```
 
 ## Liftover Results ##

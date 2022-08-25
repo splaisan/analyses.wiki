@@ -343,12 +343,6 @@ grep -v "^#" liftover_6To7_rejected_variants.vcf | cut -f 7 | sort | uniq -c
   72807 NoTarget
 ```
 
-## Liftover Results ##
-
-The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant ref (MismatchedRefAllele) and other because the reference region was absent in the target reference (NoTarget). 
-
-However, the amount of rejected data remains relatively small and can be neglected (rem: a larger rejection would be indicative of a technical issue with the data like error in chromosome names or a wrong coordinate system).
-
 ## adapt the chromosome names to match the ensEMBL reference used in later analyses
 
 A table was created to translate UCSC/NCBI contig names into EnsEMBL-like names and used to create a copy of the liftover VCF
@@ -572,13 +566,72 @@ A table was created to translate UCSC/NCBI contig names into EnsEMBL-like names 
 | NC_052571.1    | W                 |   9109940 |
 | NC_052572.1    | Z                 |  86044486 |
 
-<details>
+</details>
 
 The command used to translate contig numbers and produce the final VCF file is:
 
 ```
 ./vcf_rename_chr.sh   GRCg7b.names.txt   cndb_liftover_galGal7b.vcf   > cndb_liftover_galGal7b_renamed.vcf
 ```
+
+## Liftover Results ##
+
+The variants reported in each step were summarized and are shown in the next table. As expected, a number of variants did not make it from one build to the next, some because the target reference was not matching the variant ref (MismatchedRefAllele) and other because the reference region was absent in the target reference (NoTarget). 
+
+However, the amount of rejected data remains relatively small and can be neglected (rem: a larger rejection would be indicative of a technical issue with the data like error in chromosome names or a wrong coordinate system).
+
+The following table summaries the number of variants in each version of the VCF data
+
+<details><summary>Click to show the table</summary>
+
+| chr      | CNDB_gal4 | CNDB_gal6a | CNDB_gal7b |
+|----------|-----------|------------|------------|
+| chr1     | 6627786   | 6562707    | 5959943    |
+| chr2     | 5035344   | 4981737    | 4522709    |
+| chr3     | 3819303   | 3801312    | 3459433    |
+| chr4     | 3087744   | 3065022    | 2772381    |
+| chr5     | 2009099   | 1992799    | 1809565    |
+| chr6     | 1246694   | 1237926    | 1119817    |
+| chr7     | 1242964   | 1236510    | 1121877    |
+| chr8     |  962781   |  958898    |  870002    |
+| chr9     |  829167   |  823937    |  743571    |
+| chr10    |  684155   |  671942    |  611620    |
+| chr11    |  628646   |  610442    |  559188    |
+| chr12    |  682109   |  679061    |  615939    |
+| chr13    |  606985   |  597637    |  544620    |
+| chr14    |  518058   |  512457    |  466456    |
+| chr15    |  414081   |  412644    |  377211    |
+| chr16    | 10553     | 10220      | 9690       |
+| chr17    |  337482   |  331146    |  300739    |
+| chr18    |  358253   |  358364    |  326873    |
+| chr19    |  322324   |  321845    |  292123    |
+| chr20    |  460561   |  459027    |  417446    |
+| chr21    |  223890   |  221588    |  201374    |
+| chr22    |  128111   |  127111    |  121315    |
+| chr23    |  190667   |  190712    |  173347    |
+| chr24    |  211985   |  210937    |  190217    |
+| chr25    | 56376     | 55078      | 50576      |
+| chr26    |  171461   |  171347    |  156107    |
+| chr27    |  152618   |  150158    |  130400    |
+| chr28    |  146739   |  146372    |  132746    |
+| chr29    |           |            |            |
+| chr30    |           |            | 7          |
+| chr31    |           | 13         | 4          |
+| chr32    | 34        |            |            |
+| chr33    |           | 76         | 12         |
+| chr34    |           |            | 19         |
+| chr35    |           |            |            |
+| chr36    |           |            |            |
+| chr37    |           |            |            |
+| chr38    |           |            |            |
+| chr39    |           |            | 1          |
+| chrM     |           |            |            |
+| chrW     | 14165     | 14937      | 16675      |
+| chrZ     | 2220612   | 2217479    | 2014870    |
+| Total    | 25370674  | 25175816   | 22857579   |
+| rejected |           | 267630     | 3043998    |
+
+</details>
 
 # Conclusion
 

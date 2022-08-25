@@ -82,7 +82,7 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 
 <details><summary>Click to show the table</summary>
 
-<sup>
+<small>
 
 |  chr  | galGal4 (2011)|galGal6a (2018)|galGal7b (2021)|
 |:-----:|--------------:|--------------:|--------------:|
@@ -131,7 +131,7 @@ Chromosomes, absent in a given assembly are left blanc. The corresponding missin
 | ----- | ------------- | ------------- | ------------- |
 | Total | 1.003.053.316 | 1.050.156.598 | 1.041.139.641 |
 
-</sup>
+</small>
 
 </details>
 

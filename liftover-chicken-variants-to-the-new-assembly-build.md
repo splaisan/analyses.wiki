@@ -67,7 +67,7 @@ REM: EnsEMBL chromosome names do not contain the prefix 'chr' and additional con
 
 # Results
 
-The galGal4 original merged data is distributed as follows:
+The following table shows how dramatically teh chicken assembly has changed across the four last assembly builds. The latest build was obtained using current technologies (long-reads and genome scaffolding) and is therefore much more accurate and complete. Chromosomes absent from previous assemblies are left blanc. The corresponding missing sequences used to be placed in un-scaffolded contigs not shown in this chromosome list.
 
 | chr | galGal4   | galGal6a  | galGal7b  |
 |-----|-----------|-----------|-----------|
@@ -99,7 +99,17 @@ The galGal4 original merged data is distributed as follows:
 | 26  | 5329985   | 6055710   | 5349051   |
 | 27  | 5209285   | 8080432   | 5228753   |
 | 28  | 4742627   | 5116882   | 5437364   |
+| 29  |           |           | 726478    |
+| 30  |           | 1818525   | 755666    |
+| 31  |           | 6153034   | 2457334   |
 | 32  | 1028      | 725831    | 125424    |
+| 33  |           | 7821666   | 3839931   |
+| 34  |           |           | 3469343   |
+| 35  |           |           | 554126    |
+| 36  |           |           | 358375    |
+| 37  |           |           | 157853    |
+| 38  |           |           | 667312    |
+| 39  |           |           | 177356    |
 | MT  | 16775     | 16775     | 16784     |
 | W   | 1248174   | 6813114   | 9109940   |
 | Z   | 82363669  | 82529921  | 86044486  |

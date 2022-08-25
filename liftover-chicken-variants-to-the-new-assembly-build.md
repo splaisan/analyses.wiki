@@ -571,7 +571,9 @@ A table was created to translate UCSC/NCBI contig names into EnsEMBL-like names 
 The command used to translate contig numbers and produce the final VCF file is:
 
 ```
-./vcf_rename_chr.sh   GRCg7b.names.txt   cndb_liftover_galGal7b.vcf   > cndb_liftover_galGal7b_renamed.vcf
+./vcf_rename_chr.sh   GRCg7b.names.txt \
+  cndb_liftover_galGal7b.vcf \
+  > cndb_liftover_galGal7b_renamed.vcf
 ```
 
 ## Liftover Results ##
@@ -644,21 +646,27 @@ It can be noted that most of the failed lift-over indicate _MismatchedRefAllele_
 ```
 # dbsnp variant calls in the original galGal4 data
 zgrep -v "^#" Global_chicken.GA_without.merge.raw.filter4_final_no3-cut.vcf.gz | \
-  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}{$3=="." ? novel+=1 : dbsnp+=1;}END{print "novel:"novel"\ndbsnp:"dbsnp}'
+  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}
+  {$3=="." ? novel+=1 : dbsnp+=1;}
+  END{print "novel:"novel"\ndbsnp:"dbsnp}'
 novel:27851033
 dbsnp:5549714
 # 16.61% are known SNPs
 
 # dbsnp variant calls in the galGal6a lift-over data
 grep -v "^#" cndb_liftover_galGal6a.vcf | \
-  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}{$3=="." ? novel+=1 : dbsnp+=1;}END{print "novel:"novel"\ndbsnp:"dbsnp}'
+  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}
+    {$3=="." ? novel+=1 : dbsnp+=1;}
+    END{print "novel:"novel"\ndbsnp:"dbsnp}'
 novel:27725476
 dbsnp:5407641
 # 16.32% are known SNPs
 
 # dbsnp variant calls in the galGal7b lift-over data
 grep -v "^#" cndb_liftover_galGal7b.vcf | \
-  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}{$3=="." ? novel+=1 : dbsnp+=1;}END{print "novel:"novel"\ndbsnp:"dbsnp}'
+  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}
+    {$3=="." ? novel+=1 : dbsnp+=1;}
+    END{print "novel:"novel"\ndbsnp:"dbsnp}'
 novel:26914596
 dbsnp:3174523
 # 10.55% are known SNPs

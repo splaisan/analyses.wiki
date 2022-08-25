@@ -674,7 +674,7 @@ dbsnp:3174523
 
 The fraction of dbSNP calls in CNDB has been notably reduced by the second lift-over. These known SNPs can be used to recalibrate the future variant data as they come from a dataset unrelated to the dbSNP dataset used for basic recalibration (see GATK best practices) and are therefore likely to be true calls.
 
-The subset of known variants was extracted to a new file with:
+The subset of **3'174'523 known variants** was extracted to a new file with:
 
 ```
 gawk 'BEGIN{FS="\t"; OFS="\t"}

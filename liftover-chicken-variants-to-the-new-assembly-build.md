@@ -636,6 +636,44 @@ The following table summaries the number of variants in each version of the VCF 
 
 # Conclusion
 
+This concludes this tutorial on how to lift-over variants from an old assembly build of Gallus gallus to the most recent assembly.
+This method does not pretend to be exact and was applied in order to benefit from this large database of variant in a new variant calling project performed with galGal7b as reference.
+
+It can be noted that most of the failed lift-over indicate _MismatchedRefAllele_ as cause. This can be due to the improvement of the assembly as compared to the original galGal4 reference, making that a lot of **Alt** calls obtained with gallGal4 are now **Ref** alleles in the new assembly.
+
+```
+# dbsnp variant calls in the original galGal4 data
+zgrep -v "^#" Global_chicken.GA_without.merge.raw.filter4_final_no3-cut.vcf.gz | \
+  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}{$3=="." ? novel+=1 : dbsnp+=1;}END{print "novel:"novel"\ndbsnp:"dbsnp}'
+novel:27851033
+dbsnp:5549714
+# 16.61% are known SNPs
+
+# dbsnp variant calls in the galGal6a lift-over data
+grep -v "^#" cndb_liftover_galGal6a.vcf | \
+  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}{$3=="." ? novel+=1 : dbsnp+=1;}END{print "novel:"novel"\ndbsnp:"dbsnp}'
+novel:27725476
+dbsnp:5407641
+# 16.32% are known SNPs
+
+# dbsnp variant calls in the galGal7b lift-over data
+grep -v "^#" cndb_liftover_galGal7b.vcf | \
+  gawk 'BEGIN{FS="\t"; OFS="\t";novel=0; dbsnp=0}{$3=="." ? novel+=1 : dbsnp+=1;}END{print "novel:"novel"\ndbsnp:"dbsnp}'
+novel:26914596
+dbsnp:3174523
+# 10.55% are known SNPs
+```
+
+The fraction of dbSNP calls in CNDB has been notably reduced by the second lift-over. These known SNPs can be used to recalibrate the future variant data as they come from a dataset unrelated to the dbSNP dataset used for basic recalibration (see GATK best practices) and are therefore likely to be true calls.
+
+The subset of known variants was extracted to a new file with:
+
+```
+gawk 'BEGIN{FS="\t"; OFS="\t"}
+  {if ($0~/^#/ || $3~/^rs/) print $0 }' cndb_liftover_galGal7b_renamed.vcf \
+  > cndb_liftover_galGal7b_renamed_dbSNP.vcf
+```
+
 *[[back-to-top](#top)]*  
 
 

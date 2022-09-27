@@ -14,7 +14,7 @@
 
 # Rationale
 
-A very large database of chicken variants from 863 different individuals was published by **[Wang et al](doi: 10.1038/s41422-020-0349-y)** but was obtained after aligning the NGS data to an older chicken reference build (**galGal4**).
+A very large database of chicken variants from 863 different individuals was published by **[Wang et al](https://www.nature.com/articles/s41422-020-0349-y)** but was obtained after aligning the NGS data to an older chicken reference build (**galGal4**).
 
 In this short project, we will lift-over the variants to the latest chicken assembly obtained by the Vertebrate Genomes Consortium using current technologies (**galGal7b | GCF_016699485.2**). 
 

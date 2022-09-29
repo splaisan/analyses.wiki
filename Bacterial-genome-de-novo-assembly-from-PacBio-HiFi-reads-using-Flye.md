@@ -60,11 +60,10 @@ fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
 
 ### Filtering reads for a 100x genome coverage depth
 
-A subset of 100x coverage was extracted from the big raw reads file with _[filterlong](https://github.com/rrwick/Filtlong)_ (version ) in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 7kb reads were excluded and only the 95% best average quality reads were retained.
+A subset of 100x coverage was extracted from the big raw reads file with _[filterlong](https://github.com/rrwick/Filtlong)_ (version 0.2.1) in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 7kb reads were excluded and only the 95% best average quality reads were retained.
 
 ```
-# from https://github.com/rrwick/Filtlong
-# subset reads
+# installed with conda
 # >7kb
 # 100x depth for EColi
 # remove worse 5% by quality
@@ -110,13 +109,21 @@ flye --pacbio-hifi \
   --threads ${thr} \
   --asm-coverage 20
 ```
+The Flye assembly produced several important files among which:
 
-The Flye assembly graphs obtained with **Bandage** [@pmid26099265] (version 0.8.1) are all shown next and illustrate the linear or circular character of the different contigs and their relationships.
+* a summary of the assembly: assembly_info.txt (reproduced next)
+* the assembly in Fasta format: assembly.fasta
+* an assembly graph: assembly_graph.gfa
 
+| #seq_name | length  | cov. | circ. | repeat | mult. | alt_group | graph_path |
+|-----------|---------|------|-------|--------|-------|-----------|------------|
+| contig_1  | 4642499 | 106  | Y     | N      | 1     | *         | 1          |
+
+The Flye assembly graphs can be converted to a plot with _Bandage_ (version 0.8.1) which illustrate the linear or circular character of the different contigs and their relationships.
 
 ```
 # bandage installed with conda
-gfa="100x_Flye_assembly/assembly.gfa"
+gfa="100x_Flye_assembly/assembly_graph.gfa"
 
 Bandage image \
   ${gfa} \
@@ -130,6 +137,9 @@ Bandage image \
   --minnodlen 50 \
   --colour blastsolid
 ```
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/bandage_plot.png?raw=true)
+
 
 ## References
 

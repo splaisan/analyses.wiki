@@ -106,6 +106,8 @@ filtlong \
 # filterlong analyzed 95,514 reads (1,389,500,381 bp) in the input file and kept 34'107 reads (500,001,844 bp)
 ```
 
+*[[back-to-top](#top)]* 
+
 ### QC of the resulting reads 
 
 The reads were analyzed using _[FastQC](https://github.com/s-andrews/FastQC)_ (version 0.11.9)

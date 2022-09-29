@@ -15,8 +15,7 @@
 * **[[Confirming the identity of the assembly with BlastN](#confirming-the-identity-of-the-assembly-with-blastn)]**
 * **[[QC of the assembly and comparison to K12](#qc-of-the-assembly-and-comparison-to-k12)]**
 * **[[Assembly rotation](#assembly-rotation)]**
-
-* **[[Add gene annotations to the final assembly using Prokka](#assembly-rotation-and-contig-renaming)]**
+* **[[Add gene annotations to the final assembly using Prokka](#add-gene-annotations-to-the-final-assembly-using-prokka)]**
 
 **[[Conclusion](#conclusion)]**
 

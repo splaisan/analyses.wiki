@@ -236,7 +236,7 @@ The assembly appears with two lines because the origin of the genome is shifted 
 
 Detailed information about CheckM (version 1.2.1) can be found on the dedicated [wiki](https://github.com/Ecogenomics/CheckM/wiki)
 
-````
+```
 # installed with conda (checkm-genome)
 # completeness analysis
 thr=8
@@ -260,12 +260,13 @@ checkm taxonomy_wf \
 
 ```
 
+<sup>
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Bin Id              Marker lineage           # genomes   # markers   # marker sets   0    1     2   3   4   5+   Completeness   Contamination   Strain heterogeneity
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   assembly   f__Enterobacteriaceae (UID5124)      134         1173          336        1   1171   1   0   0   0       99.97            0.04               0.00
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+</sup>
 
 _BUSCO_ analysis of the assembly
 

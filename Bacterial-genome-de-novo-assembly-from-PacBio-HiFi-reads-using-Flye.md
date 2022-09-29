@@ -6,14 +6,17 @@
 
 **[[Resources](#resources)]**
 
-**[[Analysis & Results](#analysis&results)]**
+**[[Analysis & Results](#analysis--results)]**
 
-* **[[Mapping paired reads to the reference](#mapping)]**
-* **[[Using the insert size (ISIZE) between paired reads to detect problematic regions](#isize)]**
-* **[[Using NM tag counts to spot highly polymorphic regions](#nmdensity)]**
-* **[[Extract chromosome discordant pairs from the BAM mappings](#discordant-pairs)]**
+* **[[Raw Data](#raw-data)]**
+* **[[Filtering reads for a 100x genome coverage depth](#filtering-reads-for-a-100x-genome-coverage-depth)]**
+* **[[QC of the resulting reads](#qc-of-the-resulting-reads-using-fastqc-version-0119)]**
+* **[[De Novo assembly of the reads using Flye](#de-novo-assembly-of-the-reads-using-flye)]**
+* **[[Confirming the identity of the assembly with BlastN](#confirming-the-identity-of-the-assembly-with-blastn)]**
+* **[[QC of the assembly and comparison to K12](#qc-of-the-assembly-and-comparison-to-k12)]**
+* **[[Add gene annotations to the final assembly using Prokka](#assembly-rotation-and-contig-renaming)]**
 
-**[[Discussion](#discussion)]**
+**[[Conclusion](#conclusion)]**
 
 <hr>
 
@@ -103,7 +106,9 @@ filtlong \
 # filterlong analyzed 95,514 reads (1,389,500,381 bp) in the input file and kept 34'107 reads (500,001,844 bp)
 ```
 
-### QC of the resulting reads using _[FastQC](https://github.com/s-andrews/FastQC)_ (version 0.11.9)
+### QC of the resulting reads 
+
+The reads were analyzed using _[FastQC](https://github.com/s-andrews/FastQC)_ (version 0.11.9)
 
 ```
 mkdir -p reads/fastqc_results
@@ -471,7 +476,3 @@ This concludes this overview of denovo assembly steps of a bacterial genome.
 This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if sucesfull, can accommodate 12-20 barcoded genomes.
 
 *[[back-to-top](#top)]*  
-
-## References
-
-<a name="Hon2020">1</a>: Hon et al, 2020 ([doi](https://doi.org/10.1038/s41597-020-00743-4)) [↩](#a1)<br>

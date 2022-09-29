@@ -18,7 +18,7 @@ In order to compare the obtained assembly to the **[E. coli K12](https://www.ncb
 * genome: GCF_000005845.2_ASM584v2_genomic.fna.gz
 * annotations: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.gff.gz
 
-````
+```
 mkdir -p reference
 baseurl="https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2"
 wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.fna.gz
@@ -50,7 +50,7 @@ fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
 # resulting in a file: rawreads/SRR10971019.fastq.gz
 ```
 
-## Filtering reads for a 100x genome coverage depth
+### Filtering reads for a 100x genome coverage depth
 
 A subset of 100x coverage was extracted from the big raw reads file with _[filterlong](https://github.com/rrwick/Filtlong)_ in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 7kb reads were excluded and only the 95% best average quality reads were retained.
 
@@ -73,7 +73,7 @@ filtlong \
 # filterlong analyzed 95,514 reads (1,389,500,381 bp) in the input file and kept 34'107 reads (500,001,844 bp)
 ```
 
-QC of the resulting reads using _[FastQC](https://github.com/s-andrews/FastQC)_ (version 0.11.9)
+### QC of the resulting reads using _[FastQC](https://github.com/s-andrews/FastQC)_ (version 0.11.9)
 
 ```
 mkdir -p reads/fastqc_results
@@ -82,7 +82,46 @@ fastqc -o reads/fastqc_results reads/SRR10971019_HiFi_gt7k_100x.fq
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019_fastqc.png?raw=true)
 
+### De Novo assembly of the reads using Flye
 
+The filtered HiFi read subsets were assembled using **Flye** (version 2.9.1-b1780), resulting in a multifasta files containing contigs for the host genome and for potential extra-chromosomal plasmids.
+
+The largest 20x coverage reads are used to produce the initial contigs and the data includes all reads for the later processes.
+
+```
+# Flye installed using conda
+mkdir -p 100x_Flye_assembly
+
+reads="reads/SRR10971019_HiFi_gt7k_100x.fq.gz"
+thr=24
+
+flye --pacbio-hifi \
+  ${reads} \
+  --out-dir 100x_Flye_assembly \
+  --genome-size 5m \
+  --threads ${thr} \
+  --asm-coverage 20
+```
+
+The Flye assembly graphs obtained with **Bandage** [@pmid26099265] (version 0.8.1) are all shown next and illustrate the linear or circular character of the different contigs and their relationships.
+
+
+```
+# bandage installed with conda
+gfa="100x_Flye_assembly/assembly.gfa"
+
+Bandage image \
+  ${gfa} \
+  100x_Flye_assembly/bandage_plot.png \
+  --names \
+  --depth \
+  --lengths \
+  --fontsize 6 \
+  --edgelen 50 \
+  --toutline 2 \
+  --minnodlen 50 \
+  --colour blastsolid
+```
 
 ## References
 

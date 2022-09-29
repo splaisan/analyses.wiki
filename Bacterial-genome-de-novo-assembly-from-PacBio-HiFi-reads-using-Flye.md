@@ -140,6 +140,53 @@ Bandage image \
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/bandage_plot.png?raw=true)
 
+### Confirming the identity of the assembly with BlastN
+
+In order to identify the closest sequence relatives in the genbank database, _blastN_ (version 2.13.0) was used with the assembly Fasta file. Obviously, this is done here as illustration and would be more relevant if the genome was of unknown origin.
+
+```
+# blast installed with conda (blast==2.13.0) and used with a local copy of the NT databases 
+
+thr=24
+eval="1e-50"
+max=3
+
+asm="100x_Flye_assembly/assembly.fasta"
+pfx=${asm%.fasta}
+
+# prepare summary file for report
+samtools faidx ${asm}
+
+echo -e "contig\tlen" \
+  > ${pfx}_summary.txt
+
+cut -f 1,2 ${asm}.fai \
+  >> ${pfx}_summary.txt
+
+echo -e "query\tblast_top3" \
+  > ${pfx}_blast_summary.txt
+
+# run blastn and report top3 hits in tabular format
+blastn -query ${asm} \
+    -db nt \
+    -outfmt 7 \
+    -out ${pfx}_blast_results.txt \
+    -task blastn \
+    -num_threads ${thr} \
+    -evalue ${eval} \
+    -max_target_seqs ${max}
+
+# add results to summary table
+cut -f 1,2 ${pfx}_blast_results.txt \
+  | grep -v "^#" \
+  | uniq \
+  >> ${pfx}_blast_summary.txt
+
+```
+
+The tabular blastN results are shown next
+
+
 
 ## References
 

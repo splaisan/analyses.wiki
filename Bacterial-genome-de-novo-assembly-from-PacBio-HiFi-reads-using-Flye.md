@@ -55,7 +55,7 @@ These files will be used at later stages.
 
 The workflow is detailed in the next sections and commands are added at each step, considering that the user is working in a writable project folder, has sufficient rights to create folders and save files, and has installed the necessary programs (not detailed here). For a number of resources, **conda** install was done and should be reproducible on the user computer provided _[miniconda](https://docs.conda.io/en/latest/miniconda.html)_ has been installed and configured correctly. 
 
-We provide a conda config file **bacterial_asm_env.yaml** which should allow you to reproduce the environment used in this report
+We provide a conda config file **[bacterial_asm_environment.yml](https://github.com/splaisan/analyses/blob/main/uploads/conda_envs/bacterial_asm_environment.yml)** which should allow you to reproduce the environment used in this report. Since this env has been built sequentially, it is possible that some packages refuse to install, in which case you can create a single env for refractory tools (eg prokka).
 
 *[[back-to-top](#top)]*  
 

@@ -220,7 +220,13 @@ cut -f 1,2 ${pfx}_blast_results.txt \
 
 ```
 
-The tabular blastN results are shown next
+The tabular blastN results are shown next and confirms the identity of the strain
+
+|query    |blast_top3 |description                                                                       |
+|:--------|:----------|:---------------------------------------------------------------------------------|
+|contig_1 |CP014225.1 |Escherichia coli str. K-12 substr. MG1655 strain K-12 chromosome, complete genome |
+|contig_1 |CP027060.1 |Escherichia coli str. K-12 substr. MG1655 strain K-12 chromosome                  |
+|contig_1 |CP029238.1 |Escherichia coli strain CJ236 chromosome, complete genome                         |
 
 *[[back-to-top](#top)]*  
 

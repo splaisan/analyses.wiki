@@ -10,7 +10,7 @@
 
 * **[[Raw Data](#raw-data)]**
 * **[[Filtering reads for a 100x genome coverage depth](#filtering-reads-for-a-100x-genome-coverage-depth)]**
-* **[[QC of the resulting reads](#qc-of-the-resulting-reads-using-fastqc-version-0119)]**
+* **[[QC of the resulting reads](#qc-of-the-resulting-reads)]**
 * **[[De Novo assembly of the reads using Flye](#de-novo-assembly-of-the-reads-using-flye)]**
 * **[[Confirming the identity of the assembly with BlastN](#confirming-the-identity-of-the-assembly-with-blastn)]**
 * **[[QC of the assembly and comparison to K12](#qc-of-the-assembly-and-comparison-to-k12)]**

@@ -267,19 +267,34 @@ checkm taxonomy_wf \
 **lineage_wf results**
 
 ```
-------------------------------------------------------------------------------------------
-  Bin Id              Marker lineage           # genomes   # markers   # marker sets   0  
-------------------------------------------------------------------------------------------
-  assembly   f__Enterobacteriaceae (UID5124)      134         1173          336        1  
-------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------
+  Bin Id              Marker lineage           # genomes   # markers   # marker sets 
+-------------------------------------------------------------------------------------
+  assembly   f__Enterobacteriaceae (UID5124)      134         1173          336      
+-------------------------------------------------------------------------------------
 
-------------------------------------------------------------------------------
-  1     2   3   4   5+   Completeness   Contamination   Strain heterogeneity
-------------------------------------------------------------------------------
- 1171   1   0   0   0       99.97            0.04               0.00
-------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------
+  0    1     2   3   4   5+   Completeness   Contamination   Strain heterogeneity
+-----------------------------------------------------------------------------------
+  1   1171   1   0   0   0       99.97            0.04               0.00
+-----------------------------------------------------------------------------------
 ```
 
+**taxonomy_wf results**
+
+```
+------------------------------------------------------------------------
+  Bin Id       Marker lineage     # genomes   # markers   # marker sets 
+------------------------------------------------------------------------
+  assembly   Proteobacteria (1)      2343        182           119      
+------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------
+  0    1    2   3   4   5+   Completeness   Contamination   Strain heterogeneity  
+----------------------------------------------------------------------------------
+  0   182   0   0   0   0       100.00           0.00               0.00          
+----------------------------------------------------------------------------------
+```
 
 **BUSCO analysis of the assembly**
 
@@ -338,10 +353,56 @@ circlator fixstart \
 
 ### Add gene annotations to the final assembly using Prokka
 
-_Prokka_ is a pipeline adding various annotations to prokaryot assemblies.
+The final (rotated) assembly file was annotated using _Prokka_ (version 1.14.6) to locate bacterial genes and other genomic entities. Results are reported in multiple formats including *genbank*, a format suitable for visualization in various molecular biology programs (eg CLC workbench) or for submission to repositories after editing the contig names to more suitable strings.
+
+```
+# prokka installed with conda (prokka==1.14.6)
+
+asm="100x_final_assembly/Flye_denovo_100x.fasta"
+thr=24
+
+# extract asm name
+pfx=$(basename ${asm})
+pfx=${pfx#_100x.fasta}
+
+prokka \
+  --cpus ${thr} \
+  --force \
+  --outdir 100x_final_assembly \
+  --kingdom "Bacteria" \
+  --genus "Escherichia" \
+  --species "coli" \
+  --strain "K12" \
+  --gram "-" \
+  --prefix 100x_final_assembly/${pfx}_annotated \
+  --rfam \
+  --usegenus \
+  ${asm}
+
+done
+```
+
+Note: Additional Prokka output files are present in the *50x_annotated_assemblies* folder for inspection.
+
+**Prokka output Files** (from the [*Prokka documentation page*](https://github.com/tseemann/prokka))
+
+```
+-   .gff This is the master annotation in GFF3 format, containing both sequences and annotations. It can be viewed directly in Artemis or IGV.
+-   .gbk This is a standard Genbank file derived from the master .gff. If the input to prokka was a multi-FASTA, then this will be a multi-Genbank, with one record for each sequence.
+-   .fna Nucleotide FASTA file of the input contig sequences.
+-   .faa Protein FASTA file of the translated CDS sequences.
+-   .ffn Nucleotide FASTA file of all the prediction transcripts (CDS, rRNA, tRNA, tmRNA, misc_RNA)
+-   .sqn An ASN1 format "Sequin" file for submission to Genbank. It needs to be edited to set the correct taxonomy, authors, related publication etc.
+-   .fsa Nucleotide FASTA file of the input contig sequences, used by "tbl2asn" to create the .sqn file. It is mostly the same as the .fna file, but with extra Sequin tags in the sequence description lines.
+-   .tbl Feature Table file, used by "tbl2asn" to create the .sqn file.
+-   .err Unacceptable annotations - the NCBI discrepancy report.
+-   .log Contains all the output that Prokka produced during its run. This is a record of what settings you used, even if the --quiet option was enabled.
+-   .txt Statistics relating to the annotated features found.
+-   .tsv Tab-separated file of all features: locus_tag,ftype,len_bp,gene,EC_number,COG,product
+```
 
 
-
+## Conclusion
 
 
 ## References

@@ -485,6 +485,45 @@ tmRNA: 1
 -   .tsv Tab-separated file of all features: locus_tag,ftype,len_bp,gene,EC_number,COG,product
 ```
 
+**Note:** The review of the produced genbank file confirms that **circlator** did the correct job of rotating **dnaA** in pole-position.
+
+```
+LOCUS       contig_1             4642499 bp    DNA     linear   BCT 29-SEP-2022
+DEFINITION  Escherichia coli strain K12.
+ACCESSION   
+VERSION
+KEYWORDS    .
+SOURCE      Escherichia coli
+  ORGANISM  Escherichia coli
+            Bacteria; Proteobacteria; gamma subdivision; Enterobacteriaceae;
+            Escherichia.
+COMMENT     Annotated using prokka 1.14.6 from
+            https://github.com/tseemann/prokka.
+FEATURES             Location/Qualifiers
+     source          1..4642499
+                     /organism="Escherichia coli"
+                     /mol_type="genomic DNA"
+                     /strain="K12"
+                     /db_xref="taxon:562"
+     CDS             70..1404
+                     /gene="dnaA"
+                     /locus_tag="JHIKDCFM_00001"
+                     /inference="ab initio prediction:Prodigal:002006"
+                     /inference="similar to AA sequence:RefSeq:PD03831"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="chromosomal replication initiator protein DnaA;
+                     DNA-binding transcriptional dual regulator"
+                     /translation="MWIRPLQAELSDNTLALYAPNRFVLDWVRDKYLNNINGLLTSFC
+                     GADAPQLRFEVGTKPVTQTPQAAVTSNVAAPAQVAQTQPQRAAPSTRSGWDNVPAPAE
+                     PTYRSNVNVKHTFDNFVEGKSNQLARAAARQVADNPGGAYNPLFLYGGTGLGKTHLLH
+                     AVGNGIMARKPNAKVVYMHSERFVQDMVKALQNNAIEEFKRYYRSVDALLIDDIQFFA
+                     NKERSQEEFFHTFNALLEGNQQIILTSDRYPKEINGVEDRLKSRFGWGLTVAIEPPEL
+                     ETRVAILMKKADENDIRLPGEVAFFIAKRLRSNVRELEGALNRVIANANFTGRAITID
+                     FVREALRDLLALQEKLVTIDNIQKTVAEYYKIKVADLLSKRRSRSVARPRQMAMALAK
+                     ELTNHSLPEIGDAFGGRDHTTVLHACRKIEQLREESHDIKEDFSNLIRTLSS"
+```
+
 *[[back-to-top](#top)]*  
 
 ## Conclusion

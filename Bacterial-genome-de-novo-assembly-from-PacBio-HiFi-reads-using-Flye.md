@@ -14,6 +14,8 @@ We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](h
 
 The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR10971019) reads used in this tutorial was obtained from the SRA project [PRJNA603343](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA603343)
 
+![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019.png?raw=true)
+
 
 
 ## References

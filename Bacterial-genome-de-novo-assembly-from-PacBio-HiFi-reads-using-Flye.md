@@ -428,14 +428,15 @@ circlator fixstart \
 The final (rotated) assembly file was annotated using _Prokka_ (version 1.13) to locate bacterial genes and other genomic entities. Results are reported in multiple formats including *genbank*, a format suitable for visualization in various molecular biology programs (eg CLC workbench) or for submission to repositories after editing the contig names to more suitable strings.
 
 ```
-# installed with 'conda install -c conda-forge -c bioconda -c defaults prokka'
+# installed in a separate env to provide the blastp version required for prokka
+# with 'conda install -c conda-forge -c bioconda -c defaults prokka'
 
 asm="100x_final_assembly/Flye_denovo_100x.fasta"
 thr=24
 
 # extract asm name
 pfx=$(basename ${asm})
-pfx=${pfx#_100x.fasta}
+pfx=${pfx%_100x.fasta}
 
 prokka \
   --cpus ${thr} \
@@ -446,13 +447,26 @@ prokka \
   --species "coli" \
   --strain "K12" \
   --gram "-" \
-  --prefix 100x_final_assembly/${pfx}_annotated \
+  --prefix ${pfx}_annotated \
   --rfam \
   --usegenus \
   ${asm}
-
-done
 ```
+
+Annotation results were as follows:
+
+```
+organism: Escherichia coli K12 
+contigs: 1
+bases: 4642499
+CDS: 4307
+misc_RNA: 279
+rRNA: 22
+repeat_region: 2
+tRNA: 88
+tmRNA: 1
+```
+
 
 **Prokka output Files** (from the [*Prokka documentation page*](https://github.com/tseemann/prokka))
 

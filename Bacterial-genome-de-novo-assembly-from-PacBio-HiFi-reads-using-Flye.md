@@ -10,11 +10,62 @@ This tutorial reports the de-novo assembly of an E Coli genome using only Sequel
 
 We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by **[Ryan Wick](https://twitter.com/rrwick)** (also author of several excellent tools including _Filtlong_, _unicycler_, _bandage_, among others) 
 
-## DNA Samples
+## Reference data
 
-The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR10971019) reads used in this tutorial was obtained from the SRA project [PRJNA603343](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA603343)
+In order to compare the obtained assembly to the **[E. coli K12](https://www.ncbi.nlm.nih.gov/genome/?term=Escherichia+coli)** reference genome, both sequence and annotations were obtained for the subject from the NCBI site.
+
+* genome: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+* annotations: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.gff.gz
+
+
+
+## Raw Data
+
+The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR10971019) reads used in this tutorial was obtained from the SRA project [PRJNA603343](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA603343).
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019.png?raw=true)
+
+The SRA data was downloaded and converted to Fastq using the **[NCBI SRA tools](https://github.com/ncbi/sra-tools)**.
+
+```
+mkdir -p sra rawreads
+sraid=SRR10971019
+thr=8
+prefetch -O sra ${sraid}
+fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
+  bgzip -@ ${thr} rawreads/${sraid}.fastq
+# resulting in a file: rawreads/SRR10971019.fastq.gz
+```
+
+## Filtering reads for a 100x genome coverage depth
+
+A subset of 100x coverage was extracted from the big raw reads file with _[filterlong](https://github.com/rrwick/Filtlong)_ in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 7kb reads were excluded and only the 95% best average quality reads were retained.
+
+```
+# from https://github.com/rrwick/Filtlong
+# subset reads
+# >7kb
+# 100x depth for EColi
+# remove worse 5% by quality
+mkdir -p reads
+filtlong \
+  --min_length 7000 \
+  --target_bases 500000000 \
+  --keep_percent 95 \
+  rawreads/SRR10971019.fastq.gz \
+  > reads/SRR10971019_HiFi_gt7k_100x.fq
+
+# filterlong analyzed 95,514 reads (1,389,500,381 bp) in the input file and kept 34'107 reads (500,001,844 bp)
+```
+
+QC of the resulting reads using _[FastQC](https://github.com/s-andrews/FastQC)_ (version 0.11.9)
+
+```
+mkdir -p reads/fastqc_results
+fastqc -o reads/fastqc_results reads/SRR10971019_HiFi_gt7k_100x.fq
+```
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019_fastqc.png?raw=true)
 
 
 

@@ -189,10 +189,9 @@ The tabular blastN results are shown next
 ### QC of the assembly and comparison to K12
 
 _Quast_ []() (version 5.2.0) was used to evaluate the assembly and compare it to the reference genome
-_Mummer4_ (version 4.0.0rc1)
 
 ```
-# quast and mummer4 installed with conda
+# quast installed with conda
 mkdir -p assembly_QC
 gunzip -c reference/GCF_000005845.2_ASM584v2_genomic.fna.gz > assembly_QC/EColi_K12.fa
 gunzip -c reference/GCF_000005845.2_ASM584v2_genomic.gff.gz > assembly_QC/EColi_K12.gff
@@ -215,6 +214,23 @@ cd ../
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/quast_QC.png?raw=true)
 
+pairwise alignment of the de-novo and reference genomes with _Mummer4_ (version 4.0.0rc1)
+
+```
+# mummer4 installed with conda
+# we used here a custom script mummer_biplot.sh that can be found on our wiki:
+# https://github.com/Nucleomics-VIB/ngs-tools/blob/master/mummer_biplot.sh
+
+mummer_biplot.sh \
+  -o assemblyQC/denovo_vs_k12 \
+  -c 100 -I 98 -L 100 -f png -T 48 \
+  -x ../reference/Sc.R64-1-1.fa \
+  -y flye-polished_YR_755.fasta
+```
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/mummer_biplot.png?raw=true)
+
+The assembly appears with two lines because the origin of the genome is shifted as compared to the reference but both assemblies are identical otherwise.
 
 ## References
 

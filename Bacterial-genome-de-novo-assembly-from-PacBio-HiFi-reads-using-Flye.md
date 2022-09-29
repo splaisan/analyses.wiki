@@ -380,7 +380,7 @@ circlator fixstart \
 The final (rotated) assembly file was annotated using _Prokka_ (version 1.14.6) to locate bacterial genes and other genomic entities. Results are reported in multiple formats including *genbank*, a format suitable for visualization in various molecular biology programs (eg CLC workbench) or for submission to repositories after editing the contig names to more suitable strings.
 
 ```
-# prokka installed with conda (prokka==1.14.6)
+# installed with 'conda install -c conda-forge -c bioconda -c defaults prokka==1.14.6'
 
 asm="100x_final_assembly/Flye_denovo_100x.fasta"
 thr=24
@@ -406,8 +406,6 @@ prokka \
 done
 ```
 
-Note: Additional Prokka output files are present in the *50x_annotated_assemblies* folder for inspection.
-
 **Prokka output Files** (from the [*Prokka documentation page*](https://github.com/tseemann/prokka))
 
 ```
@@ -428,6 +426,9 @@ Note: Additional Prokka output files are present in the *50x_annotated_assemblie
 
 ## Conclusion
 
+This concludes this overview of denovo assembly steps of a bacterial genome.
+
+This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if sucesfull, can accommodate 12-20 barcoded genomes.
 
 ## References
 

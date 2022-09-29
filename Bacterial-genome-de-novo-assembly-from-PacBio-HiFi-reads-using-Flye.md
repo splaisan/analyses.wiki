@@ -407,7 +407,7 @@ C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124
 
 *[[back-to-top](#top)]*  
 
-# Assembly rotation
+### Assembly rotation
 
 In order to deliver comparable assemblies, the Sanger tool **Circlator** (version 1.5.5, circlator fixstart) was used to rotate the host contig at the position of the *dnaA* gene (rem: plasmids or assemblies not containing a *dnaA* gene would be left as-is).
 

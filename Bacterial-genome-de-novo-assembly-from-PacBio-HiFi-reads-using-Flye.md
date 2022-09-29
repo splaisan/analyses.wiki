@@ -335,6 +335,30 @@ cp assembly_QC/ref_busco_out/short_summary.specific.enterobacterales_odb10.ref_b
 sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd assembly_QC/busco_plot
 ```
 
+**BUSCO results for the Flye denovo assembly**
+
+```
+C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124
+124     Complete BUSCOs (C)
+124     Complete and single-copy BUSCOs (S)
+0       Complete and duplicated BUSCOs (D)
+0       Fragmented BUSCOs (F)
+0       Missing BUSCOs (M)
+124     Total BUSCO groups searched
+```
+
+**BUSCO results for the K12 reference genome**
+
+```
+C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124      
+124     Complete BUSCOs (C)                        
+124     Complete and single-copy BUSCOs (S)        
+0       Complete and duplicated BUSCOs (D)         
+0       Fragmented BUSCOs (F)                      
+0       Missing BUSCOs (M)                         
+124     Total BUSCO groups searched
+```
+
 ![](https://github.com/splaisan/analyses/blob/main/pictures/busco_figure.png?raw=true)
 
 # Assembly rotation and contig renaming

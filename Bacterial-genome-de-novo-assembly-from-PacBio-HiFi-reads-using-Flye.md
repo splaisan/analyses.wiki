@@ -29,7 +29,10 @@ These files will be further processed at later stages
 
 ## Analysis & Results
 
-The workflow is detailed in the next sections and commands are added at each step, considering that the user is working in a writable project folder, has sufficient rights to create folders and save files, and has installed the necessary programs (not detailed here). For a number of resources, **conda** install was done and should be reproducible on the user computer provided _[miniconda](https://docs.conda.io/en/latest/miniconda.html)_ has been installed and configured correctly.
+The workflow is detailed in the next sections and commands are added at each step, considering that the user is working in a writable project folder, has sufficient rights to create folders and save files, and has installed the necessary programs (not detailed here). For a number of resources, **conda** install was done and should be reproducible on the user computer provided _[miniconda](https://docs.conda.io/en/latest/miniconda.html)_ has been installed and configured correctly. 
+
+We provide a conda config file **bacterial_asm_env.yaml** which should allow you to reproduce the environment used in this report
+
 
 ### Raw Data
 
@@ -37,7 +40,7 @@ The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR10971019) reads u
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019.png?raw=true)
 
-The SRA data was downloaded and converted to Fastq using the **[NCBI SRA tools](https://github.com/ncbi/sra-tools)**.
+The SRA data was downloaded and converted to Fastq using the **[NCBI SRA tools](https://github.com/ncbi/sra-tools)** (version 2.8.0).
 
 ```
 # sra_tools installed with conda
@@ -45,14 +48,19 @@ mkdir -p sra rawreads
 sraid=SRR10971019
 thr=8
 prefetch -O sra ${sraid}
+fastq-dump -O rawreads -origfmt -I --split-files --gzip ${sraid}
+
+# NOTE with the more recent 3.0 version of the tools
+#      fasterq-dump replaced fastq-dump and is much faster indeed
 fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
   bgzip -@ ${thr} rawreads/${sraid}.fastq
+
 # resulting in a file: rawreads/SRR10971019.fastq.gz
 ```
 
 ### Filtering reads for a 100x genome coverage depth
 
-A subset of 100x coverage was extracted from the big raw reads file with _[filterlong](https://github.com/rrwick/Filtlong)_ in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 7kb reads were excluded and only the 95% best average quality reads were retained.
+A subset of 100x coverage was extracted from the big raw reads file with _[filterlong](https://github.com/rrwick/Filtlong)_ (version ) in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 7kb reads were excluded and only the 95% best average quality reads were retained.
 
 ```
 # from https://github.com/rrwick/Filtlong

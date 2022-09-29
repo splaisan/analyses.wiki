@@ -186,6 +186,34 @@ cut -f 1,2 ${pfx}_blast_results.txt \
 
 The tabular blastN results are shown next
 
+### QC of the assembly and comparison to K12
+
+_Quast_ []() (version 5.2.0) was used to evaluate the assembly and compare it to the reference genome
+_Mummer4_ (version 4.0.0rc1)
+
+```
+# quast and mummer4 installed with conda
+mkdir -p assembly_QC
+gunzip -c reference/GCF_000005845.2_ASM584v2_genomic.fna.gz > assembly_QC/EColi_K12.fa
+gunzip -c reference/GCF_000005845.2_ASM584v2_genomic.gff.gz > assembly_QC/EColi_K12.gff
+cp 100x_Flye_assembly/assembly.fasta assembly_QC/Flye_denovo_100x.fa
+
+cd assembly_QC
+thr=8
+
+quast -o quast_out \
+  -r EColi_K12.fa \
+  -g EColi_K12.gff \
+  -t ${thr} \
+  --min-identity=85 \
+  -l "MG1655_K12,Flye_denovo_100x" \
+  EColi_K12.fa \
+  Flye_denovo_100x.fa
+
+cd ../
+```
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/quast_QC.png?raw=true)
 
 
 ## References

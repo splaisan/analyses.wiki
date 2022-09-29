@@ -109,6 +109,7 @@ flye --pacbio-hifi \
   --threads ${thr} \
   --asm-coverage 20
 ```
+
 The Flye assembly produced several important files among which:
 
 * a summary of the assembly: assembly_info.txt (reproduced next)
@@ -188,6 +189,8 @@ The tabular blastN results are shown next
 
 ### QC of the assembly and comparison to K12
 
+**Quast analysis of the assembly**
+
 _Quast_ []() (version 5.2.0) was used to evaluate the assembly and compare it to the reference genome
 
 ```
@@ -214,7 +217,9 @@ cd ../
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/quast_QC.png?raw=true)
 
-pairwise alignment of the de-novo and reference genomes with _Mummer4_ (version 4.0.0rc1)
+**pairwise alignment of the de-novo and reference genomes**
+
+Both genomes were aligned using _Mummer4_ (version 4.0.0rc1) and a bi-plot produced from the results.
 
 ```
 # mummer4 installed with conda
@@ -260,15 +265,15 @@ checkm taxonomy_wf \
 
 ```
 
-<sup>
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Bin Id              Marker lineage           # genomes   # markers   # marker sets   0    1     2   3   4   5+   Completeness   Contamination   Strain heterogeneity
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   assembly   f__Enterobacteriaceae (UID5124)      134         1173          336        1   1171   1   0   0   0       99.97            0.04               0.00
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-</sup>
 
-_BUSCO_ analysis of the assembly
+**BUSCO analysis of the assembly**
+
+Although classically used for the QC of eukaryote assemblies, _BUSCO_ (version 5.3.2) can also be applied to prokaryote data.
 
 ````
 # BUSCO is installed from a docker image
@@ -278,17 +283,34 @@ mkdir -p assembly_QC/busco_out
 thr=24
 
 sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:v5.3.2_cv1 busco \
-  --augustus \
-  --augustus_species bacteria_odb10 \
+  --auto-lineage-prok \
   --mode genome \
   -o assembly_QC/busco_out \
   -i 100x_Flye_assembly/assembly.fasta \
   -c ${thr}
 
+# also run on ref genome
+sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:v5.3.2_cv1 busco \
+  --auto-lineage-prok \
+  --mode genome \
+  -o assembly_QC/ref_busco_out \
+  -i reference/GCF_000005845.2_ASM584v2_genomic.fna \
+  -c ${thr}
+
 # copy for multi-plot
-cp busco_out/short_summary.specific.saccharomycetes_odb10.busco_out.txt \
-  ../../BUSCO_summaries_ragtag/short_summary.specific.saccharomycetes_odb10.${smpl}.txt
+mkdir -p assembly_QC/busco_plot
+
+cp assembly_QC/busco_out/short_summary.specific.enterobacterales_odb10.busco_out.txt \
+  assembly_QC/busco_plot/short_summary.specific.enterobacterales_odb10.Flye_denovo.txt 
+
+cp assembly_QC/ref_busco_out/short_summary.specific.enterobacterales_odb10.ref_busco_out.txt \
+  assembly_QC/busco_plot/short_summary.specific.enterobacterales_odb10.EColi_K12.txt 
+
+# plot
+sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd assembly_QC/busco_plot
 ```
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/busco_figure.png?raw=true)
 
 # Assembly rotation and contig renaming
 

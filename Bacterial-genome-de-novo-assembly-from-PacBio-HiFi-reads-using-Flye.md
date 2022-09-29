@@ -25,7 +25,7 @@ wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.fna.gz
 wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.gff.gz
 ```
 
-These files will be further processed at later stages
+These files will be used at later stages.
 
 ## Analysis & Results
 

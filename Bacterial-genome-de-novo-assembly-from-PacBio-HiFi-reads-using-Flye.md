@@ -426,11 +426,18 @@ circlator fixstart \
 
 The final (rotated) assembly file was annotated using _Prokka_ (version 1.13) to locate bacterial genes and other genomic entities. Results are reported in multiple formats including *genbank*, a format suitable for visualization in various molecular biology programs (eg CLC workbench) or for submission to repositories after editing the contig names to more suitable strings.
 
+**Note:** We renamed 'contig_1' in the final assembly to something more explicit before running Prokka to produced a perfect dataset for submission to NCBI
+
 ```
 # installed in a separate env to provide the blastp version required for prokka
 # with 'conda install -c conda-forge -c bioconda -c defaults prokka'
 
-asm="100x_final_assembly/Flye_denovo_100x.fasta"
+# rename contig_1 to a better label
+cat 100x_final_assembly/Flye_denovo_100x.fasta \
+  | sed 's/contig_1/Escherichia_coli K12 denovo assembled with Flye from PRJNA603343/' \
+  > 100x_final_assembly/Flye_denovo_100x_renamed.fasta
+
+asm="100x_final_assembly/Flye_denovo_100x_renamed.fasta"
 thr=24
 
 # extract asm name
@@ -466,7 +473,6 @@ tRNA: 88
 tmRNA: 1
 ```
 
-
 **Prokka output Files** (from the [*Prokka documentation page*](https://github.com/tseemann/prokka))
 
 ```
@@ -487,7 +493,7 @@ tmRNA: 1
 **Note:** The review of the produced genbank file confirms that **circlator** did the correct job of rotating **dnaA** in pole-position.
 
 ```
-LOCUS       contig_1             4642499 bp    DNA     linear   BCT 29-SEP-2022
+LOCUS       Escherichia_coli     4642499 bp    DNA     linear   BCT 29-SEP-2022
 DEFINITION  Escherichia coli strain K12.
 ACCESSION   
 VERSION
@@ -506,7 +512,7 @@ FEATURES             Location/Qualifiers
                      /db_xref="taxon:562"
      CDS             70..1404
                      /gene="dnaA"
-                     /locus_tag="JHIKDCFM_00001"
+                     /locus_tag="NNGGOCAE_00001"
                      /inference="ab initio prediction:Prodigal:002006"
                      /inference="similar to AA sequence:RefSeq:PD03831"
                      /codon_start=1
@@ -529,6 +535,6 @@ FEATURES             Location/Qualifiers
 
 This concludes this overview of denovo assembly steps of a bacterial genome.
 
-This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if sucesfull, can accommodate 12-20 barcoded genomes.
+This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if successful, can accommodate 12-20 barcoded genomes.
 
 *[[back-to-top](#top)]*  

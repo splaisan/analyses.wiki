@@ -1,4 +1,22 @@
-<sub>_(last edit: 2022-02-11)_</sub>
+<sub>_(last edit: 2022-09-29)_</sub>
+
+### Table of Contents
+
+**[[Aim](#aim)]**
+
+**[[Resources](#resources)]**
+
+**[[Analysis & Results](#analysis&results)]**
+
+* **[[Mapping paired reads to the reference](#mapping)]**
+* **[[Using the insert size (ISIZE) between paired reads to detect problematic regions](#isize)]**
+* **[[Using NM tag counts to spot highly polymorphic regions](#nmdensity)]**
+* **[[Extract chromosome discordant pairs from the BAM mappings](#discordant-pairs)]**
+
+**[[Discussion](#discussion)]**
+
+<hr>
+
 
 ## Aim
 

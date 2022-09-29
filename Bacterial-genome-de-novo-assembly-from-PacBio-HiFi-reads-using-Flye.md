@@ -275,7 +275,7 @@ checkm taxonomy_wf \
 
 Although classically used for the QC of eukaryote assemblies, _BUSCO_ (version 5.3.2) can also be applied to prokaryote data.
 
-````
+```
 # BUSCO is installed from a docker image
 # from https://busco.ezlab.org/busco_userguide.html#manage-run-parameters-in-config-files
 

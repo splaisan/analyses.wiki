@@ -8,7 +8,7 @@ This tutorial reports the de-novo assembly of an E Coli genome using only Sequel
 
 ''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
 
-We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by R Wick (also author of several excellent tools) 
+We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by **[Ryan Wick](https://twitter.com/rrwick)** (also author of several excellent tools including Filtlong, unicycler, bandage, among others) 
 
 ## DNA Samples
 

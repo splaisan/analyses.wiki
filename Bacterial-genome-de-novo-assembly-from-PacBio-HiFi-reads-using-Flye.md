@@ -27,12 +27,15 @@ wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.gff.gz
 
 These files will be used at later stages.
 
+*[[back-to-top](#top)]*  
+
 ## Analysis & Results
 
 The workflow is detailed in the next sections and commands are added at each step, considering that the user is working in a writable project folder, has sufficient rights to create folders and save files, and has installed the necessary programs (not detailed here). For a number of resources, **conda** install was done and should be reproducible on the user computer provided _[miniconda](https://docs.conda.io/en/latest/miniconda.html)_ has been installed and configured correctly. 
 
 We provide a conda config file **bacterial_asm_env.yaml** which should allow you to reproduce the environment used in this report
 
+*[[back-to-top](#top)]*  
 
 ### Raw Data
 
@@ -57,6 +60,8 @@ fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
 
 # resulting in a file: rawreads/SRR10971019.fastq.gz
 ```
+
+*[[back-to-top](#top)]*  
 
 ### Filtering reads for a 100x genome coverage depth
 
@@ -88,6 +93,8 @@ fastqc -o reads/fastqc_results reads/SRR10971019_HiFi_gt7k_100x.fq
 ```
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019_fastqc.png?raw=true)
+
+*[[back-to-top](#top)]*  
 
 ### De Novo assembly of the reads using Flye
 
@@ -141,6 +148,8 @@ Bandage image \
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/bandage_plot.png?raw=true)
 
+*[[back-to-top](#top)]*  
+
 ### Confirming the identity of the assembly with BlastN
 
 In order to identify the closest sequence relatives in the genbank database, _blastN_ (version 2.13.0) was used with the assembly Fasta file. Obviously, this is done here as illustration and would be more relevant if the genome was of unknown origin.
@@ -187,6 +196,8 @@ cut -f 1,2 ${pfx}_blast_results.txt \
 
 The tabular blastN results are shown next
 
+*[[back-to-top](#top)]*  
+
 ### QC of the assembly and comparison to K12
 
 **Quast analysis of the assembly**
@@ -217,6 +228,8 @@ cd ../
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/quast_QC.png?raw=true)
 
+*[[back-to-top](#top)]*  
+
 **pairwise alignment of the de-novo and reference genomes**
 
 Both genomes were aligned using _Mummer4_ (version 4.0.0rc1) and a bi-plot produced from the results.
@@ -236,6 +249,8 @@ mummer_biplot.sh \
 ![](https://github.com/splaisan/analyses/blob/main/pictures/mummer_biplot.png?raw=true)
 
 The assembly appears with two lines because the origin of the genome is shifted as compared to the reference but both assemblies are identical otherwise.
+
+*[[back-to-top](#top)]*  
 
 **_CheckM_ analysis of the assembly**
 
@@ -295,6 +310,8 @@ checkm taxonomy_wf \
   0   182   0   0   0   0       100.00           0.00               0.00          
 ----------------------------------------------------------------------------------
 ```
+
+*[[back-to-top](#top)]*  
 
 **BUSCO analysis of the assembly**
 
@@ -361,6 +378,8 @@ C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/busco_figure.png?raw=true)
 
+*[[back-to-top](#top)]*  
+
 # Assembly rotation and contig renaming
 
 In order to deliver comparable assemblies, the Sanger tool **Circlator** (version 1.5.5, circlator fixstart) was used to rotate the host contig at the position of the *dnaA* gene (rem: plasmids or assemblies not containing a *dnaA* gene would be left as-is).
@@ -374,6 +393,8 @@ circlator fixstart \
   100x_Flye_assembly/assembly.fasta \
   100x_final_assembly/Flye_denovo_100x
 ```
+
+*[[back-to-top](#top)]*  
 
 ### Add gene annotations to the final assembly using Prokka
 
@@ -423,12 +444,15 @@ done
 -   .tsv Tab-separated file of all features: locus_tag,ftype,len_bp,gene,EC_number,COG,product
 ```
 
+*[[back-to-top](#top)]*  
 
 ## Conclusion
 
 This concludes this overview of denovo assembly steps of a bacterial genome.
 
 This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if sucesfull, can accommodate 12-20 barcoded genomes.
+
+*[[back-to-top](#top)]*  
 
 ## References
 

@@ -425,10 +425,10 @@ circlator fixstart \
 
 ### Add gene annotations to the final assembly using Prokka
 
-The final (rotated) assembly file was annotated using _Prokka_ (version 1.14.6) to locate bacterial genes and other genomic entities. Results are reported in multiple formats including *genbank*, a format suitable for visualization in various molecular biology programs (eg CLC workbench) or for submission to repositories after editing the contig names to more suitable strings.
+The final (rotated) assembly file was annotated using _Prokka_ (version 1.13) to locate bacterial genes and other genomic entities. Results are reported in multiple formats including *genbank*, a format suitable for visualization in various molecular biology programs (eg CLC workbench) or for submission to repositories after editing the contig names to more suitable strings.
 
 ```
-# installed with 'conda install -c conda-forge -c bioconda -c defaults prokka==1.14.6'
+# installed with 'conda install -c conda-forge -c bioconda -c defaults prokka'
 
 asm="100x_final_assembly/Flye_denovo_100x.fasta"
 thr=24

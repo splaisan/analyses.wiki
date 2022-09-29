@@ -2,24 +2,36 @@
 
 ## Aim
 
-This tutorial reports the de-novo assembly of an E Coli genome using only Sequel-IIe HiFi reads. 
+This tutorial reports the de-novo assembly of the **E Coli MG1655 K12** genome using only Sequel-IIe HiFi reads. 
 
-### Resources
+## Resources
 
 ''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
 
 We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by **[Ryan Wick](https://twitter.com/rrwick)** (also author of several excellent tools including _Filtlong_, _unicycler_, _bandage_, among others) 
 
-## Reference data
+### Reference data
 
 In order to compare the obtained assembly to the **[E. coli K12](https://www.ncbi.nlm.nih.gov/genome/?term=Escherichia+coli)** reference genome, both sequence and annotations were obtained for the subject from the NCBI site.
 
-* genome: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+(base URL: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/
+* genome: GCF_000005845.2_ASM584v2_genomic.fna.gz
 * annotations: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.gff.gz
 
+````
+mkdir -p reference
+baseurl="https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2"
+wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.fna.gz
+wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.gff.gz
+```
 
+These files will be further processed at later stages
 
-## Raw Data
+## Analysis & Results
+
+The workflow is detailed in the next sections and commands are added at each step, considering that the user is working in a writable project folder, has sufficient rights to create folders and save files, and has installed the necessary programs (not detailed here). For a number of resources, **conda** install was done and should be reproducible on the user computer provided _[miniconda](https://docs.conda.io/en/latest/miniconda.html)_ has been installed and configured correctly.
+
+### Raw Data
 
 The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR10971019) reads used in this tutorial was obtained from the SRA project [PRJNA603343](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA603343).
 
@@ -28,6 +40,7 @@ The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR10971019) reads u
 The SRA data was downloaded and converted to Fastq using the **[NCBI SRA tools](https://github.com/ncbi/sra-tools)**.
 
 ```
+# sra_tools installed with conda
 mkdir -p sra rawreads
 sraid=SRR10971019
 thr=8
@@ -47,7 +60,9 @@ A subset of 100x coverage was extracted from the big raw reads file with _[filte
 # >7kb
 # 100x depth for EColi
 # remove worse 5% by quality
+
 mkdir -p reads
+
 filtlong \
   --min_length 7000 \
   --target_bases 500000000 \

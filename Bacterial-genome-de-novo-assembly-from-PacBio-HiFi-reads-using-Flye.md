@@ -14,6 +14,8 @@
 * **[[De Novo assembly of the reads using Flye](#de-novo-assembly-of-the-reads-using-flye)]**
 * **[[Confirming the identity of the assembly with BlastN](#confirming-the-identity-of-the-assembly-with-blastn)]**
 * **[[QC of the assembly and comparison to K12](#qc-of-the-assembly-and-comparison-to-k12)]**
+* **[[Assembly rotation](#assembly-rotation)]**
+
 * **[[Add gene annotations to the final assembly using Prokka](#assembly-rotation-and-contig-renaming)]**
 
 **[[Conclusion](#conclusion)]**
@@ -405,7 +407,7 @@ C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124
 
 *[[back-to-top](#top)]*  
 
-# Assembly rotation and contig renaming
+# Assembly rotation
 
 In order to deliver comparable assemblies, the Sanger tool **Circlator** (version 1.5.5, circlator fixstart) was used to rotate the host contig at the position of the *dnaA* gene (rem: plasmids or assemblies not containing a *dnaA* gene would be left as-is).
 

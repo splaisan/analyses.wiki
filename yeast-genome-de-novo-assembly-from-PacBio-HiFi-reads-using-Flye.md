@@ -71,7 +71,7 @@ We provide a conda config file **[yeast_asm_environment.yml](https://github.com/
 The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR18210286) reads used in this tutorial was obtained from the SRA project 
 [PRJNA792930](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA792930).
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/SRR18210286.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/SRR18210286_data.png?raw=true)
 
 --
 

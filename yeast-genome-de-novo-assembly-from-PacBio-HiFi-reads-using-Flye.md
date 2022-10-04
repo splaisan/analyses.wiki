@@ -132,13 +132,15 @@ fastqc -o reads/fastqc_results reads/SRR18210286_HiFi_gt10k_100x.fq.gz
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/SRR18210286_fastqc.png?raw=true)
 
+The size distribution of the reads shows a N50 / N90 of 23582 bp / 19106 bp, corresponding to a very good quality HiFi library.
+
 *[[back-to-top](#top)]*  
 
 ### De Novo assembly of the reads using Flye
 
 The filtered HiFi read subsets were assembled using **Flye** (version 2.9.1-b1780), resulting in a multifasta files containing contigs for the host genome and for potential extra-chromosomal plasmids.
 
-The largest 20x coverage reads are used to produce the initial contigs and the data includes all reads for the later processes.
+The largest 40x coverage reads are used to produce the initial contigs and the data includes all reads for the later processes.
 
 ```
 # Flye installed using conda
@@ -152,7 +154,7 @@ flye --pacbio-hifi \
   --out-dir 100x_Flye_assembly \
   --genome-size 12m \
   --threads ${thr} \
-  --asm-coverage 20
+  --asm-coverage 40
 ```
 
 The Flye assembly produced several important files among which:

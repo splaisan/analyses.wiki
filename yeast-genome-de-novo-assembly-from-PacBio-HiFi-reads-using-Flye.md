@@ -152,7 +152,7 @@ The size distribution of the reads shows a N50 / N90 of 23582 bp / 19106 bp, cor
 
 The filtered HiFi read subsets were assembled using **Flye** (version 2.9.1-b1780), resulting in a multifasta files containing contigs for the host genome and for potential extra-chromosomal plasmids.
 
-The largest 40x coverage reads are used to produce the initial contigs and the data includes all reads for the later processes.
+**The initial step is using the longest 40x reads for contig assembly and all reads are then used for later processes.**
 
 ```
 # Flye installed using conda

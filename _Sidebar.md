@@ -14,6 +14,8 @@
 
 [Bacterial genome de-novo assembly from PacBio HiFi-reads using Flye](Bacterial-genome-de-novo-assembly-from-PacBio-HiFi-reads-using-Flye)
 
+[Yeast genome de-novo assembly from PacBio HiFi-reads using Flye](https://github.com/splaisan/analyses/wiki/yeast-genome-de-novo-assembly-from-PacBio-HiFi-reads-using-Flye)
+
 [Comparing 16S V3V4 and V1V9](https://github.com/splaisan/analyses/wiki/Comparing-16s-metagenomics-using-V3V4-(MiSeq,-PacBio_insilico)-and-V1V9-(PacBio)-amplicons)
 
 [16S_analysis_pipeline](https://github.com/Nucleomics-VIB/16S_analysis_pipeline) (different github!)

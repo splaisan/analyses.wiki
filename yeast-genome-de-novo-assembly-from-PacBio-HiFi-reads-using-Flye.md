@@ -169,15 +169,45 @@ flye --pacbio-hifi \
   --asm-coverage 40
 ```
 
+Flye reported the following metrics:
+
+* Total length:   12881856
+* Fragments:      60
+* Fragments N50:  724534
+* Largest frg:    1472942
+* Scaffolds:      0
+* Mean coverage:  90
+
 The Flye assembly produced several important files among which:
 
 * a summary of the assembly: assembly_info.txt (reproduced next)
 * the assembly in Fasta format: assembly.fasta
 * an assembly graph: assembly_graph.gfa
 
-| #seq_name | length  | cov. | circ. | repeat | mult. | alt_group | graph_path |
-|-----------|---------|------|-------|--------|-------|-----------|------------|
-| contig_1  | 4642499 | 106  | Y     | N      | 1     | *         | 1          |
+*only contigs larger than 100kb are listed here*
+
+| seq_name   | length  | cov. | circ. | repeat | mult. | alt_group | graph_path                               |
+|------------|---------|------|-------|--------|-------|-----------|------------------------------------------|
+| contig_30  | 1472942 | 96   | N     | N      | 1     | *         | *,30,*                                   |
+| contig_33  | 1060609 | 98   | N     | N      | 1     | *         | *,33,*                                   |
+| contig_100 | 902343  | 97   | N     | N      | 1     | *         | *,100,*                                  |
+| contig_11  | 866978  | 99   | N     | N      | 1     | *         | *,11                                     |
+| contig_99  | 834891  | 99   | N     | N      | 1     | *         | *,-6,99,*                                |
+| contig_105 | 780267  | 97   | N     | N      | 1     | *         | *,105,*                                  |
+| contig_7   | 724534  | 95   | N     | N      | 1     | *         | *,-63,7                                  |
+| contig_103 | 675125  | 100  | N     | N      | 1     | *         | *,103,*                                  |
+| contig_106 | 624754  | 96   | N     | N      | 1     | *         | 106,*                                    |
+| contig_98  | 590312  | 97   | N     | N      | 1     | *         | *,98,*                                   |
+| contig_102 | 564595  | 96   | N     | N      | 1     | *         | 102,*                                    |
+| contig_2   | 509594  | 93   | N     | N      | 1     | *         | 2,6,*                                    |
+| contig_91  | 477797  | 96   | N     | N      | 1     | *         | *,91,-20,-101,-20,-101,-20,-101,-20,-101 |
+| contig_42  | 432189  | 98   | N     | N      | 1     | *         | *,42,*                                   |
+| contig_104 | 369953  | 95   | N     | N      | 1     | *         | *,-63,104                                |
+| contig_8   | 287696  | 97   | N     | N      | 1     | *         | *,8,*                                    |
+| contig_72  | 199833  | 87   | N     | N      | 1     | *         | 72,*                                     |
+| contig_23  | 133434  | 106  | N     | N      | 1     | *         | *,23                                     |
+| contig_69  | 108934  | 33   | N     | N      | 1     | *         | *,67,69                                  |
+| contig_68  | 108928  | 28   | N     | N      | 1     | *         | *,67,68                                  |
 
 The Flye assembly graphs can be converted to a plot with _Bandage_ (version 0.8.1) which illustrate the linear or circular character of the different contigs and their relationships.
 

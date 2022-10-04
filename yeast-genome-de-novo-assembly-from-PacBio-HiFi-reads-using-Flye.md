@@ -62,7 +62,7 @@ These files will be used at later stages.
 
 The workflow is detailed in the next sections and commands are added at each step, considering that the user is working in a writable project folder, has sufficient rights to create folders and save files, and has installed the necessary programs (not detailed here). For a number of resources, **conda** install was done and should be reproducible on the user computer provided _[miniconda](https://docs.conda.io/en/latest/miniconda.html)_ has been installed and configured correctly. 
 
-We provide a conda config file **[bacterial_asm_environment.yml](https://github.com/splaisan/analyses/blob/main/uploads/conda_envs/bacterial_asm_environment.yml)** which should allow you to reproduce the environment used in this report. Since this env has been built sequentially, it is possible that some packages refuse to install, in which case you can create a single env for refractory tools (eg prokka).
+We provide a conda config file **[yeast_asm_environment.yml](https://github.com/splaisan/analyses/blob/main/uploads/conda_envs/yeast_asm_environment.yml)** which should allow you to reproduce the environment used in this report. Since this env has been built sequentially, it is possible that some packages refuse to install, in which case you can create a single env for refractory tools.
 
 *[[back-to-top](#top)]*  
 
@@ -99,24 +99,24 @@ fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
 
 ### Filtering reads for a 100x genome coverage depth
 
-A subset of 100x coverage was extracted from the big raw reads file with _[filterlong](https://github.com/rrwick/Filtlong)_ (version 0.2.1) in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 7kb reads were excluded and only the 95% best average quality reads were retained.
+A subset of 100x coverage was extracted from the big raw reads file (380x coverage) with _[filterlong](https://github.com/rrwick/Filtlong)_ (version 0.2.1) in order to have sufficient (yet reasonable) data for assembly. During filtering, shorter than 10kb reads were excluded and only the 95% best average quality reads were retained.
 
 ```
 # installed with conda
-# >7kb
-# 100x depth for EColi
+# >10kb
+# 100x depth for S288c (12Mb)
 # remove worse 5% by quality
 
 mkdir -p reads
 
 filtlong \
-  --min_length 7000 \
-  --target_bases 500000000 \
+  --min_length 10000 \
+  --target_bases 1200000000 \
   --keep_percent 95 \
-  rawreads/SRR10971019.fastq.gz \
-  > reads/SRR10971019_HiFi_gt7k_100x.fq
+  rawreads/SRR18210286.fastq.gz | \
+  bgzip -c > reads/SRR18210286_HiFi_gt10k_100x.fq.gz
 
-# filterlong analyzed 95,514 reads (1,389,500,381 bp) in the input file and kept 34'107 reads (500,001,844 bp)
+# filterlong analyzed 227,298 reads ( bp) in the input file and kept  reads ( bp)
 ```
 
 *[[back-to-top](#top)]* 

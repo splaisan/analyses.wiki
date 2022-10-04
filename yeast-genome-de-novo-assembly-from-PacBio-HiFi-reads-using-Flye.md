@@ -327,11 +327,11 @@ sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:
 # copy for multi-plot
 mkdir -p assembly_QC/busco_plot
 
-cp assembly_QC/busco_out/short_summary.specific.saccharomycetes_odb10.Flye_busco_out.txt \
-  assembly_QC/busco_plot/short_summary.specific.saccharomycetes_odb10.Flye_denovo.txt 
+cp Flye_busco_out/short_summary.specific.saccharomycetes_odb10.Flye_busco_out.txt \ 
+  busco_plot/short_summary.specific.saccharomycetes_odb10.Flye_denovo.txt
 
-cp assembly_QC/busco_out/short_summary.specific.saccharomycetes_odb10.ref_busco_out.txt \
-  assembly_QC/busco_plot/short_summary.specific.saccharomycetes_odb10.s288c.txt  
+cp ref_busco_out/short_summary.specific.saccharomycetes_odb10.ref_busco_out.txt \ 
+  busco_plot/short_summary.specific.saccharomycetes_odb10.s288c.txt
 
 # plot
 sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd assembly_QC/busco_plot
@@ -370,7 +370,7 @@ sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/loc
 
 ```
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/busco_figure.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_busco_figure.png?raw=true)
 
 *[[back-to-top](#top)]*  
 

@@ -24,7 +24,7 @@
 
 ## Aim
 
-This tutorial reports the de-novo assembly of the **E Coli MG1655 K12** genome using only Sequel-IIe HiFi reads. 
+This tutorial reports the de-novo assembly of the **Saccharomyces cerevisiae S288C** genome using only Sequel-IIe HiFi reads. 
 
 ## Resources
 
@@ -61,18 +61,23 @@ We provide a conda config file **[bacterial_asm_environment.yml](https://github.
 
 ### Raw Data
 
-The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR10971019) reads used in this tutorial was obtained from the SRA project [PRJNA603343](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA603343).
+The [SRR10971019](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR18210286) reads used in this tutorial was obtained from the SRA project 
+[PRJNA792930](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA792930).
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/SRR18210286.png?raw=true)
+
+--
 
 The SRA data was downloaded and converted to Fastq using the **[NCBI SRA tools](https://github.com/ncbi/sra-tools)** (version 2.8.0).
 
 ```
 # sra_tools installed with conda
 mkdir -p sra rawreads
-sraid=SRR10971019
+sraid=SRR18210286
 thr=8
 prefetch -O sra ${sraid}
+
+# convert to fastq with sra-tools version 2.x
 fastq-dump -O rawreads -origfmt -I --split-files --gzip ${sraid}
 
 # NOTE with the more recent 3.0 version of the tools
@@ -80,7 +85,7 @@ fastq-dump -O rawreads -origfmt -I --split-files --gzip ${sraid}
 fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
   bgzip -@ ${thr} rawreads/${sraid}.fastq
 
-# resulting in a file: rawreads/SRR10971019.fastq.gz
+# resulting in a file: rawreads/SRR18210286.fastq.gz
 ```
 
 *[[back-to-top](#top)]*  

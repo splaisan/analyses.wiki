@@ -217,7 +217,7 @@ gfa="100x_Flye_assembly/assembly_graph.gfa"
 
 Bandage image \
   ${gfa} \
-  100x_Flye_assembly/bandage_plot.png \
+  100x_Flye_assembly/s288c_bandage_plot.png \
   --names \
   --depth \
   --lengths \
@@ -228,7 +228,7 @@ Bandage image \
   --colour blastsolid
 ```
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/bandage_plot.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_bandage_plot.png?raw=true)
 
 *[[back-to-top](#top)]*  
 

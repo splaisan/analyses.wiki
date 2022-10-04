@@ -240,20 +240,24 @@ _Quast_ []() (version 5.2.0) was used to evaluate the assembly and compare it to
 ```
 # quast installed with conda
 mkdir -p assembly_QC
-gunzip -c reference/GCF_000005845.2_ASM584v2_genomic.fna.gz > assembly_QC/EColi_K12.fa
-gunzip -c reference/GCF_000005845.2_ASM584v2_genomic.gff.gz > assembly_QC/EColi_K12.gff
+* genome: current_fasta/saccharomyces_cerevisiae/dna/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
+* proteins: current_fasta/saccharomyces_cerevisiae/pep/Saccharomyces_cerevisiae.R64-1-1.pep.all.fa.gz
+* annotations: current_gff3/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz
+
+gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz > assembly_QC/288c.fa
+gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz > assembly_QC/s288c.gff
 cp 100x_Flye_assembly/assembly.fasta assembly_QC/Flye_denovo_100x.fa
 
 cd assembly_QC
 thr=8
 
 quast -o quast_out \
-  -r EColi_K12.fa \
-  -g EColi_K12.gff \
+  -r 288c.fa \
+  -g s288c.gff \
   -t ${thr} \
   --min-identity=85 \
-  -l "MG1655_K12,Flye_denovo_100x" \
-  EColi_K12.fa \
+  -l "s288c,Flye_denovo_100x" \
+  s288c.fa \
   Flye_denovo_100x.fa
 
 cd ../
@@ -273,76 +277,15 @@ Both genomes were aligned using _Mummer4_ (version 4.0.0rc1) and a bi-plot produ
 # https://github.com/Nucleomics-VIB/ngs-tools/blob/master/mummer_biplot.sh
 
 mummer_biplot.sh \
-  -o assembly_QC/denovo_vs_k12 \
+  -o assembly_QC/denovo_vs_s288c \
   -c 100 -I 98 -L 100 -f png -T 48 \
-  -x assembly_QC/EColi_K12.fa \
+  -x assembly_QC/s288c.fa \
   -y 100x_Flye_assembly/assembly.fasta
 ```
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/mummer_biplot.png?raw=true)
 
 The assembly appears with two lines because the origin of the genome is shifted as compared to the reference but both assemblies are identical otherwise.
-
-*[[back-to-top](#top)]*  
-
-**_CheckM_ analysis of the assembly**
-
-Detailed information about CheckM (version 1.2.1) can be found on the dedicated [wiki](https://github.com/Ecogenomics/CheckM/wiki)
-
-```
-# installed with conda (checkm-genome)
-# completeness analysis
-thr=8
-
-checkm lineage_wf \
-  -t ${thr} \
-  -x fasta \
-  100x_Flye_assembly \
-  assembly_QC/checkm_out
-
-rank="phylum"
-taxon="Proteobacteria"
-
-checkm taxonomy_wf \
-  -t ${thr} \
-  -x fasta \
-  ${rank} \
-  ${taxon} \
-  100x_Flye_assembly \
-  assembly_QC/checkm_out
-```
-
-**lineage_wf results**
-
-```
--------------------------------------------------------------------------------------
-  Bin Id              Marker lineage           # genomes   # markers   # marker sets 
--------------------------------------------------------------------------------------
-  assembly   f__Enterobacteriaceae (UID5124)      134         1173          336      
--------------------------------------------------------------------------------------
-
------------------------------------------------------------------------------------
-  0    1     2   3   4   5+   Completeness   Contamination   Strain heterogeneity
------------------------------------------------------------------------------------
-  1   1171   1   0   0   0       99.97            0.04               0.00
------------------------------------------------------------------------------------
-```
-
-**taxonomy_wf results**
-
-```
-------------------------------------------------------------------------
-  Bin Id       Marker lineage     # genomes   # markers   # marker sets 
-------------------------------------------------------------------------
-  assembly   Proteobacteria (1)      2343        182           119      
-------------------------------------------------------------------------
-
-----------------------------------------------------------------------------------
-  0    1    2   3   4   5+   Completeness   Contamination   Strain heterogeneity  
-----------------------------------------------------------------------------------
-  0   182   0   0   0   0       100.00           0.00               0.00          
-----------------------------------------------------------------------------------
-```
 
 *[[back-to-top](#top)]*  
 
@@ -358,28 +301,30 @@ mkdir -p assembly_QC/busco_out
 thr=24
 
 sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:v5.3.2_cv1 busco \
-  --auto-lineage-prok \
+  --augustus \
+  --augustus_species saccharomyces_cerevisiae_S288C \
   --mode genome \
-  -o assembly_QC/busco_out \
+  -o assembly_QC/Flye_busco_out \
   -i 100x_Flye_assembly/assembly.fasta \
   -c ${thr}
 
 # also run on ref genome
 sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:v5.3.2_cv1 busco \
-  --auto-lineage-prok \
+  --augustus \
+  --augustus_species saccharomyces_cerevisiae_S288C \
   --mode genome \
   -o assembly_QC/ref_busco_out \
-  -i reference/GCF_000005845.2_ASM584v2_genomic.fna \
+  -i reference/s288c.fa \
   -c ${thr}
 
 # copy for multi-plot
 mkdir -p assembly_QC/busco_plot
 
-cp assembly_QC/busco_out/short_summary.specific.enterobacterales_odb10.busco_out.txt \
-  assembly_QC/busco_plot/short_summary.specific.enterobacterales_odb10.Flye_denovo.txt 
+cp assembly_QC/busco_out/short_summary.specific.saccharomycetes_odb10.Flye_busco_out.txt \
+  assembly_QC/busco_plot/short_summary.specific.saccharomycetes_odb10.Flye_denovo.txt 
 
-cp assembly_QC/ref_busco_out/short_summary.specific.enterobacterales_odb10.ref_busco_out.txt \
-  assembly_QC/busco_plot/short_summary.specific.enterobacterales_odb10.EColi_K12.txt 
+cp assembly_QC/busco_out/short_summary.specific.saccharomycetes_odb10.ref_busco_out.txt \
+  assembly_QC/busco_plot/short_summary.specific.saccharomycetes_odb10.s288c.txt  
 
 # plot
 sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd assembly_QC/busco_plot

@@ -12,10 +12,9 @@
 * **[[Filtering reads for a 100x genome coverage depth](#filtering-reads-for-a-100x-genome-coverage-depth)]**
 * **[[QC of the resulting reads](#qc-of-the-resulting-reads)]**
 * **[[De Novo assembly of the reads using Flye](#de-novo-assembly-of-the-reads-using-flye)]**
-* **[[Confirming the identity of the assembly with BlastN](#confirming-the-identity-of-the-assembly-with-blastn)]**
-* **[[QC of the assembly and comparison to K12](#qc-of-the-assembly-and-comparison-to-k12)]**
-* **[[Assembly rotation](#assembly-rotation)]**
-* **[[Add gene annotations to the final assembly using Prokka](#add-gene-annotations-to-the-final-assembly-using-prokka)]**
+* **[[QC of the assembly and comparison to s288c](#qc-of-the-assembly-and-comparison-to-s288c)]**
+* **[[Assembly reference scaffolding](#assembly-reference-scaffolding)]**
+* **[[Add gene annotations to the final assembly using Funannotate](#add-gene-annotations-to-the-final-assembly-using-funannotate)]**
 
 **[[Conclusion](#conclusion)]**
 
@@ -232,61 +231,7 @@ Bandage image \
 
 *[[back-to-top](#top)]*  
 
-### Confirming the identity of the assembly with BlastN
-
-In order to identify the closest sequence relatives in the genbank database, _blastN_ (version 2.13.0) was used with the assembly Fasta file. Obviously, this is done here as illustration and would be more relevant if the genome was of unknown origin.
-
-```
-# blast installed with conda (blast==2.13.0) and used with a local copy of the NT databases 
-
-thr=24
-eval="1e-50"
-max=3
-
-asm="100x_Flye_assembly/assembly.fasta"
-pfx=${asm%.fasta}
-
-# prepare summary file for report
-samtools faidx ${asm}
-
-echo -e "contig\tlen" \
-  > ${pfx}_summary.txt
-
-cut -f 1,2 ${asm}.fai \
-  >> ${pfx}_summary.txt
-
-echo -e "query\tblast_top3" \
-  > ${pfx}_blast_summary.txt
-
-# run blastn and report top3 hits in tabular format
-blastn -query ${asm} \
-    -db nt \
-    -outfmt 7 \
-    -out ${pfx}_blast_results.txt \
-    -task blastn \
-    -num_threads ${thr} \
-    -evalue ${eval} \
-    -max_target_seqs ${max}
-
-# add results to summary table
-cut -f 1,2 ${pfx}_blast_results.txt \
-  | grep -v "^#" \
-  | uniq \
-  >> ${pfx}_blast_summary.txt
-
-```
-
-The tabular blastN results are shown next and confirms the identity of the strain
-
-|query    |blast_top3 |description                                                                       |
-|:--------|:----------|:---------------------------------------------------------------------------------|
-|contig_1 |CP014225.1 |Escherichia coli str. K-12 substr. MG1655 strain K-12 chromosome, complete genome |
-|contig_1 |CP027060.1 |Escherichia coli str. K-12 substr. MG1655 strain K-12 chromosome                  |
-|contig_1 |CP029238.1 |Escherichia coli strain CJ236 chromosome, complete genome                         |
-
-*[[back-to-top](#top)]*  
-
-### QC of the assembly and comparison to K12
+### QC of the assembly and comparison to s288c
 
 **Quast analysis of the assembly**
 

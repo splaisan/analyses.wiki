@@ -290,7 +290,7 @@ mummer_biplot.sh \
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_mummer_biplot.png?raw=true)
 
-The assembly appears with two lines because the origin of the genome is shifted as compared to the reference but both assemblies are identical otherwise.
+The two assemblies appears as a nice diagonal, suggesting a nice sequence homology and content.
 
 *[[back-to-top](#top)]*  
 
@@ -303,12 +303,13 @@ Although classically used for the QC of eukaryote assemblies, _BUSCO_ (version 5
 # from https://busco.ezlab.org/busco_userguide.html#manage-run-parameters-in-config-files
 
 mkdir -p assembly_QC/busco_out
-thr=24
+thr=8
 
 sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:v5.3.2_cv1 busco \
   --augustus \
   --augustus_species saccharomyces_cerevisiae_S288C \
   --mode genome \
+  --lineage_dataset saccharomycetes_odb10 \
   -o assembly_QC/Flye_busco_out \
   -i 100x_Flye_assembly/assembly.fasta \
   -c ${thr}
@@ -318,8 +319,9 @@ sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:
   --augustus \
   --augustus_species saccharomyces_cerevisiae_S288C \
   --mode genome \
+  --lineage_dataset saccharomycetes_odb10 \
   -o assembly_QC/ref_busco_out \
-  -i reference/s288c.fa \
+  -i assembly_QC/s288c.fa \
   -c ${thr}
 
 # copy for multi-plot
@@ -335,28 +337,37 @@ cp assembly_QC/busco_out/short_summary.specific.saccharomycetes_odb10.ref_busco_
 sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd assembly_QC/busco_plot
 ```
 
-**BUSCO results for the Flye denovo assembly**
+**BUSCO results for the Flye assembly genome**
 
 ```
-C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124
-124     Complete BUSCOs (C)
-124     Complete and single-copy BUSCOs (S)
-0       Complete and duplicated BUSCOs (D)
-0       Fragmented BUSCOs (F)
-0       Missing BUSCOs (M)
-124     Total BUSCO groups searched
+--------------------------------------------------
+|Results from dataset saccharomycetes_odb10       |
+--------------------------------------------------
+|C:99.4%[S:93.4%,D:6.0%],F:0.0%,M:0.6%,n:2137     |
+|2125   Complete BUSCOs (C)                       |
+|1996   Complete and single-copy BUSCOs (S)       |
+|129    Complete and duplicated BUSCOs (D)        |
+|0      Fragmented BUSCOs (F)                     |
+|12     Missing BUSCOs (M)                        |
+|2137   Total BUSCO groups searched               |
+--------------------------------------------------
 ```
 
-**BUSCO results for the K12 reference genome**
+**BUSCO results for the s288c reference genome**
 
 ```
-C:100.0%[S:100.0%,D:0.0%],F:0.0%,M:0.0%,n:124      
-124     Complete BUSCOs (C)                        
-124     Complete and single-copy BUSCOs (S)        
-0       Complete and duplicated BUSCOs (D)         
-0       Fragmented BUSCOs (F)                      
-0       Missing BUSCOs (M)                         
-124     Total BUSCO groups searched
+--------------------------------------------------
+|Results from dataset saccharomycetes_odb10       |
+--------------------------------------------------
+|C:99.5%[S:97.3%,D:2.2%],F:0.0%,M:0.5%,n:2137     |
+|2126   Complete BUSCOs (C)                       |
+|2080   Complete and single-copy BUSCOs (S)       |
+|46     Complete and duplicated BUSCOs (D)        |
+|0      Fragmented BUSCOs (F)                     |
+|11     Missing BUSCOs (M)                        |
+|2137   Total BUSCO groups searched               |
+--------------------------------------------------
+
 ```
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/busco_figure.png?raw=true)

@@ -29,7 +29,14 @@ This tutorial reports the de-novo assembly of the **Saccharomyces cerevisiae S28
 
 ''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
 
-We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by **[Ryan Wick](https://twitter.com/rrwick)** (also author of several excellent tools including _Filtlong_, _unicycler_, _bandage_, among others) 
+@Article{pmid35511110,
+   Author="Zhang, X.  and Liu, C. G.  and Yang, S. H.  and Wang, X.  and Bai, F. W.  and Wang, Z. ",
+   Title="{{B}enchmarking of long-read sequencing, assemblers and polishers for yeast genome}",
+   Journal="Brief Bioinform",
+   Year="2022",
+   Volume="23",
+   Number="3",
+   Month="05"
 
 ### Reference data
 
@@ -240,11 +247,8 @@ _Quast_ []() (version 5.2.0) was used to evaluate the assembly and compare it to
 ```
 # quast installed with conda
 mkdir -p assembly_QC
-* genome: current_fasta/saccharomyces_cerevisiae/dna/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
-* proteins: current_fasta/saccharomyces_cerevisiae/pep/Saccharomyces_cerevisiae.R64-1-1.pep.all.fa.gz
-* annotations: current_gff3/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz
 
-gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz > assembly_QC/288c.fa
+gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz > assembly_QC/s288c.fa
 gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz > assembly_QC/s288c.gff
 cp 100x_Flye_assembly/assembly.fasta assembly_QC/Flye_denovo_100x.fa
 
@@ -252,7 +256,7 @@ cd assembly_QC
 thr=8
 
 quast -o quast_out \
-  -r 288c.fa \
+  -r s288c.fa \
   -g s288c.gff \
   -t ${thr} \
   --min-identity=85 \
@@ -263,7 +267,7 @@ quast -o quast_out \
 cd ../
 ```
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/quast_QC.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_quast_QC.png?raw=true)
 
 *[[back-to-top](#top)]*  
 

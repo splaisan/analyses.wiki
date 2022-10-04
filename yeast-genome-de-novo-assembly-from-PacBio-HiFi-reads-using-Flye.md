@@ -282,12 +282,13 @@ Both genomes were aligned using _Mummer4_ (version 4.0.0rc1) and a bi-plot produ
 
 mummer_biplot.sh \
   -o assembly_QC/denovo_vs_s288c \
-  -c 100 -I 98 -L 100 -f png -T 48 \
+  -c 100 -I 98 -L 100 -f png -T 8 \
   -x assembly_QC/s288c.fa \
-  -y 100x_Flye_assembly/assembly.fasta
+  -y 100x_Flye_assembly/assembly.fasta && \
+  mv assembly_vs_s288c_mummer3-log_1664891829.txt assembly_QC/denovo_vs_s288c/
 ```
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/mummer_biplot.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_mummer_biplot.png?raw=true)
 
 The assembly appears with two lines because the origin of the genome is shifted as compared to the reference but both assemblies are identical otherwise.
 

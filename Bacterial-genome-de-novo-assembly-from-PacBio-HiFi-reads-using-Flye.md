@@ -36,9 +36,9 @@ We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](h
 
 In order to compare the obtained assembly to the **[E. coli K12](https://www.ncbi.nlm.nih.gov/genome/?term=Escherichia+coli)** reference genome, both sequence and annotations were obtained for the subject from the NCBI site.
 
-(base URL: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/
+(base URL: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/)
 * genome: GCF_000005845.2_ASM584v2_genomic.fna.gz
-* annotations: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.gff.gz
+* annotations: GCF_000005845.2_ASM584v2_genomic.gff.gz
 
 ```
 mkdir -p reference

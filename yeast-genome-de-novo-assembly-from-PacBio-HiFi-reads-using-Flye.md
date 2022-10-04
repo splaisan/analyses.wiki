@@ -116,7 +116,7 @@ filtlong \
   rawreads/SRR18210286.fastq.gz | \
   bgzip -c > reads/SRR18210286_HiFi_gt10k_100x.fq.gz
 
-# filterlong analyzed 227,298 reads ( bp) in the input file and kept  reads ( bp)
+# filterlong analyzed 227,298 reads (4,583,595,361 bp) in the input file and kept  reads (1,200,003,122 bp)
 ```
 
 *[[back-to-top](#top)]* 
@@ -127,10 +127,10 @@ The reads were analyzed using _[FastQC](https://github.com/s-andrews/FastQC)_ (v
 
 ```
 mkdir -p reads/fastqc_results
-fastqc -o reads/fastqc_results reads/SRR10971019_HiFi_gt7k_100x.fq
+fastqc -o reads/fastqc_results reads/SRR18210286_HiFi_gt10k_100x.fq.gz
 ```
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/SRR10971019_fastqc.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/SRR18210286_fastqc.png?raw=true)
 
 *[[back-to-top](#top)]*  
 
@@ -144,13 +144,13 @@ The largest 20x coverage reads are used to produce the initial contigs and the d
 # Flye installed using conda
 mkdir -p 100x_Flye_assembly
 
-reads="reads/SRR10971019_HiFi_gt7k_100x.fq.gz"
+reads="reads/SRR18210286_HiFi_gt10k_100x.fq.gz"
 thr=24
 
 flye --pacbio-hifi \
   ${reads} \
   --out-dir 100x_Flye_assembly \
-  --genome-size 5m \
+  --genome-size 12m \
   --threads ${thr} \
   --asm-coverage 20
 ```

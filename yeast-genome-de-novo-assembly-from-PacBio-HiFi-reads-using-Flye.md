@@ -34,17 +34,24 @@ We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](h
 
 ### Reference data
 
-In order to compare the obtained assembly to the **[E. coli K12](https://www.ncbi.nlm.nih.gov/genome/?term=Escherichia+coli)** reference genome, both sequence and annotations were obtained for the subject from the NCBI site.
+In order to compare the obtained assembly to the **[Saccharomyces cerevisiae s288c](http://www.ensembl.org/Saccharomyces_cerevisiae/Info/Index)** reference genome, both sequence and annotations were obtained for the subject from the EnsEMBL site.
 
-(base URL: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/
-* genome: GCF_000005845.2_ASM584v2_genomic.fna.gz
-* annotations: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.gff.gz
+(base URL: http://ftp.ensembl.org/pub/)
+* genome: current_fasta/saccharomyces_cerevisiae/dna/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
+* proteins: current_fasta/saccharomyces_cerevisiae/pep/Saccharomyces_cerevisiae.R64-1-1.pep.all.fa.gz
+* annotations: current_gff3/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz
+
+The NCBI data for yeast can be preferred and found the following location.
+
+(base URL: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/GCF_000146045.2_R64/)
+* genome: GCF_000146045.2_R64_genomic.fna.gz
+* annotations: GCF_000146045.2_R64_genomic.gff.gz
 
 ```
 mkdir -p reference
-baseurl="https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2"
-wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.fna.gz
-wget -P reference ${baseurl}/GCF_000005845.2_ASM584v2_genomic.gff.gz
+baseurl="https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/GCF_000146045.2_R64/"
+wget -P reference ${baseurl}/GCF_000146045.2_R64_genomic.fna.gz
+wget -P reference ${baseurl}/GCF_000146045.2_R64_genomic.gff.gz
 ```
 
 These files will be used at later stages.

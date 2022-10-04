@@ -116,7 +116,7 @@ filtlong \
   rawreads/SRR18210286.fastq.gz | \
   bgzip -c > reads/SRR18210286_HiFi_gt10k_100x.fq.gz
 
-# filterlong analyzed 227,298 reads (4,583,595,361 bp) in the input file and kept  reads (1,200,003,122 bp)
+# filterlong analyzed 227,298 reads (4,583,595,361 bp) in the input file and kept 50'892 reads (1,200,003,122 bp)
 ```
 
 *[[back-to-top](#top)]* 

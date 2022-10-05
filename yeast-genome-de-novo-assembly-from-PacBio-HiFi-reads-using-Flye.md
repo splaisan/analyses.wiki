@@ -371,7 +371,7 @@ sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/loc
 
 ### Assembly polishing with Pilon
 
-The contigs obtained with Flye were further polished *using the complete merged HiFi data* and the **Pilon** tool (version 1.24) [Walker et al, 2014](https://doi.org/10.1371/journal.pone.0112963). 
+The contigs obtained with Flye were further polished with **Pilon** (version 1.24) [Walker et al, 2014](https://doi.org/10.1371/journal.pone.0112963). 
 
 Note: Although Flye already performs polishing, this extra step introduced a few sequence edits and was performed to comply with state of the art workflows and take advantage from the full sequencing data.
 

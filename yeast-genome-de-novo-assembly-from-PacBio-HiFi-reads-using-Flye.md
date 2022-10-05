@@ -14,7 +14,8 @@
 * **[[De Novo assembly of the reads using Flye](#de-novo-assembly-of-the-reads-using-flye)]**
 * **[[QC of the assembly and comparison to s288c](#qc-of-the-assembly-and-comparison-to-s288c)]**
 * **[[Assembly polishing with Pilon](#assembly-polishing-with-pilon)]**
-* **[[Assembly reference scaffolding](#assembly-reference-scaffolding)]**
+* **[[Assembly reference scaffolding with Ragtag](#assembly-reference-scaffolding-with-ragtag)]**
+* **[[Compare the corrected and scaffolded assembly to the reference](compare-the-corrected-and-scaffolded-assembly-to-the-reference)]**
 * **[[Add gene annotations to the final assembly using Funannotate](#add-gene-annotations-to-the-final-assembly-using-funannotate)]**
 
 **[[Conclusion](#conclusion)]**
@@ -400,8 +401,8 @@ bwa mem -t ${thr} flye-asm_${smpl} ../reads/SRR18210286_HiFi_gt10k_100x.fq.gz \
 sambamba markdup -t ${thr} align_flye.asm.${smpl}.bam align_flye.asm.${smpl}_markdup.bam
 
 # filter high quality mappings for correction
-samtools view -@ ${thr2} -b -q 30 align_flye.asm.${smpl}_markdup.bam > align_filter.bam
-samtools index -@ ${thr2} align_filter.bam
+samtools view -@ ${thr2} -b -q 30 align_flye.asm.${smpl}_markdup.bam > align_filter.bam && \
+  samtools index -@ ${thr2} align_filter.bam
 
 java -Xmx20G -jar $CONDA_PREFIX/share/pilon-1.24-0/pilon.jar \
   --genome flye-asm_${smpl}.fa \
@@ -417,11 +418,12 @@ cd ${base}
 
 ### Assembly reference scaffolding using ragtag
 
-Since denovo assembly contigs bear arbitrary names and often correspond to chromosome fragments (arms), it was decided to scaffold the Flye assemblies using the public *Saccharomyces_cerevisiae.R64-1-1* reference as guide and the **ragtag** tool [Alonge et al, 2021](https://doi.org/10.1101/2021.11.18.469135).
+Since denovo assembly contigs bear arbitrary names and often correspond to chromosome fragments (arms), it was decided to scaffold the Flye assemblies using the public *Saccharomyces_cerevisiae.R64-1-1* reference as guide and the **ragtag** tool (version 2.1.0) [Alonge et al, 2021](https://doi.org/10.1101/2021.11.18.469135).
 
 The obtained scaffolded assemblies bear the official chromosome names where scaffolding succeeded and retain the Flye contig names for non-scaffolded contigs.
 
 ```
+# ragtag installed with conda 
 base=$PWD
 smpl=SRR18210286
 
@@ -433,20 +435,14 @@ thr2=4
 # RagTag scaffolding
 ######################
 
-myenv=ragtag
-conda activate ${myenv} || \
-  (echo "# the conda environment ${myenv} was not found on this machine"; \
-  echo "# please read the top part of the script!" \
-  && exit 1)
-
 outfolder=100x_Flye_assembly_ragtag
 mkdir -p ${outfolder} && cd ${outfolder}
 
-cp ../flye_${smpl}_100x-asm_pilon/flye-polished_${smpl}.fasta flye-polished_${smpl}.fa
+cp ../100x_Flye_assembly_pilon/flye-polished_${smpl}.fasta flye-polished_${smpl}.fa
 
 asm=flye-polished_${smpl}.fa
-reads=../raw_reads/${smpl}_merged.fq.gz
-ref=../reference/Sc.R64-1-1.fa
+reads=../reads/SRR18210286_HiFi_gt10k_100x.fq.gz
+ref=../reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
 minimappath=$(which minimap2)
 
 # correct
@@ -476,8 +472,6 @@ ragtag.py scaffold \
   -u \
   -o ragtag_${smpl}
 
-conda deactivate
-
 # copy final results back
 cp ragtag_${smpl}/ragtag.scaffold.fasta ragtag_scaffolds_${smpl}.fa
 
@@ -485,7 +479,11 @@ cp ragtag_${smpl}/ragtag.scaffold.fasta ragtag_scaffolds_${smpl}.fa
 sed -i 's/contig_\(.*\)_pilon_\(.*_.*\)_+/\1_\2/g' ragtag_scaffolds_${smpl}.fa
 sed -i 's/_RagTag//g' ragtag_scaffolds_${smpl}.fa
 sed -i 's/>contig_/>/g' ragtag_scaffolds_${smpl}.fa
+```
 
+### Compare the corrected and scaffolded assembly to the reference
+
+```
 #################
 # mummer biplot
 #################

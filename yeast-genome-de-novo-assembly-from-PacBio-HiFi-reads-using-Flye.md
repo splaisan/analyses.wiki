@@ -567,7 +567,7 @@ cp ../../assembly_QC/busco_plot/short_summary.specific.saccharomycetes_* \
 
 # plot
 cd ../../BUSCO_summaries_ragtag
-sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd assembly_QC/busco_plot
+sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd .
 ```
 
 **pairwise alignment of the final assembly with the reference**
@@ -578,6 +578,25 @@ sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/loc
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_final-asm_quast.png?raw=true)
 
+**Busco results for the final assembly**
+
+```
+--------------------------------------------------
+|Results from dataset saccharomycetes_odb10       |
+--------------------------------------------------
+|C:99.5%[S:93.5%,D:6.0%],F:0.0%,M:0.5%,n:2137     |
+|2127   Complete BUSCOs (C)                       |
+|1998   Complete and single-copy BUSCOs (S)       |
+|129    Complete and duplicated BUSCOs (D)        |
+|0      Fragmented BUSCOs (F)                     |
+|10     Missing BUSCOs (M)                        |
+|2137   Total BUSCO groups searched               |
+--------------------------------------------------
+```
+
+These results are added to the plot with the reference and the primary assembly
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_final-asm_busco-plot.png?raw=true)
 
 *[[back-to-top](#top)]*  
 

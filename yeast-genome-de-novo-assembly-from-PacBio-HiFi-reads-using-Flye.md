@@ -608,13 +608,17 @@ Note: One tool was not included in the _Funannotate_ pipeline, namely *GeneMark*
 
 Note: since there is no RNA-seq data for this project, _Funannotate_ annotations based on transcriptome sequencing are also absent.
 
-Note: Funannotate can be installed as detailed on the **[_nextgenusfs_ github page](https://github.com/nextgenusfs/funannotate)**. Eggnog is also required for predictions and is installed using bioconda in a separate environment (emapper-2.1.7 / Expected eggNOG DB version: 5.0.2 / Installed eggNOG DB version: 5.0.2 / Diamond version found: diamond version 2.0.15 / MMseqs2 version found: 13.45111).
+Notes: 
+* Funannotate can be installed as detailed on the **[_nextgenusfs_ github page](https://github.com/nextgenusfs/funannotate)**. 
+* Eggnog is also required for predictions and is installed using bioconda in a separate environment (emapper-2.1.7 / Expected eggNOG DB version: 5.0.2 / Installed eggNOG DB version: 5.0.2 / Diamond version found: diamond version 2.0.15 / MMseqs2 version found: 13.45111).
+* Interproscan was also installed using conda in a separate environment (version 5.55-88.0). It does not include _Phobius_, _signalP_, and _TMHMM_ because of their license models. A more recent version of Interproscan (5.57-90.0) can be installed from the git repo (but not yet under conda)
 
 **Funannotate run with the final Flye assembly**
 
 ```
 # Funannotate installed from git
 # eggnog installed with conda
+# interproscan installed
 
 base=$PWD
 
@@ -632,7 +636,7 @@ cp ../100x_Flye_assembly_ragtag/ragtag_scaffolds_${smpl}.fa .
 # preprocess flye assembly for funannotate
 sudo /opt/biotools/funannotate/funannotate-docker clean -i ragtag_scaffolds_${smpl}.fa --minlen 1000 -o flye.genome.cleaned.fa
 sudo /opt/biotools/funannotate/funannotate-docker sort -i flye.genome.cleaned.fa -b scaffold -o flye.genome.cleaned.sorted.fa
-sudo /opt/biotools/funannotate/funannotate-docker mask -i flye.genome.cleaned.fa --cpus 12 -o FlyeScaffoldedAssembly_${smpl}.fa
+sudo /opt/biotools/funannotate/funannotate-docker mask -i flye.genome.cleaned.fa --cpus ${thr} -o FlyeScaffoldedAssembly_${smpl}.fa
 
 # run funannotate
 sudo /opt/biotools/funannotate/funannotate-docker predict \
@@ -642,9 +646,11 @@ sudo /opt/biotools/funannotate/funannotate-docker predict \
   --busco_seed_species "saccharomyces_cerevisiae_S288C" \
   --cpus ${thr}
 
-# accessory annotations
+# accessory annotations, added in the same folder
 
-# interproscan (takes some time)
+## interproscan (takes some time)
+# activate corresponding conda env
+
 mkdir -p iprscan_out
 interproscan.sh \
   -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
@@ -653,13 +659,8 @@ interproscan.sh \
   -cpu ${thr} \
   -d iprscan_out
 
-# eggnog-mapper
-myenv=eggnog-mapper
-source /etc/profile.d/conda.sh
-conda activate ${myenv} || \
-  ( echo "# the conda environment ${myenv} was not found on this machine" ;
-    echo "# please read the top part of the script!" \
-    && exit 1 )
+## eggnog-mapper
+# activate corresponding conda env
 
 mkdir -p eggnog_out
 emapper.py \
@@ -671,8 +672,6 @@ emapper.py \
   --scratch_dir . \
   --cpu ${thr} \
   --excel
-
-conda deactivate
 
 # final annotation (ignoring eggnog data!)
 sudo /opt/biotools/funannotate/funannotate-docker annotate \
@@ -691,6 +690,14 @@ gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){pri
 
 # stop here, perform BUSCO triple plot after running the three genomes above
 exit 0
+```
+
+The Funannogtate annotation was done on the pre-processed assembly detailed as:
+
+```
+num scaffolds: 36
+assembly size: 12,618,341 bp
+masked repeats: 527,761 bp (4.18%)
 ```
 
 **Funannotate run with the reference assembly**

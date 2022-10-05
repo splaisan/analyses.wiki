@@ -786,8 +786,8 @@ gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){pri
 
 ## Conclusion
 
-This concludes this overview of denovo assembly steps of a bacterial genome.
+This concludes this overview of denovo assembly steps of a yeast genome.
 
-This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if successful, can accommodate 12-20 barcoded genomes.
+This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if successful, can accommodate 8-12 barcoded yeast genomes.
 
 *[[back-to-top](#top)]*  

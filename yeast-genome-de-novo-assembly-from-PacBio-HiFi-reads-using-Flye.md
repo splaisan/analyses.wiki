@@ -52,7 +52,10 @@ wget -P reference ${baseurl}/current_gff3/saccharomyces_cerevisiae/Saccharomyces
 wget -P reference ${baseurl}/current_variation/vcf/saccharomyces_cerevisiae/saccharomyces_cerevisiae.vcf.gz
 ```
 
-The NCBI data for yeast can be preferred and is found the following location.
+<details>
+  <summary>Alt using the NCBI yeast reference</summary>
+  
+  The NCBI data for yeast can be preferred and is found the following location.
 
 (base URL: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/GCF_000146045.2_R64/)
 * genome: GCF_000146045.2_R64_genomic.fna.gz
@@ -66,8 +69,9 @@ wget -P reference ${baseurl}/GCF_000146045.2_R64_genomic.fna.gz
 wget -P reference ${baseurl}/GCF_000146045.2_R64_protein.faa.gz
 wget -P reference ${baseurl}/GCF_000146045.2_R64_genomic.gff.gz
 ```
+</details>
 
-These files will be used at later stages.
+These files will be used at later stages for comparison.
 
 *[[back-to-top](#top)]*  
 

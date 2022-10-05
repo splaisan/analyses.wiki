@@ -719,6 +719,30 @@ assembly size: 12,618,341 bp
 masked repeats: 527,761 bp (4.18%)
 ```
 
+**final Funannotate results can be found in the annotate_results subfolder**
+
+The files include a genebank formatted file reporting all annotations and both genomic and protein sequences.
+
+```
+Gene2Products.must-fix.txt
+Gene2Products.need-curating.txt
+Gene2Products.new-names-passed.txt
+Saccharomyces_cerevisiae_SRR18210286.agp
+Saccharomyces_cerevisiae_SRR18210286.annotations.txt
+Saccharomyces_cerevisiae_SRR18210286.cds-transcripts.fa
+Saccharomyces_cerevisiae_SRR18210286.contigs.fsa
+Saccharomyces_cerevisiae_SRR18210286.discrepency.report.txt
+Saccharomyces_cerevisiae_SRR18210286.gbk
+Saccharomyces_cerevisiae_SRR18210286.gff3
+Saccharomyces_cerevisiae_SRR18210286.mrna-transcripts.fa
+Saccharomyces_cerevisiae_SRR18210286.proteins.fa
+Saccharomyces_cerevisiae_SRR18210286.scaffolds.fa
+Saccharomyces_cerevisiae_SRR18210286.sqn
+Saccharomyces_cerevisiae_SRR18210286.stats.json
+Saccharomyces_cerevisiae_SRR18210286.tbl
+SRR18210286-genes.txt
+```
+
 **Funannotate run with the reference assembly**
 
 We also run Funannotate on the reference genome sequence in order to see if additional genes can be predicted there.

@@ -608,10 +608,12 @@ Note: One tool was not included in the _Funannotate_ pipeline, namely *GeneMark*
 
 Note: since there is no RNA-seq data for this project, _Funannotate_ annotations based on transcriptome sequencing are also absent.
 
-Notes: 
+_Notes:_
+
 * Funannotate can be installed as detailed on the **[_nextgenusfs_ github page](https://github.com/nextgenusfs/funannotate)**. 
 * Eggnog is also required for predictions and is installed using bioconda in a separate environment (emapper-2.1.7 / Expected eggNOG DB version: 5.0.2 / Installed eggNOG DB version: 5.0.2 / Diamond version found: diamond version 2.0.15 / MMseqs2 version found: 13.45111).
-* Interproscan was also installed using conda in a separate environment (version 5.55-88.0). It does not include _Phobius_, _signalP_, and _TMHMM_ because of their license models. A more recent version of Interproscan (5.57-90.0) can be installed from the git repo (but not yet under conda)
+* The most current version of Interproscan (5.57-90.0) was installed locally from the latest git release. Interproscan can also installed using conda in a separate environment (but only until version 5.55-88.0). 
+* Interproscan does not include _Phobius_, _signalP_, and _TMHMM_ because of their license models but these were added here because of the non-profit nature of this tutorial. 
 
 **Funannotate run with the final Flye assembly**
 
@@ -649,7 +651,7 @@ sudo /opt/biotools/funannotate/funannotate-docker predict \
 # accessory annotations, added in the same folder
 
 ## interproscan (takes some time)
-# activate corresponding conda env
+# run from the local install
 
 mkdir -p iprscan_out
 interproscan.sh \
@@ -658,6 +660,12 @@ interproscan.sh \
   -dp \
   -cpu ${thr} \
   -d iprscan_out
+
+## list of databases used in the annotation
+#  [AntiFam-7.0,CDD-3.18,Coils-2.2.1,Gene3D-4.3.0,Hamap-2021_04,MobiDBLite-2.0,PANTHER-15.0,
+#   Pfam-35.0,Phobius-1.01,PIRSF-3.10,PIRSR-2021_05,PRINTS-42.0,ProSitePatterns-2022_01,
+#   ProSiteProfiles-2022_01,SFLD-4,SignalP_EUK-4.1,SignalP_GRAM_NEGATIVE-4.1,
+#   SignalP_GRAM_POSITIVE-4.1,SMART-7.1,SUPERFAMILY-1.75,TIGRFAM-15.0,TMHMM-2.0c]
 
 ## eggnog-mapper
 # activate corresponding conda env

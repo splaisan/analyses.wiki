@@ -613,7 +613,7 @@ _Notes:_
 * Funannotate can be installed as detailed on the **[_nextgenusfs_ github page](https://github.com/nextgenusfs/funannotate)**. 
 * Eggnog is also required for predictions and is installed using bioconda in a separate environment (emapper-2.1.7 / Expected eggNOG DB version: 5.0.2 / Installed eggNOG DB version: 5.0.2 / Diamond version found: diamond version 2.0.15 / MMseqs2 version found: 13.45111).
 * The most current version of Interproscan (5.57-90.0) was installed locally from the latest git release. Interproscan can also installed using conda in a separate environment (but only until version 5.55-88.0). 
-* Interproscan does not include _Phobius_, _signalP_, and _TMHMM_ because of their license models but these were added here because of the non-profit nature of this tutorial. 
+* Interproscan does not include _Phobius_, _signalP_, and _TMHMM_ because of their license models but these were added here thanks to the non-profit nature of this tutorial. 
 
 **Funannotate run with the final Flye assembly**
 

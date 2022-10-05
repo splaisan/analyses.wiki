@@ -553,17 +553,21 @@ sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:
   --augustus \
   --augustus_species saccharomyces_cerevisiae_S288C \
   --mode genome \
+  --lineage_dataset saccharomycetes_odb10 \
   -o busco_out \
   -i ragtag_asm.fna \
   -c ${thr2}
 
 # copy for multi-plot
 cp busco_out/short_summary.specific.saccharomycetes_odb10.busco_out.txt \
-  ../../BUSCO_summaries_ragtag/short_summary.specific.saccharomycetes_odb10.${smpl}.txt
+  ../../BUSCO_summaries_ragtag/short_summary.specific.saccharomycetes_odb10.Flye_final.txt
 
-cd ${base}
+cp ../../assembly_QC/busco_plot/short_summary.specific.saccharomycetes_* \
+  ../../BUSCO_summaries_ragtag/
 
-exit 0
+# plot
+cd ../../BUSCO_summaries_ragtag
+sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/local/bin/generate_plot.py -wd assembly_QC/busco_plot
 ```
 
 **pairwise alignment of the final assembly with the reference**
@@ -577,111 +581,165 @@ exit 0
 
 *[[back-to-top](#top)]*  
 
-### Add gene annotations to the final assembly using Prokka
+### Add gene annotations to the final assembly using Funannotate
 
-The final (rotated) assembly file was annotated using _Prokka_ (version 1.13) to locate bacterial genes and other genomic entities. Results are reported in multiple formats including *genbank*, a format suitable for visualization in various molecular biology programs (eg CLC workbench) or for submission to repositories after editing the contig names to more suitable strings.
+In order to easily locate and access yeast genes, the scaffolded genomes were fed to **Funannotate** (version 1.8.10) [Li et al, 2021](https://doi.org/10.1007/978-1-0716-1048-0_21) which **denovo** locates and annotates yeast genes using a variety of embedded tools. 
 
-**Note:** We renamed 'contig_1' in the final assembly to something more explicit before running Prokka to produced a perfect dataset for submission to NCBI
+Note: One tool was not included in the _Funannotate_ pipeline, namely *GeneMark*, which license does not allow usage for profit. All other accessible tools (incl. augustus, busco, interproscan and eggnog) were used in the annotation process. More info about _Funannotate_ and included analyses can be found at (https://funannotate.readthedocs.io/en/latest/.
 
-```
-# installed in a separate env to provide the blastp version required for prokka
-# with 'conda install -c conda-forge -c bioconda -c defaults prokka'
+Note: since there is no RNA-seq data for this project, _Funannotate_ annotations based on transcriptome sequencing are also absent.
 
-# rename contig_1 to a better label
-cat 100x_final_assembly/Flye_denovo_100x.fasta \
-  | sed 's/contig_1/Escherichia_coli K12 denovo assembled with Flye from PRJNA603343/' \
-  > 100x_final_assembly/Flye_denovo_100x_renamed.fasta
-
-asm="100x_final_assembly/Flye_denovo_100x_renamed.fasta"
-thr=24
-
-# extract asm name
-pfx=$(basename ${asm})
-pfx=${pfx%_100x.fasta}
-
-prokka \
-  --cpus ${thr} \
-  --force \
-  --outdir 100x_final_assembly \
-  --kingdom "Bacteria" \
-  --genus "Escherichia" \
-  --species "coli" \
-  --strain "K12" \
-  --gram "-" \
-  --prefix ${pfx}_annotated \
-  --rfam \
-  --usegenus \
-  ${asm}
-```
-
-Annotation results were as follows:
+Note: Funannotate can be installed as detailed on the **[_nextgenusfs_ github page](https://github.com/nextgenusfs/funannotate)**.
 
 ```
-organism: Escherichia coli K12 
-contigs: 1
-bases: 4642499
-CDS: 4307
-misc_RNA: 279
-rRNA: 22
-repeat_region: 2
-tRNA: 88
-tmRNA: 1
+# funannotate run from a docker image
+
+base=$PWD
+
+smpl=SRR18210286
+thr=8
+
+###############
+# funannotate
+###############
+
+outfolder=100x_Flye_assembly_funannotate
+mkdir -p ${outfolder} && cd ${outfolder}
+cp ../100x_Flye_assembly_ragtag/ragtag_scaffolds_${smpl}.fa .
+
+# preprocess flye assembly for funannotate
+sudo /opt/biotools/funannotate/funannotate-docker clean -i ragtag_scaffolds_${smpl}.fa --minlen 1000 -o flye.genome.cleaned.fa
+sudo /opt/biotools/funannotate/funannotate-docker sort -i flye.genome.cleaned.fa -b scaffold -o flye.genome.cleaned.sorted.fa
+sudo /opt/biotools/funannotate/funannotate-docker mask -i flye.genome.cleaned.fa --cpus 12 -o FlyeScaffoldedAssembly_${smpl}.fa
+
+# run funannotate
+sudo /opt/biotools/funannotate/funannotate-docker predict \
+  -i FlyeScaffoldedAssembly_${smpl}.fa \
+  -o fun \
+  --species "Saccharomyces cerevisiae" --strain ${smpl} \
+  --busco_seed_species "saccharomyces_cerevisiae_S288C" \
+  --cpus ${thr}
+
+# accessory annotations
+
+# interproscan (takes some time)
+mkdir -p iprscan_out
+interproscan.sh \
+  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  -f gff3,xml,tsv \
+  -dp \
+  -cpu ${thr} \
+  -d iprscan_out
+
+# eggnog-mapper
+myenv=eggnog-mapper
+source /etc/profile.d/conda.sh
+conda activate ${myenv} || \
+  ( echo "# the conda environment ${myenv} was not found on this machine" ;
+    echo "# please read the top part of the script!" \
+    && exit 1 )
+
+mkdir -p eggnog_out
+emapper.py \
+  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  --itype proteins \
+  --output_dir eggnog_out \
+  -o eggnog \
+  --temp_dir . \
+  --scratch_dir . \
+  --cpu ${thr} \
+  --excel
+
+conda deactivate
+
+# final annotation (ignoring eggnog data!)
+sudo /opt/biotools/funannotate/funannotate-docker annotate \
+  -i fun \
+  --iprscan iprscan_out/Saccharomyces_cerevisiae_${smpl}.proteins.fa.xml \
+  --eggnog eggnog_out/eggnog.emapper.annotations \
+  --cpus ${thr}
+
+# duplicate final folder locally
+cp -r fun/annotate_results .
+
+# extract all annotated gene names
+gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){print a[1]}else print a[2]}}' \
+  annotate_results/Saccharomyces_cerevisiae_${smpl}.gff3 | sort \
+  > annotate_results/${smpl}-genes.txt
+
+# stop here, perform BUSCO triple plot after running the three genomes above
+exit 0
 ```
 
-**Prokka output Files** (from the [*Prokka documentation page*](https://github.com/tseemann/prokka))
+\normalsize
 
-```
--   .gff This is the master annotation in GFF3 format, containing both sequences and annotations. It can be viewed directly in Artemis or IGV.
--   .gbk This is a standard Genbank file derived from the master .gff. If the input to prokka was a multi-FASTA, then this will be a multi-Genbank, with one record for each sequence.
--   .fna Nucleotide FASTA file of the input contig sequences.
--   .faa Protein FASTA file of the translated CDS sequences.
--   .ffn Nucleotide FASTA file of all the prediction transcripts (CDS, rRNA, tRNA, tmRNA, misc_RNA)
--   .sqn An ASN1 format "Sequin" file for submission to Genbank. It needs to be edited to set the correct taxonomy, authors, related publication etc.
--   .fsa Nucleotide FASTA file of the input contig sequences, used by "tbl2asn" to create the .sqn file. It is mostly the same as the .fna file, but with extra Sequin tags in the sequence description lines.
--   .tbl Feature Table file, used by "tbl2asn" to create the .sqn file.
--   .err Unacceptable annotations - the NCBI discrepancy report.
--   .log Contains all the output that Prokka produced during its run. This is a record of what settings you used, even if the --quiet option was enabled.
--   .txt Statistics relating to the annotated features found.
--   .tsv Tab-separated file of all features: locus_tag,ftype,len_bp,gene,EC_number,COG,product
-```
+\footnotesize
 
-**Note:** The review of the produced genbank file confirms that **circlator** did the correct job of rotating **dnaA** in pole-position.
+```{bash funannotate reference, eval=FALSE}
+##########################################################
+# also run funannotate on the ref genome for comparison
+smpl=Sc.R64-1-1
+thr=80
+mkdir  Sc.R64-1-1_funannotate && cd Sc.R64-1-1_funannotate
+cp ../reference/Sc.R64-1-1.fa .
 
-```
-LOCUS       Escherichia_coli     4642499 bp    DNA     linear   BCT 29-SEP-2022
-DEFINITION  Escherichia coli strain K12.
-ACCESSION   
-VERSION
-KEYWORDS    .
-SOURCE      Escherichia coli
-  ORGANISM  Escherichia coli
-            Bacteria; Proteobacteria; gamma subdivision; Enterobacteriaceae;
-            Escherichia.
-COMMENT     Annotated using prokka 1.14.6 from
-            https://github.com/tseemann/prokka.
-FEATURES             Location/Qualifiers
-     source          1..4642499
-                     /organism="Escherichia coli"
-                     /mol_type="genomic DNA"
-                     /strain="K12"
-                     /db_xref="taxon:562"
-     CDS             70..1404
-                     /gene="dnaA"
-                     /locus_tag="NNGGOCAE_00001"
-                     /inference="ab initio prediction:Prodigal:002006"
-                     /inference="similar to AA sequence:RefSeq:PD03831"
-                     /codon_start=1
-                     /transl_table=11
-                     /product="chromosomal replication initiator protein DnaA;
-                     DNA-binding transcriptional dual regulator"
-                     /translation="MWIRPLQAELSDNTLALYAPNRFVLDWVRDKYLNNINGLLTSFC
-                     GADAPQLRFEVGTKPVTQTPQAAVTSNVAAPAQVAQTQPQRAAPSTRSGWDNVPAPAE
-                     PTYRSNVNVKHTFDNFVEGKSNQLARAAARQVADNPGGAYNPLFLYGGTGLGKTHLLH
-                     AVGNGIMARKPNAKVVYMHSERFVQDMVKALQNNAIEEFKRYYRSVDALLIDDIQFFA
-                     NKERSQEEFFHTFNALLEGNQQIILTSDRYPKEINGVEDRLKSRFGWGLTVAIEPPEL
-                     ETRVAILMKKADENDIRLPGEVAFFIAKRLRSNVRELEGALNRVIANANFTGRAITID
-                     FVREALRDLLALQEKLVTIDNIQKTVAEYYKIKVADLLSKRRSRSVARPRQMAMALAK
-                     ELTNHSLPEIGDAFGGRDHTTVLHACRKIEQLREESHDIKEDFSNLIRTLSS"
+sudo /opt/biotools/funannotate/funannotate-docker clean -i Sc.R64-1-1.fa --minlen 1000 -o Sc.R64-1-1_cleaned.fa
+sudo /opt/biotools/funannotate/funannotate-docker sort -i Sc.R64-1-1_cleaned.fa -b scaffold -o Sc.R64-1-1_cleaned_sorted.fa
+sudo /opt/biotools/funannotate/funannotate-docker mask -i Sc.R64-1-1_cleaned_sorted.fa --cpus 12 -o ScaffoldedAssembly_Sc.R64-1-1.fa
+
+sudo /opt/biotools/funannotate/funannotate-docker predict \
+  -i ScaffoldedAssembly_Sc.R64-1-1.fa \
+  -o fun \
+  --species "Saccharomyces cerevisiae" --strain ${smpl} \
+  --busco_seed_species "saccharomyces_cerevisiae_S288C" \
+  --cpus ${thr}
+
+# accessory annotations
+
+# interproscan (takes some time)
+mkdir -p iprscan_out
+interproscan.sh \
+  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  -f gff3,xml,tsv \
+  -dp \
+  -cpu ${thr} \
+  -d iprscan_out
+
+# eggnog-mapper
+myenv=eggnog-mapper
+source /etc/profile.d/conda.sh
+conda activate ${myenv} || \
+  ( echo "# the conda environment ${myenv} was not found on this machine" ;
+    echo "# please read the top part of the script!" \
+    && exit 1 )
+
+mkdir -p eggnog_out
+emapper.py \
+  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  --itype proteins \
+  --output_dir eggnog_out \
+  -o eggnog \
+  --temp_dir . \
+  --scratch_dir . \
+  --cpu ${thr} \
+  --excel
+
+conda deactivate
+
+# final annotation (ignoring eggnog data!)
+sudo /opt/biotools/funannotate/funannotate-docker annotate \
+  -i fun \
+  --iprscan iprscan_out/Saccharomyces_cerevisiae_${smpl}.proteins.fa.xml \
+  --eggnog eggnog_out/eggnog.emapper.annotations \
+  --cpus ${thr}
+
+# duplicate final folder locally
+cp -r fun/annotate_results .
+
+# extract all annotated gene names
+gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){print a[1]}else print a[2]}}' \
+  annotate_results/Saccharomyces_cerevisiae_${smpl}.gff3 | sort \
+  > annotate_results/${smpl}-genes.txt
 ```
 
 *[[back-to-top](#top)]*  

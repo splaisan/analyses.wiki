@@ -291,7 +291,7 @@ The two assemblies appears as a nice diagonal, suggesting a nice sequence homolo
 
 **BUSCO analysis of the assembly**
 
-Although classically used for the QC of eukaryote assemblies, _BUSCO_ (version 5.3.2) can also be applied to prokaryote data.
+_BUSCO_ (version 5.3.2) is traditionally applied to eukaryote assemblies to evaluate the fraction of essential genes present, which is a proxy to assembly completeness.
 
 ```
 # BUSCO is installed from a docker image

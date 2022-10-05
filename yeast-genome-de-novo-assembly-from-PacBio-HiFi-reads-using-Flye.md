@@ -765,8 +765,10 @@ sudo /opt/biotools/funannotate/funannotate-docker mask -i Sc.R64-1-1_cleaned_sor
 
 sudo /opt/biotools/funannotate/funannotate-docker predict \
   -i ScaffoldedAssembly_Sc.R64-1-1.fa \
-  -o fun \
-  --species "Saccharomyces cerevisiae" --strain ${smpl} \
+  -o fun2 \
+  --name "Fun2_"
+  --species "Saccharomyces cerevisiae" \
+  --strain ${smpl} \
   --busco_seed_species "saccharomyces_cerevisiae_S288C" \
   --cpus ${thr}
 
@@ -777,7 +779,7 @@ sudo /opt/biotools/funannotate/funannotate-docker predict \
 
 mkdir -p iprscan_out
 interproscan.sh \
-  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  -i fun2/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
   -f gff3,xml,tsv \
   -dp \
   -cpu ${thr} \
@@ -794,7 +796,7 @@ interproscan.sh \
 
 mkdir -p eggnog_out
 emapper.py \
-  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  -i fun2/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
   --itype proteins \
   --output_dir eggnog_out \
   -o eggnog \
@@ -805,18 +807,31 @@ emapper.py \
 
 # final annotation (ignoring eggnog data!)
 sudo /opt/biotools/funannotate/funannotate-docker annotate \
-  -i fun \
+  -i fun2 \
   --iprscan iprscan_out/Saccharomyces_cerevisiae_${smpl}.proteins.fa.xml \
   --eggnog eggnog_out/eggnog.emapper.annotations \
   --cpus ${thr}
 
 # duplicate final folder locally
-cp -r fun/annotate_results .
+cp -r fun2/annotate_results .
 
 # extract all annotated gene names
 gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){print a[1]}else print a[2]}}' \
   annotate_results/Saccharomyces_cerevisiae_${smpl}.gff3 | sort \
   > annotate_results/${smpl}-genes.txt
+```
+
+**Compare Funannotate results
+
+```
+mkdir -p funannotate_compare && cd funannotate_compare
+cp ../100x_Flye_assembly_funannotate/annotate_results/Saccharomyces_cerevisiae_SRR18210286.gbk .
+cp ../Sc.R64-1-1_funannotate/annotate_results/Saccharomyces_cerevisiae_s288c.gbk .
+
+sudo /opt/biotools/funannotate/funannotate-docker compare \
+  -i *.gbk \
+  -o compare_out \
+  --cpus 24
 ```
 
 *[[back-to-top](#top)]*  

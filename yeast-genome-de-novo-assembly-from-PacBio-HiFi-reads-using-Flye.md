@@ -367,18 +367,179 @@ sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/loc
 
 *[[back-to-top](#top)]*  
 
-### Assembly rotation
+### Assembly polishing with Pilon
 
-In order to deliver comparable assemblies, the Sanger tool **Circlator** (version 1.5.5, circlator fixstart) was used to rotate the host contig at the position of the *dnaA* gene (rem: plasmids or assemblies not containing a *dnaA* gene would be left as-is).
+```
 
-```{bash circlator fixstart, eval=FALSE}
-# circlator installed with conda
+The contigs obtained with Flye were further polished *using the complete merged HiFi data* and the **Pilon** tool (version 1.24) [Walker et al, 2014](https://doi.org/10.1371/journal.pone.0112963). 
 
-mkdir -p 100x_final_assembly
+Note: Although Flye already performs polishing, this extra step introduced a few sequence edits and was performed to comply with state of the art workflows and take advantage from the full sequencing data.
 
-circlator fixstart \
-  100x_Flye_assembly/assembly.fasta \
-  100x_final_assembly/Flye_denovo_100x
+\footnotesize
+
+```
+# pilon installed with conda
+
+base=$PWD
+smpl=SRR18210286
+thr=8
+thr2=4
+
+outfolder=100x_Flye_assembly_pilon
+mkdir -p ${outfolder} && cd ${outfolder}
+
+cp ../100x_Flye_assembly/assembly.fasta flye-asm_${smpl}.fa
+
+bwa index -p flye-asm_${smpl} flye-asm_${smpl}.fa
+bwa mem -t ${thr} flye-asm_${smpl} ../reads/SRR18210286_HiFi_gt10k_100x.fq.gz \
+  | samtools sort -@ ${thr2} -O bam -o align_flye.asm.${smpl}.bam && \
+  samtools index -@ ${thr2} align_flye.asm.${smpl}.bam
+
+# mark duplicates and filter high quality mappings for correction
+sambamba markdup -t ${thr} align_flye.asm.${smpl}.bam align_flye.asm.${smpl}_markdup.bam
+samtools view -@ ${thr2} -b -q 30 align_flye.asm.${smpl}_markdup.bam > align_filter.bam
+samtools index -@ ${thr2} align_filter.bam
+
+java -Xmx20G -jar $CONDA_PREFIX/share/pilon-1.24-0/pilon.jar \
+  --genome flye-asm_${smpl}.fa \
+  --frags align_filter.bam \
+  --fix snps,indels \
+  --output flye-polished_${smpl} \
+  --vcf
+
+cd ${base}
+```
+
+### Assembly reference scaffolding using ragtag
+
+Since denovo assembly contigs bear arbitrary names and often correspond to chromosome fragments (arms), it was decided to scaffold the Flye assemblies using the public *Saccharomyces_cerevisiae.R64-1-1* reference as guide and the **ragtag** tool [Alonge et al, 2021](https://doi.org/10.1101/2021.11.18.469135).
+
+The obtained scaffolded assemblies bear the official chromosome names where scaffolding succeeded and retain the Flye contig names for non-scaffolded contigs.
+
+```
+base=$PWD
+smpl=SRR18210286
+
+thr=8
+# since busco seem to take two threads per sample
+thr2=4
+
+######################
+# RagTag scaffolding
+######################
+
+myenv=ragtag
+conda activate ${myenv} || \
+  (echo "# the conda environment ${myenv} was not found on this machine"; \
+  echo "# please read the top part of the script!" \
+  && exit 1)
+
+outfolder=100x_Flye_assembly_ragtag
+mkdir -p ${outfolder} && cd ${outfolder}
+
+cp ../flye_${smpl}_100x-asm_pilon/flye-polished_${smpl}.fasta flye-polished_${smpl}.fa
+
+asm=flye-polished_${smpl}.fa
+reads=../raw_reads/${smpl}_merged.fq.gz
+ref=../reference/Sc.R64-1-1.fa
+minimappath=$(which minimap2)
+
+# correct
+echo "# run ragtag correction for ${smpl}"
+
+ragtag.py correct \
+  ${ref} \
+  ${asm} \
+  -t ${thr} \
+  --aligner ${minimappath} \
+  --inter \
+  -R ${reads} \
+  -T corr \
+  -w \
+  -u \
+  -o ragtag_${smpl}
+
+# scaffold
+echo "# run ragtag scaffolding for ${smpl}"
+
+ragtag.py scaffold \
+  ${ref} \
+  ragtag_${smpl}/ragtag.correct.fasta \
+  -t ${thr} \
+  --aligner ${minimappath} \
+  -w \
+  -u \
+  -o ragtag_${smpl}
+
+conda deactivate
+
+# copy final results back
+cp ragtag_${smpl}/ragtag.scaffold.fasta ragtag_scaffolds_${smpl}.fa
+
+# rename and replace long fasta headers in ragtag scaffold output
+sed -i 's/contig_\(.*\)_pilon_\(.*_.*\)_+/\1_\2/g' ragtag_scaffolds_${smpl}.fa
+sed -i 's/_RagTag//g' ragtag_scaffolds_${smpl}.fa
+sed -i 's/>contig_/>/g' ragtag_scaffolds_${smpl}.fa
+
+#################
+# mummer biplot
+#################
+
+# uses version 4 of nucmer (deactivate ragtag for that!)
+echo "# create assembly biplot for ${smpl}"
+
+mummer_biplot.sh \
+  -x ${ref} \
+  -y ragtag_scaffolds_${smpl}.fa \
+  -o ragtag_scaffolds_${smpl}-vs-R64 \
+  -t nucmer \
+  -T ${thr} \
+  -f png && mv *_mummer3-log_* ragtag_scaffolds_${smpl}-vs-R64/
+
+#########
+# QUAST
+#########
+
+myenv=quast
+conda activate ${myenv} || \
+( echo "# the conda environment ${myenv} was not found on this machine" ;
+  echo "# please read the top part of the script!" \
+  && exit 1 )
+
+quast -o quast_${smpl} \
+  -r ../reference/Sc.R64-1-1.fa \
+  -g ../reference/Sc.R64-1-1.107.gff3 \
+  -t ${thr} \
+  --min-identity=85 \
+  ../reference/Sc.R64-1-1.fa \
+  ragtag_scaffolds_${smpl}.fa
+
+conda deactivate
+
+#########
+# BUSCO
+#########
+
+# from https://busco.ezlab.org/busco_userguide.html#manage-run-parameters-in-config-files
+mkdir -p ../BUSCO_summaries_ragtag
+mkdir -p busco_${smpl} && cd busco_${smpl}
+cp ../ragtag_scaffolds_${smpl}.fa ragtag_asm.fna
+
+sudo docker run -u $(id -u) -v $(pwd):/host_mount -w /host_mount ezlabgva/busco:v5.3.2_cv1 busco \
+  --augustus \
+  --augustus_species saccharomyces_cerevisiae_S288C \
+  --mode genome \
+  -o busco_out \
+  -i ragtag_asm.fna \
+  -c ${thr2}
+
+# copy for multi-plot
+cp busco_out/short_summary.specific.saccharomycetes_odb10.busco_out.txt \
+  ../../BUSCO_summaries_ragtag/short_summary.specific.saccharomycetes_odb10.${smpl}.txt
+
+cd ${base}
+
+exit 0
 ```
 
 *[[back-to-top](#top)]*  

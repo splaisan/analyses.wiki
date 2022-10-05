@@ -50,6 +50,13 @@ wget -P reference ${baseurl}/current_fasta/saccharomyces_cerevisiae/dna/Saccharo
 wget -P reference ${baseurl}/current_fasta/saccharomyces_cerevisiae/pep/Saccharomyces_cerevisiae.R64-1-1.pep.all.fa.gz
 wget -P reference ${baseurl}/current_gff3/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz
 wget -P reference ${baseurl}/current_variation/vcf/saccharomyces_cerevisiae/saccharomyces_cerevisiae.vcf.gz
+
+# create decompressed versions with easier names
+gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz \
+  > reference/Sc.R64-1-1.fa
+
+gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz \
+  > referfence/Sc.R64-1-1.107.gff3
 ```
 
 <details>

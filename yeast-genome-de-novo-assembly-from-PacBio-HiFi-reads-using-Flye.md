@@ -29,14 +29,7 @@ This tutorial reports the de-novo assembly of the **Saccharomyces cerevisiae S28
 
 ''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
 
-@Article{pmid35511110,
-   Author="Zhang, X.  and Liu, C. G.  and Yang, S. H.  and Wang, X.  and Bai, F. W.  and Wang, Z. ",
-   Title="{{B}enchmarking of long-read sequencing, assemblers and polishers for yeast genome}",
-   Journal="Brief Bioinform",
-   Year="2022",
-   Volume="23",
-   Number="3",
-   Month="05"
+The steps of this analysis are inspired from a recent benchmarking review by **[Zhang et al](https://doi.org/10.1093/bib/bbac146)** of current assemblers and finishing tools. We selected _Flye_ for assembling the HiFi reads as it combines a good performance, good N50 contig size without too much mis-assemblies (as seen with for instance next-denovo) and ease of use.
 
 ### Reference data
 

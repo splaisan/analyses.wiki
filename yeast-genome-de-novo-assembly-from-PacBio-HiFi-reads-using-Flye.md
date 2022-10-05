@@ -56,7 +56,7 @@ gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz \
   > reference/Sc.R64-1-1.fa
 
 gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz \
-  > referfence/Sc.R64-1-1.107.gff3
+  > reference/Sc.R64-1-1.107.gff3
 ```
 
 <details>
@@ -254,8 +254,8 @@ _Quast_ []() (version 5.2.0) was used to evaluate the assembly and compare it to
 # quast installed with conda
 mkdir -p assembly_QC
 
-gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz > assembly_QC/s288c.fa
-gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz > assembly_QC/s288c.gff
+cp reference/Sc.R64-1-1.fa assembly_QC/s288c.fa
+cp reference/Sc.R64-1-1.107.gff3 assembly_QC/s288c.gff
 cp 100x_Flye_assembly/assembly.fasta assembly_QC/Flye_denovo_100x.fa
 
 cd assembly_QC

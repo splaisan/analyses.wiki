@@ -589,10 +589,13 @@ Note: One tool was not included in the _Funannotate_ pipeline, namely *GeneMark*
 
 Note: since there is no RNA-seq data for this project, _Funannotate_ annotations based on transcriptome sequencing are also absent.
 
-Note: Funannotate can be installed as detailed on the **[_nextgenusfs_ github page](https://github.com/nextgenusfs/funannotate)**.
+Note: Funannotate can be installed as detailed on the **[_nextgenusfs_ github page](https://github.com/nextgenusfs/funannotate)**. Eggnog is also required for predictions and is installed using bioconda in a separate environment (emapper-2.1.7 / Expected eggNOG DB version: 5.0.2 / Installed eggNOG DB version: 5.0.2 / Diamond version found: diamond version 2.0.15 / MMseqs2 version found: 13.45111).
+
+**Funannotate run with the final Flye assembly**
 
 ```
-# funannotate run from a docker image
+# Funannotate installed from git
+# eggnog installed with conda
 
 base=$PWD
 
@@ -671,15 +674,18 @@ gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){pri
 exit 0
 ```
 
-\normalsize
+**Funannotate run with the reference assembly**
 
-\footnotesize
+We also run Funannotate on the reference genome sequence in order to see if additional genes can be predicted there.
 
-```{bash funannotate reference, eval=FALSE}
+```
+# Funannotate installed from git
+# eggnog installed with conda
+
 ##########################################################
 # also run funannotate on the ref genome for comparison
-smpl=Sc.R64-1-1
-thr=80
+
+thr=8
 mkdir  Sc.R64-1-1_funannotate && cd Sc.R64-1-1_funannotate
 cp ../reference/Sc.R64-1-1.fa .
 

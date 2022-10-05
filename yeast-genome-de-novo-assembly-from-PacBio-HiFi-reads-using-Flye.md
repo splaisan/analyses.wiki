@@ -709,9 +709,6 @@ cp -r fun/annotate_results .
 gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){print a[1]}else print a[2]}}' \
   annotate_results/Saccharomyces_cerevisiae_${smpl}.gff3 | sort \
   > annotate_results/${smpl}-genes.txt
-
-# stop here, perform BUSCO triple plot after running the three genomes above
-exit 0
 ```
 
 The Funannogtate annotation was done on the pre-processed assembly detailed as:
@@ -740,18 +737,20 @@ cp ../reference/Sc.R64-1-1.fa .
 
 sudo /opt/biotools/funannotate/funannotate-docker clean -i Sc.R64-1-1.fa --minlen 1000 -o Sc.R64-1-1_cleaned.fa
 sudo /opt/biotools/funannotate/funannotate-docker sort -i Sc.R64-1-1_cleaned.fa -b scaffold -o Sc.R64-1-1_cleaned_sorted.fa
-sudo /opt/biotools/funannotate/funannotate-docker mask -i Sc.R64-1-1_cleaned_sorted.fa --cpus 12 -o ScaffoldedAssembly_Sc.R64-1-1.fa
+sudo /opt/biotools/funannotate/funannotate-docker mask -i Sc.R64-1-1_cleaned_sorted.fa --cpus ${thr} -o ScaffoldedAssembly_Sc.R64-1-1.fa
 
 sudo /opt/biotools/funannotate/funannotate-docker predict \
-  -i Sc.R64-1-1.fa \
+  -i ScaffoldedAssembly_Sc.R64-1-1.fa \
   -o fun \
   --species "Saccharomyces cerevisiae" --strain ${smpl} \
   --busco_seed_species "saccharomyces_cerevisiae_S288C" \
   --cpus ${thr}
 
-# accessory annotations
+# accessory annotations, added in the same folder
 
-# interproscan (takes some time)
+## interproscan (takes some time)
+# run from the local install
+
 mkdir -p iprscan_out
 interproscan.sh \
   -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
@@ -760,13 +759,14 @@ interproscan.sh \
   -cpu ${thr} \
   -d iprscan_out
 
-# eggnog-mapper
-myenv=eggnog-mapper
-source /etc/profile.d/conda.sh
-conda activate ${myenv} || \
-  ( echo "# the conda environment ${myenv} was not found on this machine" ;
-    echo "# please read the top part of the script!" \
-    && exit 1 )
+## list of databases used in the annotation
+#  [AntiFam-7.0,CDD-3.18,Coils-2.2.1,Gene3D-4.3.0,Hamap-2021_04,MobiDBLite-2.0,PANTHER-15.0,
+#   Pfam-35.0,Phobius-1.01,PIRSF-3.10,PIRSR-2021_05,PRINTS-42.0,ProSitePatterns-2022_01,
+#   ProSiteProfiles-2022_01,SFLD-4,SignalP_EUK-4.1,SignalP_GRAM_NEGATIVE-4.1,
+#   SignalP_GRAM_POSITIVE-4.1,SMART-7.1,SUPERFAMILY-1.75,TIGRFAM-15.0,TMHMM-2.0c]
+
+## eggnog-mapper
+# activate corresponding conda env
 
 mkdir -p eggnog_out
 emapper.py \
@@ -778,8 +778,6 @@ emapper.py \
   --scratch_dir . \
   --cpu ${thr} \
   --excel
-
-conda deactivate
 
 # final annotation (ignoring eggnog data!)
 sudo /opt/biotools/funannotate/funannotate-docker annotate \

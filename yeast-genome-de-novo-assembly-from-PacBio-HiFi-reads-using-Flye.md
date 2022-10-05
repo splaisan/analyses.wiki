@@ -370,8 +370,6 @@ sudo docker run -u $(id -u) -v $PWD:/busco_wd ezlabgva/busco:v5.3.2_cv1 /usr/loc
 
 ### Assembly polishing with Pilon
 
-```
-
 The contigs obtained with Flye were further polished *using the complete merged HiFi data* and the **Pilon** tool (version 1.24) [Walker et al, 2014](https://doi.org/10.1371/journal.pone.0112963). 
 
 Note: Although Flye already performs polishing, this extra step introduced a few sequence edits and was performed to comply with state of the art workflows and take advantage from the full sequencing data.
@@ -379,7 +377,9 @@ Note: Although Flye already performs polishing, this extra step introduced a few
 \footnotesize
 
 ```
-# pilon installed with conda
+# pilon installed with conda 
+# as well as bwa 0.7.17-r1188, sambamba 0.8.2, and samtools 1.15
+# install samtools with 'conda install -c conda-forge -c bioconda samtools' to get the right openssl installed
 
 base=$PWD
 smpl=SRR18210286
@@ -396,8 +396,10 @@ bwa mem -t ${thr} flye-asm_${smpl} ../reads/SRR18210286_HiFi_gt10k_100x.fq.gz \
   | samtools sort -@ ${thr2} -O bam -o align_flye.asm.${smpl}.bam && \
   samtools index -@ ${thr2} align_flye.asm.${smpl}.bam
 
-# mark duplicates and filter high quality mappings for correction
+# mark duplicates
 sambamba markdup -t ${thr} align_flye.asm.${smpl}.bam align_flye.asm.${smpl}_markdup.bam
+
+# filter high quality mappings for correction
 samtools view -@ ${thr2} -b -q 30 align_flye.asm.${smpl}_markdup.bam > align_filter.bam
 samtools index -@ ${thr2} align_filter.bam
 
@@ -410,6 +412,8 @@ java -Xmx20G -jar $CONDA_PREFIX/share/pilon-1.24-0/pilon.jar \
 
 cd ${base}
 ```
+
+*[[back-to-top](#top)]* 
 
 ### Assembly reference scaffolding using ragtag
 

@@ -55,6 +55,9 @@ wget -P reference ${baseurl}/current_variation/vcf/saccharomyces_cerevisiae/sacc
 gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz \
   > reference/Sc.R64-1-1.fa
 
+gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.pep.all.fa.gz \
+  > reference/Sc.R64-1-1_proteins.fa
+
 gunzip -c reference/Saccharomyces_cerevisiae.R64-1-1.107.gff3.gz \
   > reference/Sc.R64-1-1.107.gff3
 ```
@@ -730,6 +733,7 @@ We also run Funannotate on the reference genome sequence in order to see if addi
 ##########################################################
 # also run funannotate on the ref genome for comparison
 
+smpl=s288c
 thr=8
 mkdir  Sc.R64-1-1_funannotate && cd Sc.R64-1-1_funannotate
 cp ../reference/Sc.R64-1-1.fa .
@@ -739,7 +743,7 @@ sudo /opt/biotools/funannotate/funannotate-docker sort -i Sc.R64-1-1_cleaned.fa 
 sudo /opt/biotools/funannotate/funannotate-docker mask -i Sc.R64-1-1_cleaned_sorted.fa --cpus 12 -o ScaffoldedAssembly_Sc.R64-1-1.fa
 
 sudo /opt/biotools/funannotate/funannotate-docker predict \
-  -i ScaffoldedAssembly_Sc.R64-1-1.fa \
+  -i Sc.R64-1-1.fa \
   -o fun \
   --species "Saccharomyces cerevisiae" --strain ${smpl} \
   --busco_seed_species "saccharomyces_cerevisiae_S288C" \

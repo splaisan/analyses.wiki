@@ -13,6 +13,7 @@
 * **[[QC of the resulting reads](#qc-of-the-resulting-reads)]**
 * **[[De Novo assembly of the reads using Flye](#de-novo-assembly-of-the-reads-using-flye)]**
 * **[[QC of the assembly and comparison to s288c](#qc-of-the-assembly-and-comparison-to-s288c)]**
+* **[[Assembly polishing with Pilon](#assembly-polishing-with-pilon)]**
 * **[[Assembly reference scaffolding](#assembly-reference-scaffolding)]**
 * **[[Add gene annotations to the final assembly using Funannotate](#add-gene-annotations-to-the-final-assembly-using-funannotate)]**
 

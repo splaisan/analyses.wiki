@@ -15,7 +15,7 @@
 * **[[QC of the assembly and comparison to s288c](#qc-of-the-assembly-and-comparison-to-s288c)]**
 * **[[Assembly polishing with Pilon](#assembly-polishing-with-pilon)]**
 * **[[Assembly reference scaffolding with Ragtag](#assembly-reference-scaffolding-with-ragtag)]**
-* **[[Compare the corrected and scaffolded assembly to the reference](compare-the-corrected-and-scaffolded-assembly-to-the-reference)]**
+* **[[Compare the corrected and scaffolded assembly to the reference](#compare-the-corrected-and-scaffolded-assembly-to-the-reference)]**
 * **[[Add gene annotations to the final assembly using Funannotate](#add-gene-annotations-to-the-final-assembly-using-funannotate)]**
 
 **[[Conclusion](#conclusion)]**
@@ -442,7 +442,7 @@ cp ../100x_Flye_assembly_pilon/flye-polished_${smpl}.fasta flye-polished_${smpl}
 
 asm=flye-polished_${smpl}.fa
 reads=../reads/SRR18210286_HiFi_gt10k_100x.fq.gz
-ref=../reference/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
+ref=../reference/Sc.R64-1-1.fa
 minimappath=$(which minimap2)
 
 # correct
@@ -481,14 +481,32 @@ sed -i 's/_RagTag//g' ragtag_scaffolds_${smpl}.fa
 sed -i 's/>contig_/>/g' ragtag_scaffolds_${smpl}.fa
 ```
 
+*[[back-to-top](#top)]*  
+
 ### Compare the corrected and scaffolded assembly to the reference
 
+The resulting 'final assembly' is compared to the reference as done with the primary assembly to detect any introduced biases (eg translocations and large misassemblies)
+
 ```
+# mummer4, quast, installed with conda
+# busco run from docker image
+# mummer_biplot.sh from our git: https://github.com/Nucleomics-VIB/ngs-tools/blob/master/mummer_biplot.sh
+
+## run in the ragtag outfolder
+
+smpl=SRR18210286
+
+thr=8
+# since busco seem to take two threads per sample
+thr2=4
+
 #################
 # mummer biplot
 #################
 
-# uses version 4 of nucmer (deactivate ragtag for that!)
+conda deactivate
+conda activate mummer4
+
 echo "# create assembly biplot for ${smpl}"
 
 mummer_biplot.sh \
@@ -499,22 +517,25 @@ mummer_biplot.sh \
   -T ${thr} \
   -f png && mv *_mummer3-log_* ragtag_scaffolds_${smpl}-vs-R64/
 
+conda deactivate
+
 #########
 # QUAST
 #########
 
-myenv=quast
-conda activate ${myenv} || \
-( echo "# the conda environment ${myenv} was not found on this machine" ;
-  echo "# please read the top part of the script!" \
-  && exit 1 )
+conda activate quast
+
+ref=../reference/Sc.R64-1-1.fa
+gff3=../reference/Sc.R64-1-1.107.gff3
 
 quast -o quast_${smpl} \
-  -r ../reference/Sc.R64-1-1.fa \
-  -g ../reference/Sc.R64-1-1.107.gff3 \
+  -r ${ref} \
+  -g ${gff3} \
   -t ${thr} \
   --min-identity=85 \
-  ../reference/Sc.R64-1-1.fa \
+  -l "s288c, Flye-primary, Flye-final" \
+  ${ref} \
+  ../100x_Flye_assembly/assembly.fasta \
   ragtag_scaffolds_${smpl}.fa
 
 conda deactivate
@@ -544,6 +565,15 @@ cd ${base}
 
 exit 0
 ```
+
+**pairwise alignment of the final assembly with the reference**
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_final-asm_mummer_biplot.png?raw=true)
+
+**Quast results for the primary and final assembly compared to the reference**
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/s288c_final-asm_quast.png?raw=true)
+
 
 *[[back-to-top](#top)]*  
 

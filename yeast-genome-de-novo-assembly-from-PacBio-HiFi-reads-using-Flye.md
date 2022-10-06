@@ -814,7 +814,7 @@ emapper.py \
   --cpu ${thr} \
   --excel
 
-# final annotation (ignoring eggnog data!)
+# final annotation
 sudo /opt/biotools/funannotate/funannotate-docker annotate \
   -i fun2 \
   --busco_db "dikarya" \

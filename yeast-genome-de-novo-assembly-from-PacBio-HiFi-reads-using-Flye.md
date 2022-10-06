@@ -821,7 +821,7 @@ gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){pri
   > annotate_results/${smpl}-genes.txt
 ```
 
-**Compare Funannotate results
+**Compare Funannotate results**
 
 ```
 mkdir -p funannotate_compare && cd funannotate_compare

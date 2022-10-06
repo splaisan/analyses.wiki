@@ -706,6 +706,7 @@ sudo /opt/biotools/funannotate/funannotate-docker annotate \
   --busco_db "dikarya" \
   --iprscan iprscan_out/Saccharomyces_cerevisiae_${smpl}.proteins.fa.xml \
   --eggnog eggnog_out/eggnog.emapper.annotations \
+  --sbt ${smpl}_gbk_template.txt \
   --cpus ${thr}
 
 # duplicate final folder locally
@@ -820,6 +821,7 @@ sudo /opt/biotools/funannotate/funannotate-docker annotate \
   --busco_db "dikarya" \
   --iprscan iprscan_out/Saccharomyces_cerevisiae_${smpl}.proteins.fa.xml \
   --eggnog eggnog_out/eggnog.emapper.annotations \
+  --sbt ${smpl}_gbk_template.txt \
   --cpus ${thr}
 
 # duplicate final folder locally

@@ -20,6 +20,8 @@
 
 **[[Conclusion](#conclusion)]**
 
+**[[Command help](#command-help)]**
+
 <hr>
 
 
@@ -1021,3 +1023,5 @@ Optional:
   --no-progress        Do not print progress to stdout for long sub jobs
 ```
 </details>
+
+*[[back-to-top](#top)]*  

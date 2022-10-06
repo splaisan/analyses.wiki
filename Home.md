@@ -13,6 +13,6 @@
 * [Lift-Over CNDB chicken variants to the latest assembly build](Lift-over-CNDB-chicken-variants-to-the-latest-assembly-build)
 * [Bacterial genome de-novo assembly from PacBio HiFi-reads using Flye](Bacterial-genome-de-novo-assembly-from-PacBio-HiFi-reads-using-Flye)
 * [Yeast genome de-novo assembly from PacBio HiFi-reads using Flye](https://github.com/splaisan/analyses/wiki/yeast-genome-de-novo-assembly-from-PacBio-HiFi-reads-using-Flye)
-* [[Chicken paired-end variant analysis with GATK4)](https://github.com/splaisan/analyses/wiki/Chicken-paired-end-variant-analysis-with-GATK4)
+* [Chicken paired-end variant analysis with GATK4](https://github.com/splaisan/analyses/wiki/Chicken-paired-end-variant-analysis-with-GATK4)
 * [PacBio Sequel-IIe 16S SSU analysis §](https://github.com/Nucleomics-VIB/16S_analysis_pipeline/wiki/PacBio-Sequel-IIe-16S-SSU-analysis)
 (§)at work

@@ -859,3 +859,165 @@ This concludes this overview of denovo assembly steps of a yeast genome.
 This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if successful, can accommodate 8-12 barcoded yeast genomes.
 
 *[[back-to-top](#top)]*  
+
+## Command help
+
+You will find below the help page for the main commands used in this report. Additional commands will allow defining some of the arguments in case you do not recycle this tutorial for a yeast but instead for another organism. As always, reading the full online documentation is highly recommended.
+
+<details>
+  <summary>command help for funannotate</summary>
+  
+```
+Usage:       funannotate <command> <arguments>
+version:     1.8.14
+
+Description: Funannotate is a genome prediction, annotation, and comparison pipeline.
+
+Commands:
+  clean       Find/remove small repetitive contigs
+  sort        Sort by size and rename contig headers
+  mask        Repeatmask genome assembly
+
+  train       RNA-seq mediated training of Augustus/GeneMark
+  predict     Run gene prediction pipeline
+  fix         Fix annotation errors (generate new GenBank file)
+  update      RNA-seq/PASA mediated gene model refinement
+  remote      Partial functional annotation using remote servers
+  iprscan     InterProScan5 search (Docker or local)
+  annotate    Assign functional annotation to gene predictions
+  compare     Compare funannotated genomes
+
+  util        Format conversion and misc utilities
+  setup       Setup/Install databases
+  test        Download/Run funannotate installation tests
+  check       Check Python, Perl, and External dependencies [--show-versions]
+  species     list pre-trained Augustus species
+  database    Manage databases
+  outgroups   Manage outgroups for funannotate compare
+
+Written by Jon Palmer (2016-2019) nextgenusfs@gmail.com
+```
+</details>
+
+<details>
+  <summary>command help for funannotate predict</summary>
+  
+```
+Usage:       funannotate predict <arguments>
+version:     1.8.14
+
+Description: Script takes genome multi-fasta file and a variety of inputs to do a comprehensive whole
+             genome gene prediction.  Uses AUGUSTUS, GeneMark, Snap, GlimmerHMM, BUSCO, EVidence Modeler,
+             tbl2asn, tRNAScan-SE, Exonerate, minimap2.
+Required:
+  -i, --input              Genome multi-FASTA file (softmasked repeats)
+  -o, --out                Output folder name
+  -s, --species            Species name, use quotes for binomial, e.g. "Aspergillus fumigatus"
+
+Optional:
+  -p, --parameters         Ab intio parameters JSON file to use for gene predictors
+  --isolate                Isolate name, e.g. Af293
+  --strain                 Strain name, e.g. FGSCA4
+  --name                   Locus tag name (assigned by NCBI?). Default: FUN_
+  --numbering              Specify where gene numbering starts. Default: 1
+  --maker_gff              MAKER2 GFF file. Parse results directly to EVM.
+  --pasa_gff               PASA generated gene models. filename:weight
+  --other_gff              Annotation pass-through to EVM. filename:weight
+  --rna_bam                RNA-seq mapped to genome to train Augustus/GeneMark-ET
+  --stringtie              StringTie GTF result
+  -w, --weights            Ab-initio predictor and EVM weight. Example: augustus:2 or pasa:10
+  --augustus_species       Augustus species config. Default: uses species name
+  --min_training_models    Minimum number of models to train Augustus. Default: 200
+  --genemark_mode          GeneMark mode. Default: ES [ES,ET]
+  --genemark_mod           GeneMark ini mod file
+  --busco_seed_species     Augustus pre-trained species to start BUSCO. Default: anidulans
+  --optimize_augustus      Run 'optimze_augustus.pl' to refine training (long runtime)
+  --busco_db               BUSCO models. Default: dikarya. `funannotate outgroups --show_buscos`
+  --organism               Fungal-specific options. Default: fungus. [fungus,other]
+  --ploidy                 Ploidy of assembly. Default: 1
+  -t, --tbl2asn            Assembly parameters for tbl2asn. Default: "-l paired-ends"
+  -d, --database           Path to funannotate database. Default: $FUNANNOTATE_DB
+
+  --protein_evidence       Proteins to map to genome (prot1.fa prot2.fa uniprot.fa). Default: uniprot.fa
+  --protein_alignments     Pre-computed protein alignments in GFF3 format
+  --p2g_pident             Exonerate percent identity. Default: 80
+  --p2g_diamond_db         Premade diamond genome database for protein2genome mapping
+  --p2g_prefilter          Pre-filter hits software selection. Default: diamond [tblastn]
+  --transcript_evidence    mRNA/ESTs to align to genome (trans1.fa ests.fa trinity.fa). Default: none
+  --transcript_alignments  Pre-computed transcript alignments in GFF3 format
+  --augustus_gff           Pre-computed AUGUSTUS GFF3 results (must use --stopCodonExcludedFromCDS=False)
+  --genemark_gtf           Pre-computed GeneMark GTF results
+  --trnascan               Pre-computed tRNAscanSE results
+
+  --min_intronlen          Minimum intron length. Default: 10
+  --max_intronlen          Maximum intron length. Default: 3000
+  --soft_mask              Softmasked length threshold for GeneMark. Default: 2000
+  --min_protlen            Minimum protein length. Default: 50
+  --repeats2evm            Use repeats in EVM consensus model building
+  --keep_evm               Keep existing EVM results (for rerunning pipeline)
+  --evm-partition-interval Min length between genes to make a partition: Default: 1500
+  --no-evm-partitions      Do not split contigs into partitions
+  --repeat_filter          Repetitive gene model filtering. Default: overlap blast [overlap,blast,none]
+  --keep_no_stops          Keep gene models without valid stops
+  --SeqCenter              Sequencing facilty for NCBI tbl file. Default: CFMR
+  --SeqAccession           Sequence accession number for NCBI tbl file. Default: 12345
+  --force                  Annotated unmasked genome
+  --cpus                   Number of CPUs to use. Default: 2
+  --no-progress            Do not print progress to stdout for long sub jobs
+  --tmpdir                 Volume/location to write temporary files. Default: /tmp
+  --header_length          Maximum length of FASTA headers. Default: 16
+
+ENV Vars:  If not specified at runtime, will be loaded from your $PATH
+  --EVM_HOME
+  --AUGUSTUS_CONFIG_PATH
+  --GENEMARK_PATH
+  --BAMTOOLS_PATH
+```
+</details>
+
+<details>
+  <summary>command help for funannotate annotate</summary>
+  
+```
+Usage:       funannotate annotate <arguments>
+version:     1.8.14
+
+Description: Script functionally annotates the results from funannotate predict.  It pulls
+             annotation from PFAM, InterPro, EggNog, UniProtKB, MEROPS, CAZyme, and GO ontology.
+
+Required:
+  -i, --input          Folder from funannotate predict
+    or
+  --genbank            Genome in GenBank format
+  -o, --out            Output folder for results
+    or
+  --gff                Genome GFF3 annotation file
+  --fasta              Genome in multi-fasta format
+  -s, --species        Species name, use quotes for binomial, e.g. "Aspergillus fumigatus"
+  -o, --out            Output folder for results
+
+Optional:
+  --sbt                NCBI submission template file. (Recommended)
+  -a, --annotations    Custom annotations (3 column tsv file)
+  -m, --mito-pass-thru Mitochondrial genome/contigs. append with :mcode
+  --eggnog             Eggnog-mapper annotations file (if NOT installed)
+  --antismash          antiSMASH secondary metabolism results (GBK file from output)
+  --iprscan            InterProScan5 XML file
+  --phobius            Phobius pre-computed results (if phobius NOT installed)
+  --signalp            SignalP pre-computed results (-org euk -format short)
+  --isolate            Isolate name
+  --strain             Strain name
+  --rename             Rename GFF gene models with locus_tag from NCBI.
+  --fix                Gene/Product names fixed (TSV: GeneID    Name    Product)
+  --remove             Gene/Product names to remove (TSV: Gene  Product)
+  --busco_db           BUSCO models. Default: dikarya
+  -t, --tbl2asn        Additional parameters for tbl2asn. Default: "-l paired-ends"
+  -d, --database       Path to funannotate database. Default: $FUNANNOTATE_DB
+  --force              Force over-write of output folder
+  --cpus               Number of CPUs to use. Default: 2
+  --tmpdir             Volume/location to write temporary files. Default: /tmp
+  --p2g                protein2genome pre-computed results
+  --header_length      Maximum length of FASTA headers. Default: 16
+  --no-progress        Do not print progress to stdout for long sub jobs
+```
+</details>

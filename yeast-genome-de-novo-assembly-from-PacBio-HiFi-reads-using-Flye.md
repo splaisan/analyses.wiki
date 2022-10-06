@@ -867,7 +867,7 @@ This workflow can be easily adapted to support multiple samples as obtained from
 You will find below the help page for the main commands used in this report. Additional commands will allow defining some of the arguments in case you do not recycle this tutorial for a yeast but instead for another organism. As always, reading the full online documentation is highly recommended.
 
 <details>
-  <summary>command help for BUSCO</summary>
+  <summary>command help for Flye</summary>
   
 ```
 usage: flye (--pacbio-raw | --pacbio-corr | --pacbio-hifi | --nano-raw |
@@ -944,6 +944,7 @@ assembly by specifying --asm-coverage and --genome-size options. Typically,
 
 You can run Flye polisher as a standalone tool using
 --polish-target option.
+```
 </details>
 
 <details>

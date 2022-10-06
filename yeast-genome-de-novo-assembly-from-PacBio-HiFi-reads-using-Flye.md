@@ -674,7 +674,7 @@ sudo /opt/biotools/funannotate/funannotate-docker predict \
 
 mkdir -p iprscan_out
 interproscan.sh \
-  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  -i fun1/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
   -f gff3,xml,tsv \
   -dp \
   -cpu ${thr} \
@@ -691,7 +691,7 @@ interproscan.sh \
 
 mkdir -p eggnog_out
 emapper.py \
-  -i fun/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
+  -i fun1/predict_results/Saccharomyces_cerevisiae_${smpl}.proteins.fa \
   --itype proteins \
   --output_dir eggnog_out \
   -o eggnog \
@@ -700,15 +700,16 @@ emapper.py \
   --cpu ${thr} \
   --excel
 
-# final annotation (ignoring eggnog data!)
+# final annotation
 sudo /opt/biotools/funannotate/funannotate-docker annotate \
-  -i fun \
+  -i fun1 \
+  --busco_db "dikarya" \
   --iprscan iprscan_out/Saccharomyces_cerevisiae_${smpl}.proteins.fa.xml \
   --eggnog eggnog_out/eggnog.emapper.annotations \
   --cpus ${thr}
 
 # duplicate final folder locally
-cp -r fun/annotate_results .
+cp -r fun1/annotate_results .
 
 # extract all annotated gene names
 gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){print a[1]}else print a[2]}}' \
@@ -816,6 +817,7 @@ emapper.py \
 # final annotation (ignoring eggnog data!)
 sudo /opt/biotools/funannotate/funannotate-docker annotate \
   -i fun2 \
+  --busco_db "dikarya" \
   --iprscan iprscan_out/Saccharomyces_cerevisiae_${smpl}.proteins.fa.xml \
   --eggnog eggnog_out/eggnog.emapper.annotations \
   --cpus ${thr}

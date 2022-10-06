@@ -657,8 +657,13 @@ sudo /opt/biotools/funannotate/funannotate-docker mask -i flye.genome.cleaned.fa
 # run funannotate
 sudo /opt/biotools/funannotate/funannotate-docker predict \
   -i FlyeScaffoldedAssembly_${smpl}.fa \
-  -o fun \
-  --species "Saccharomyces cerevisiae" --strain ${smpl} \
+  -o fun1 \
+  --species "Saccharomyces cerevisiae" \
+  --strain ${smpl} \
+  --organism fungus \
+  --name "FUN1_" \
+  --ploidy 1 \
+  --busco_db "dikarya" \
   --busco_seed_species "saccharomyces_cerevisiae_S288C" \
   --cpus ${thr}
 
@@ -766,9 +771,12 @@ sudo /opt/biotools/funannotate/funannotate-docker mask -i Sc.R64-1-1_cleaned_sor
 sudo /opt/biotools/funannotate/funannotate-docker predict \
   -i ScaffoldedAssembly_Sc.R64-1-1.fa \
   -o fun2 \
-  --name "Fun2_"
   --species "Saccharomyces cerevisiae" \
   --strain ${smpl} \
+  --organism fungus \
+  --name "FUN2_" \
+  --ploidy 1 \
+  --busco_db "dikarya" \
   --busco_seed_species "saccharomyces_cerevisiae_S288C" \
   --cpus ${thr}
 

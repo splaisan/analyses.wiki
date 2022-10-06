@@ -718,13 +718,15 @@ gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){pri
   > annotate_results/${smpl}-genes.txt
 ```
 
-The Funannogtate annotation was done on the pre-processed assembly detailed as:
+The Funannotate annotation was done on the pre-processed assembly detailed as:
 
 ```
 num scaffolds: 36
 assembly size: 12,618,341 bp
 masked repeats: 527,761 bp (4.18%)
 ```
+
+*[[top of current section](#add-gene-annotations-to-the-final-assembly-using-funannotate)]*
 
 **final Funannotate results can be found in the annotate_results subfolder**
 
@@ -832,6 +834,8 @@ gawk 'BEGIN{FS="\t"; OFS="\t"}{if($3=="gene") {split($9,a,";"); if(a[2]==""){pri
   annotate_results/Saccharomyces_cerevisiae_${smpl}.gff3 | sort \
   > annotate_results/${smpl}-genes.txt
 ```
+
+*[[top of current section](#add-gene-annotations-to-the-final-assembly-using-funannotate)]*
 
 **Compare Funannotate results**
 

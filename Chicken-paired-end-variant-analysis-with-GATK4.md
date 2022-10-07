@@ -226,7 +226,7 @@ conda deactivate
 
 Additional QC was done after sorting the mappings and computing genome coverage computer for each reference chromosome.
 
-````
+```
 cd bwa_mappings
 
 # sort mappings and index
@@ -243,9 +243,11 @@ parallel --plus \
   ::: *_srt.bam 
 ```
 
+**Coverage plots**
+
 Coverage data was used to produce the next plot summarizing the four genomes.
 
-```{r plot coverage, eval=FALSE}
+```
 library("readr")
 library("ggplot2")
 

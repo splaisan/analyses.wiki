@@ -205,9 +205,8 @@ done
 
 ### QC of the read mappings
 
-After mapping, basic metrics were obtained using samtools flagstat [@Li2009] (samtools version 1.16.1) and plotted using *multiQC* \footnote{\url{https://multiqc.info/}}, showing good sequencing quality.
+After mapping, basic metrics were obtained using _samtools flagstat_ (samtools version 1.16.1) and plotted using _multiQC_, showing good sequencing quality.
 
-\footnotesize
 
 ```{bash multiqc bwa mappings, eval=FALSE}
 myenv=multiqc

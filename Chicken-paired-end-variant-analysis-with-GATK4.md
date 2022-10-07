@@ -68,8 +68,18 @@ java -jar $PICARD/picard.jar CreateSequenceDictionary \
       O=reference/GRCg7b.dict
 
 # add .genome file for IGV
-awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa \
+awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa.fai \
   > reference/GRCg7b.genome
+
+# create 100kb intervals in BED format
+bedtools makewindows -g reference/GRCg7b.genome -w 100000 \
+  > reference/GRCg7b_1OOk_windows.bed
+
+# convert windows to IntervalList
+java -jar $PICARD/picard.jar BedToIntervalList \
+      I=reference/GRCg7b_1OOk_windows.bed \
+      O=reference/GRCg7b_1OOk.interval_list \
+      SD=reference/GRCg7b.dict
 
 # index the genome annotation file
 gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz \

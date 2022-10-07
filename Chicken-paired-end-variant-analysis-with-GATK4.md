@@ -82,15 +82,15 @@ split -n l/40 \
   reference/GRCg7b_1OOk_windows.bed \
   reference/bed_parts/list_
 
-# convert windows to IntervalList
+# convert 40 windows to 40 IntervalList
 mkdir -p reference/IntervalLists
-for bedpart in reference/bed_parts/list_*; do
-pfx=$(basename ${bedpart})
-java -jar $PICARD/picard.jar BedToIntervalList \
-      I=${bedpart} \
-      O=$IntervalLists/${pfx}.interval_list \
-      SD=reference/GRCg7b.dict
-done
+
+parallel --plus -j 8 \
+  "java -jar $PICARD/picard.jar BedToIntervalList \
+    I={} \
+    O=reference/IntervalLists/{/.}.interval_list \
+    SD=reference/GRCg7b.dict" \
+  ::: reference/bed_parts/*
 
 # index the genome annotation file
 gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz \

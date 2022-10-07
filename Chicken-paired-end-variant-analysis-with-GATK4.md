@@ -8,10 +8,86 @@
 
 * **[[Reference Data](#reference-data)]**
 
+''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
+
+We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by **[Ryan Wick](https://twitter.com/rrwick)** (also author of several excellent tools including _Filtlong_, _unicycler_, _bandage_, among others) 
+
+### Reference data
+
+A number of files were imported in order to perform variant analysis against the current chicken reference genome (Gallus gallus). We conventionally use **[Ensembl reference data](https://www.ensembl.org/Gallus_gallus/Info/Index)**.
+
+(base URL: http://ftp.ensembl.org/pub/release-107/)
+* genome: [GCF_000005845.2_ASM584v2_genomic.fna.gz](http://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz)
+* annotations: [GCF_000005845.2_ASM584v2_genomic.gff.gz](http://ftp.ensembl.org/pub/release-107/gff3/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz)
+
+```
+mkdir -p reference
+
+baseurl="http://ftp.ensembl.org/pub/release-107/"
+wget -P reference ${baseurl}/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz
+wget -P reference ${baseurl}/gff3/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz
+
+# rename and index the reference genome
+gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz \
+  > reference/GRCg7b.fa
+
+samtools faidx reference/GRCg7b.fa
+
+# add dictionary for GATK/Picard
+java -jar $PICARD/picard.jar CreateSequenceDictionary \
+      R=reference/GRCg7b.fa \
+      O=reference/GRCg7b.dict
+
+# add .genome file for IGV
+awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa \
+  > reference/GRCg7b.genome
+
+# index the genome annotation file
+gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz \
+  > reference/GRCg7b.gff3
+
+# create BWA index for mapping
+bwa index -p GRCg7b GRCg7b.fa
+```
+
+These files will be used at later stages.
+
+*[[back-to-top](#top)]*  
+
+
 **[[Analysis & Results](#analysis--results)]**
 
 * **[[Raw read data](#raw-read-data)]**
 
+The first genome data comes from a chinese chicken sequencing project (WGS of Gallus gallus:adult male chicken)
+
+[SRR17149558](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR17149558)]
+
+Two additional datasets come from the SRA project PRJNA786391 PRJEB39275 (234 Ethiopian chicken genomes)
+
+[ERR4896287](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4896287)
+[ERR4452825](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452825)
+
+The read data was downloaded from the SRA with the following code and sra-tools version 3.0.0
+
+```
+# sra_tools installed with conda
+mkdir -p sra rawreads
+thr=16
+
+# fetch SRA formatted data
+for sraid in SRR17149558 ERR4896287 ERR4452825; do
+prefetch --max-size 30G -O sra ${sraid}
+
+# convert to paired fastq
+fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
+  bgzip -@ ${thr} rawreads/${sraid}*.fastq
+
+done
+
+# resulting in a sets of paired reads:
+
+```
 **[[Conclusion](#conclusion)]**
 
 <hr>

@@ -253,10 +253,10 @@ mkdir -p chr_coverage
 
 # sort mappings and index
 thr=20
+maxmem="10G"
 parallel --plus \
   -j 4 \
-  "samtools sort -@ ${thr} -m 10G {} > {= s:.*/::; s:_rawmappings.bam:_srt.bam: =} \
-  && samtools index -@ 4 {= s:.*/::; s:_rawmappings.bam:_srt.bam: =}" \
+  "samtools sort -@ ${thr} -m ${maxmem} --write-index {} > {= s:.*/::; s:_rawmappings.bam:_srt.bam: =}" \
   ::: *_rawmappings.bam 
 
 # compute coverage

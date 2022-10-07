@@ -148,6 +148,19 @@ parallel -j 8 --plus "fastqc -o fastqc_out {}" ::: *.fastq.gz
 multiqc -i "samtools flagstat" -o multiqc_fastqc fastqc_out
 ```
 
+**samtools flagstats results**
+
+| Sample Name   | % Dups | % GC | M Seqs |
+|---------------|--------|------|--------|
+| ERR4452821_1  |  8.8%  |  42% |  97.3  |
+| ERR4452821_2  |  7.1%  |  43% |  97.3  |
+| ERR4452825_1  |  20.4% |  41% |  101.8 |
+| ERR4452825_2  |  16.2% |  43% |  101.8 |
+| ERR4896287_1  |  7.0%  |  43% |  157.4 |
+| ERR4896287_2  |  6.5%  |  44% |  157.4 |
+| SRR17149558_1 |  4.8%  |  43% |  24.6  |
+| SRR17149558_2 |  6.1%  |  43% |  24.6  |
+
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 
 *[[back-to-top](#top)]* 

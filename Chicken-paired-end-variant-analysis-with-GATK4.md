@@ -8,9 +8,30 @@
 
 * **[[Reference Data](#reference-data)]**
 
+**[[Analysis & Results](#analysis--results)]**
+
+* **[[Raw read data](#raw-read-data)]**
+
+**[[Conclusion](#conclusion)]**
+
+<hr>
+
+
+## Aim
+
+This tutorial reports the variant analysis of a **Gallus gallus** genome using paired-end reads and the GATK4 pipeline. 
+
 ''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
 
 We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by **[Ryan Wick](https://twitter.com/rrwick)** (also author of several excellent tools including _Filtlong_, _unicycler_, _bandage_, among others) 
+
+*[[back-to-top](#top)]* 
+
+## Resources
+
+''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
+
+*[[back-to-top](#top)]* 
 
 ### Reference data
 
@@ -61,19 +82,15 @@ These files will be used at later stages.
 
 *[[back-to-top](#top)]*  
 
-
-**[[Analysis & Results](#analysis--results)]**
-
-* **[[Raw read data](#raw-read-data)]**
-
-The first genome data comes from a chinese chicken sequencing project (WGS of Gallus gallus:adult male chicken)
+The first genome data comes from a chinese chicken sequencing project (WGS of Gallus gallus:adult male chicken) and was sequenced at a relatively low depth.
 
 [SRR17149558](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR17149558)]
 
-Two additional datasets come from the SRA project PRJNA786391 PRJEB39275 (234 Ethiopian chicken genomes)
+Three additional datasets come from the SRA project PRJNA786391 PRJEB39275 (234 Ethiopian chicken genomes)
 
-[ERR4896287](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4896287)
-[ERR4452825](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452825)
+* [ERR4896287](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4896287)
+* [ERR4452825](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452825)
+* [ERR4452821](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452821)
 
 The read data was downloaded from the SRA with the following code and sra-tools version 3.0.0
 
@@ -83,18 +100,29 @@ mkdir -p sra rawreads
 thr=16
 
 # fetch SRA formatted data
-for sraid in SRR17149558 ERR4896287 ERR4452825; do
+for sraid in SRR17149558 ERR4896287 ERR4452825 ERR4452821; do
 prefetch --max-size 30G -O sra ${sraid}
 
 # convert to paired fastq
-fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra && \
-  bgzip -@ ${thr} rawreads/${sraid}*.fastq
+fasterq-dump -e ${thr} -O rawreads -S sra/${sraid}/${sraid}.sra
 
 done
 
-# resulting in a sets of paired reads:
+# compress with 64 threads to reduce sizes
+parallel -j 8 --plus bgzip -@ 8 {} ::: rawreads/*.fastq
 
+# resulting in a 4 sets of paired reads:
 ```
+
+| sample    | read1 count |
+|-----------|-------------|
+|SRR17149558|  24,582,495 |
+|ERR4452821 | 194,588,258 |
+|ERR4452825 | 101,792,539 |
+|ERR4896287 | 157,424,722 |
+
+
+
 **[[Conclusion](#conclusion)]**
 
 <hr>

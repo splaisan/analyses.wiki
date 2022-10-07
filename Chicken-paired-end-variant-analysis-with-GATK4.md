@@ -136,7 +136,7 @@ mkdir -p fastqc_out
 parallel -j 8 --plus "fastqc -o fastqc_out {}" ::: *.fastq.gz
 
 # run multiqc on the fastqc results
-multiqc -i "samtools flagstat" -o multiqc_fastqc fastqc_out
+multiqc -i "fastqc results" -o multiqc_fastqc fastqc_out
 ```
 
 | Sample Name   | % Dups | % GC | M Seqs |raw-cvg|

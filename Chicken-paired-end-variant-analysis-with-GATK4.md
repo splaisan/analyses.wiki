@@ -243,7 +243,7 @@ After mapping, basic metrics were obtained using _samtools flagstat_ (samtools v
 multiqc -i "BWA mem mappings" -o bwa_mappings/multiqc_bwa_mappings bwa_mappings
 ```
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_bwamapping_multiqc.png?raw=true)
 
 Additional QC was done after sorting the mappings and computing genome coverage for each reference chromosome with _samtools coverage_.
 

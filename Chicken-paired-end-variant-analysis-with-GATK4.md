@@ -126,16 +126,9 @@ done
 parallel -j 8 --plus bgzip -@ 8 {} ::: rawreads/*.fastq
 ```
 
-**150bp read count and raw coverage of the 4 samples**
-
-| sample    | read1 count | read2 count | raw cvg |
-|-----------|-------------|-------------|---------|
-|SRR17149558|  24,582,495 |  24,582,495 | 6.1x    |
-|ERR4452821 | 194,588,258 | 194,588,258 | 48x     |
-|ERR4452825 | 101,792,539 | 101,792,539 | 25x     |
-|ERR4896287 | 157,424,722 | 157,424,722 | 39x     |
-
 **fastQC on the raw reads**
+
+The results of the samtools flagstat and fastqc analyses is reported next.
 
 ```
 cd rawreads
@@ -150,16 +143,18 @@ multiqc -i "samtools flagstat" -o multiqc_fastqc fastqc_out
 
 **samtools flagstats results**
 
-| Sample Name   | % Dups | % GC | M Seqs |
-|---------------|--------|------|--------|
-| ERR4452821_1  |  8.8%  |  42% |  97.3  |
-| ERR4452821_2  |  7.1%  |  43% |  97.3  |
-| ERR4452825_1  |  20.4% |  41% |  101.8 |
-| ERR4452825_2  |  16.2% |  43% |  101.8 |
-| ERR4896287_1  |  7.0%  |  43% |  157.4 |
-| ERR4896287_2  |  6.5%  |  44% |  157.4 |
-| SRR17149558_1 |  4.8%  |  43% |  24.6  |
-| SRR17149558_2 |  6.1%  |  43% |  24.6  |
+| Sample Name   | % Dups | % GC | M Seqs |raw-cvg|
+|---------------|--------|------|--------|-------|
+| ERR4452821_1  |  8.8%  |  42% |  97.3  |       |
+| ERR4452821_2  |  7.1%  |  43% |  97.3  | 48x   |
+| ERR4452825_1  |  20.4% |  41% |  101.8 |       |
+| ERR4452825_2  |  16.2% |  43% |  101.8 | 25x   |
+| ERR4896287_1  |  7.0%  |  43% |  157.4 |       |
+| ERR4896287_2  |  6.5%  |  44% |  157.4 | 39x   |
+| SRR17149558_1 |  4.8%  |  43% |  24.6  |       |      
+| SRR17149558_2 |  6.1%  |  43% |  24.6  |  6.1x |
+
+**fastqc results (read counts)**
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 

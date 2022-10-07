@@ -19,7 +19,8 @@ A number of files were imported in order to perform variant analysis against the
 (base URL: http://ftp.ensembl.org/pub/release-107/)
 * genome: [GCF_000005845.2_ASM584v2_genomic.fna.gz](http://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz)
 * annotations: [GCF_000005845.2_ASM584v2_genomic.gff.gz](http://ftp.ensembl.org/pub/release-107/gff3/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz)
-# known variants: [gallus_gallus.vcf.gz](http://ftp.ensembl.org/pub/release-107/variation/vcf/gallus_gallus/gallus_gallus.vcf.gz)
+* known variants: [gallus_gallus.vcf.gz](http://ftp.ensembl.org/pub/release-107/variation/vcf/gallus_gallus/gallus_gallus.vcf.gz)
+
 ```
 mkdir -p reference
 

@@ -261,7 +261,10 @@ parallel --plus \
      --write-index \
      {} \
      > {= s:.*/::; s:_rawmappings.bam:_srt.bam: =}" \
-  ::: *_rawmappings.bam 
+  ::: *_rawmappings.bam
+
+# delete rawmappings
+rm *_rawmappings.bam
 
 # compute coverage
 parallel --plus \

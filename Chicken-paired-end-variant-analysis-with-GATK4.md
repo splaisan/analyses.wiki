@@ -128,8 +128,6 @@ parallel -j 8 --plus bgzip -@ 8 {} ::: rawreads/*.fastq
 
 **fastQC on the raw reads**
 
-The results of the samtools flagstat and fastqc analyses is reported next.
-
 ```
 cd rawreads
 mkdir -p fastqc_out
@@ -141,8 +139,6 @@ parallel -j 8 --plus "fastqc -o fastqc_out {}" ::: *.fastq.gz
 multiqc -i "samtools flagstat" -o multiqc_fastqc fastqc_out
 ```
 
-**samtools flagstats results**
-
 | Sample Name   | % Dups | % GC | M Seqs |raw-cvg|
 |---------------|--------|------|--------|-------|
 | ERR4452821_1  |  8.8%  |  42% |  97.3  |       |
@@ -153,8 +149,6 @@ multiqc -i "samtools flagstat" -o multiqc_fastqc fastqc_out
 | ERR4896287_2  |  6.5%  |  44% |  157.4 | 39x   |
 | SRR17149558_1 |  4.8%  |  43% |  24.6  |       |      
 | SRR17149558_2 |  6.1%  |  43% |  24.6  |  6.1x |
-
-**fastqc results (read counts)**
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 

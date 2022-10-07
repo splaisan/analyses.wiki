@@ -132,24 +132,7 @@ parallel -j 8 --plus "fastqc -o fastqc_out {}" ::: *.fastq.gz
 ```
 
 
-**[[Conclusion](#conclusion)]**
-
 <hr>
-
-
-## Aim
-
-This tutorial reports the variant analysis of a **Gallus gallus** genome using paired-end reads and the GATK4 pipeline. 
-
-## Resources
-
-''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
-
-### Reference data
-
-
-
-
 
 *[[back-to-top](#top)]*  
 

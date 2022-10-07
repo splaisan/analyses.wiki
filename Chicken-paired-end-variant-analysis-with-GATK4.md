@@ -171,7 +171,7 @@ bwaidx=reference/GRCg7b
 # BWA mem MAP read pairs
 
 outfolder=${workdir}/bwa_mappings
-mkdir -p ${outfolder}/chr_coverage
+mkdir -p ${outfolder}
 
 for reads_1 in rawreads/*_1.fastq.gz; do
 
@@ -223,17 +223,19 @@ Additional QC was done after sorting the mappings and computing genome coverage 
 
 ```
 cd bwa_mappings
+mkdir -p chr_coverage
 
 # sort mappings and index
+thr=20
 parallel --plus \
-  -j 8 \
-  "samtools sort -@ 8 {} > {.}_srt.bam \
+  -j 4 \
+  "samtools sort -@ ${thr} {} > {.}_srt.bam \
   && samtools index {.}_srt.bam" \
   ::: *_rawmappings.bam 
 
 # compute coverage
 parallel --plus \
-  -j 8 \
+  -j 4 \
   "samtools coverage {} -o {.}_cvg.txt" \
   ::: *_srt.bam 
 ```

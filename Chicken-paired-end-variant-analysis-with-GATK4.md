@@ -145,7 +145,7 @@ mkdir -p fastqc_out
 parallel -j 8 --plus "fastqc -o fastqc_out {}" ::: *.fastq.gz
 
 # run multiqc on the fastqc results
-multiqc -o multiqc_fastqc fastqc_out
+multiqc -i "samtools flagstat" -o multiqc_fastqc fastqc_out
 ```
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)

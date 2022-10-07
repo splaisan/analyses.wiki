@@ -850,11 +850,10 @@ sudo /opt/biotools/funannotate/funannotate-docker compare \
   --cpus 24
 ```
 
-| isolate                  | locus_tag | Assembly Size | Largest Scaffold | Average Scaffold | Num Scaffolds | Scaffold N50 | Percent GC | Num Genes | Num Proteins | Num tRNA | Unique Proteins | Prots atleast 1 ortholog | Single-copy orthologs |       |
-|--------------------------|-----------|---------------|------------------|------------------|---------------|--------------|------------|-----------|--------------|----------|-----------------|--------------------------|-----------------------|-------|
-| species                  |           |               |                  |                  |               |              |            |           |              |          |                 |                          |                       |       |
-| Saccharomyces cerevisiae | None      | s288c          | 12,157,105 bp    | 1,531,933 bp     | 715,124 bp    | 17           | 924,431 bp | 38.15%    | 5,661        | 5,373    | 288             | 5,348                    | 5,222                 | 5,042 |
-| Saccharomyces cerevisiae | None      | Flye_denovo     | 12,618,341 bp    | 1,472,925 bp     | 350,509 bp    | 36           | 902,298 bp | 38.20%    | 5,976        | 5,660    | 316             | 5,464                    | 5,385                 | 5,042 |
+| isolate                  | species | locus_tag   | Assembly Size | Largest Scaffold | Average Scaffold | Num Scaffolds | Scaffold N50 | Percent GC | Num Genes | Num Proteins | Num tRNA | Unique Proteins | Prots atleast 1 ortholog | Single-copy orthologs |
+|--------------------------|---------|-------------|---------------|------------------|------------------|---------------|--------------|------------|-----------|--------------|----------|-----------------|--------------------------|-----------------------|
+| Saccharomyces cerevisiae | None    | s288c       | 12,157,105 bp | 1,531,933 bp     | 715,124 bp       | 17            | 924,431 bp   | 38.15%     | 5,661     | 5,373        | 288      | 5,348           | 5,222                    | 5,042                 |
+| Saccharomyces cerevisiae | None    | Flye_denovo | 12,618,341 bp | 1,472,925 bp     | 350,509 bp       | 36            | 902,298 bp   | 38.20%     | 5,976     | 5,660        | 316      | 5,464           | 5,385                    | 5,042                 |
 
 *[[back-to-top](#top)]*  
 

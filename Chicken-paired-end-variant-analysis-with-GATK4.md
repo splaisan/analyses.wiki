@@ -25,7 +25,7 @@
 
 ## Aim
 
-This tutorial reports the variant analysis of four **Gallus gallus** genomes using 150bps Illumina paired-end reads and the GATK4 pipeline. We make here use of the **elprep5 pipeline to speedup the main GATK analysis core pipeline. 
+This tutorial reports the variant analysis of four **Gallus gallus** genomes (1.2GB reference) using 150bps Illumina paired-end reads and the GATK4 pipeline. We make here use of the **elprep5 pipeline to speedup the main GATK analysis core pipeline. 
 
 ''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
 

@@ -109,13 +109,13 @@ These files will be used at later stages.
 
 *[[back-to-top](#top)]*  
 
-The first genome data comes from a chinese chicken sequencing project of an adult male chicken and was sequenced at a relatively low depth: [PRJNA786391](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA786391).
+The first genome data comes from a chinese chicken Illumina HiSeq 1500 sequencing project of an adult male chicken and was sequenced at a relatively low depth: [PRJNA786391](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA786391).
 
 * [SRR17149558](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR17149558)
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/SRR17149558_data.png?raw=true)
 
-Three additional datasets come from the SRA project on 234 Ethiopian chicken genomes: [PRJEB39275](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB39275).
+Three additional 3 HiSeq X Ten datasets come from the SRA project on 234 Ethiopian chicken genomes: [PRJEB39275](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB39275).
 
 * [ERR4896287](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4896287)
 * [ERR4452821](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452821)

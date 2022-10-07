@@ -97,7 +97,7 @@ parallel --plus -j 8 \
     SD=reference/GRCg7b.dict" \
   ::: reference/bed_parts/*
 
-# index the genome annotation file
+# decompress the genome annotation file
 gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz \
   > reference/GRCg7b.gff3
 

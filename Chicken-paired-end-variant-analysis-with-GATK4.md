@@ -86,11 +86,18 @@ The first genome data comes from a chinese chicken sequencing project of an adul
 
 * [SRR17149558](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR17149558)
 
+![](https://github.com/splaisan/analyses/blob/main/pictures/SRR17149558_data.png?raw=true)
+
 Three additional datasets come from the SRA project on 234 Ethiopian chicken genomes: [PRJEB39275](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB39275).
 
 * [ERR4896287](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4896287)
-* [ERR4452825](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452825)
 * [ERR4452821](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452821)
+* [ERR4452825](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452825)
+
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4896287_data.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4452821_data.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4452825_data.png?raw=true)
 
 The read data was downloaded from the SRA with the following code and sra-tools version 3.0.0
 
@@ -112,7 +119,7 @@ done
 parallel -j 8 --plus bgzip -@ 8 {} ::: rawreads/*.fastq
 ```
 
-**read count and raw coverage of the 4 samples**
+**150bp read count and raw coverage of the 4 samples**
 
 | sample    | read1 count | read2 count | raw cvg |
 |-----------|-------------|-------------|---------|
@@ -129,8 +136,12 @@ mkdir -p fastqc_out
 
 # run fastqc in parallel on 8 files
 parallel -j 8 --plus "fastqc -o fastqc_out {}" ::: *.fastq.gz
+
+# run multiqc on the fastqc results
+multiqc -o multiqc_fastqc fastqc_out
 ```
 
+![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 
 <hr>
 

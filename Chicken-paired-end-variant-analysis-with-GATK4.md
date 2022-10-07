@@ -325,7 +325,7 @@ ggplot(data, aes(rname, meandepth)) +
 null <- dev.off()
 ```
 
-![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
+![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_mapping_coverage.png?raw=true)
 
 *[[back-to-top](#top)]*
 

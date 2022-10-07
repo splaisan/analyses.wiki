@@ -255,8 +255,8 @@ mkdir -p chr_coverage
 thr=20
 parallel --plus \
   -j 4 \
-  "samtools sort -@ ${thr} {} > {.}_srt.bam \
-  && samtools index {.}_srt.bam" \
+  "samtools sort -@ ${thr} {} > {= s:.*/::; s:_rawmappings.bam:_srt.bam: =} \
+  && samtools index {= s:.*/::; s:_rawmappings.bam:_srt.bam: =}" \
   ::: *_rawmappings.bam 
 
 # compute coverage

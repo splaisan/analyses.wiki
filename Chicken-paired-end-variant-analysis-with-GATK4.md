@@ -110,16 +110,16 @@ done
 
 # compress with 64 threads to reduce sizes
 parallel -j 8 --plus bgzip -@ 8 {} ::: rawreads/*.fastq
-
-# resulting in a 4 sets of paired reads:
 ```
 
-| sample    | read1 count |
-|-----------|-------------|
-|SRR17149558|  24,582,495 |
-|ERR4452821 | 194,588,258 |
-|ERR4452825 | 101,792,539 |
-|ERR4896287 | 157,424,722 |
+**read count and raw coverage of the 4 samples**
+
+| sample    | read1 count | read2 count | raw cvg |
+|-----------|-------------|-------------|---------|
+|SRR17149558|  24,582,495 |  24,582,495 | 6.1x    |
+|ERR4452821 | 194,588,258 | 194,588,258 | 48x     |
+|ERR4452825 | 101,792,539 | 101,792,539 | 25x     |
+|ERR4896287 | 157,424,722 | 157,424,722 | 39x     |
 
 **fastQC on the raw reads**
 

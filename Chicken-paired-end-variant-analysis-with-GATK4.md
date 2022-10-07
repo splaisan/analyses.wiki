@@ -18,6 +18,8 @@
 
 * **[[elprep5 GATK pipeline](#elprep5-gatk4-pipeline)]**
 
+* **[[Post process gVCF variant calls](##post-process-gvcf-variant-calls)]**
+
 **[[Conclusion](#conclusion)]**
 
 <hr>
@@ -315,6 +317,8 @@ null <- dev.off()
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 
+*[[back-to-top](#top)]*
+
 ### Elprep5 GATK4 pipeline
 
 The resulting BAM files were fed to the GATK Best Practice workflow ([Poplin et al, 2017](https://doi.org/10.1101/201178)).
@@ -394,6 +398,8 @@ fi
 done
 ```
 
+*[[back-to-top](#top)]*
+
 ### Post-process g.VCF variant calls
 
 Th eg.VCF calls obtained from each genome need to be merged and genotyped using new GATK commands.
@@ -439,7 +445,9 @@ parallel --plus -j 8 \
 	--tmp-dir tmpfiles/" \
   ::: reference/IntervalLists/*
 ```
- 
+
+*[[back-to-top](#top)]*
+
 **Call individual genotypes with GATK4 HaplotypeCaller**
 
 ```

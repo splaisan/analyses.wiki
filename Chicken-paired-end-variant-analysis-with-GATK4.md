@@ -82,11 +82,11 @@ These files will be used at later stages.
 
 *[[back-to-top](#top)]*  
 
-The first genome data comes from a chinese chicken sequencing project of an adult male chicken and was sequenced at a relatively low depth ([PRJNA786391](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA786391).
+The first genome data comes from a chinese chicken sequencing project of an adult male chicken and was sequenced at a relatively low depth: [PRJNA786391](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA786391).
 
 * [SRR17149558](https://trace.ncbi.nlm.nih.gov/Traces?run=SRR17149558)]
 
-Three additional datasets come from the SRA project on 234 Ethiopian chicken genomes [PRJEB39275](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB39275) 
+Three additional datasets come from the SRA project on 234 Ethiopian chicken genomes: [PRJEB39275](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB39275).
 
 * [ERR4896287](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4896287)
 * [ERR4452825](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452825)

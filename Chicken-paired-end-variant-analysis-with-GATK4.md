@@ -208,17 +208,9 @@ done
 After mapping, basic metrics were obtained using _samtools flagstat_ (samtools version 1.16.1) and plotted using _multiQC_, showing good sequencing quality.
 
 
-```{bash multiqc bwa mappings, eval=FALSE}
-myenv=multiqc
-source /etc/profile.d/conda.sh
-conda activate ${myenv} || \
-  ( echo "# the conda environment ${myenv} was not found on this machine" ;
-    echo "# please read the top part of the script!" \
-    && exit 1 )
-
+```
+# run from conda
 multiqc -i "BWA mem mappings" -o bwa_mappings/multiqc_bwa_mappings bwa_mappings
-
-conda deactivate
 ```
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)

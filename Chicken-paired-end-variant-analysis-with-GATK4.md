@@ -75,11 +75,22 @@ awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa.fai \
 bedtools makewindows -g reference/GRCg7b.genome -w 100000 \
   > reference/GRCg7b_1OOk_windows.bed
 
+# split into 40 parts for parallel processing
+mkdir -p reference/bed_parts
+split -n l/40 \
+  -d \
+  reference/GRCg7b_1OOk_windows.bed \
+  reference/bed_parts/list_
+
 # convert windows to IntervalList
+mkdir -p reference/IntervalLists
+for bedpart in reference/bed_parts/list_*; do
+pfx=$(basename ${bedpart})
 java -jar $PICARD/picard.jar BedToIntervalList \
-      I=reference/GRCg7b_1OOk_windows.bed \
-      O=reference/GRCg7b_1OOk.interval_list \
+      I=${bedpart} \
+      O=$IntervalLists/${pfx}.interval_list \
       SD=reference/GRCg7b.dict
+done
 
 # index the genome annotation file
 gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz \

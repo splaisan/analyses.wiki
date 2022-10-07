@@ -12,6 +12,10 @@
 
 * **[[Raw read data](#raw-read-data)]**
 
+* **[[Mapping reads to the reference genome with BWA mem](#mapping-reads-to-the-reference-genome-with-bwa-mem)]**
+
+* **[[QC of the read mappings](#qc-of-the-read-mappings)]**
+
 **[[Conclusion](#conclusion)]**
 
 <hr>
@@ -97,6 +101,8 @@ Three additional datasets come from the SRA project on 234 Ethiopian chicken gen
 ![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4896287_data.png?raw=true)
 ![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4452821_data.png?raw=true)
 ![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4452825_data.png?raw=true)
+
+*[[back-to-top](#top)]* 
 
 The read data was downloaded from the SRA with the following code and sra-tools version 3.0.0
 
@@ -196,7 +202,6 @@ done
 ```
 
 *[[back-to-top](#top)]* 
-
 
 ### QC of the read mappings
 

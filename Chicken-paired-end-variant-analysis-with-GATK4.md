@@ -19,11 +19,11 @@
 
 ## Aim
 
-This tutorial reports the variant analysis of a **Gallus gallus** genome using paired-end reads and the GATK4 pipeline. 
+This tutorial reports the variant analysis of four **Gallus gallus** genomes using 150bps Illumina paired-end reads and the GATK4 pipeline. We make here use of the **elprep5 pipeline to speedup the main GATK analysis core pipeline. 
 
 ''Note: The different steps of the process are largely inspired from existing web-resources and publications. We try to acknowledge them where appropriate but if you feel like a reference is missing, please let us know and it will be amended.''
 
-We recommend reading the very well-made **[Guide-to-bacterial-genome-assembly](https://github.com/rrwick/Trycycler/wiki/Guide-to-bacterial-genome-assembly)** written by **[Ryan Wick](https://twitter.com/rrwick)** (also author of several excellent tools including _Filtlong_, _unicycler_, _bandage_, among others) 
+For more information about GATK and this pipeline, please refer to the GATK best practice **[Germline short variant discovery (SNPs + Indels)](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels-)**.
 
 *[[back-to-top](#top)]* 
 
@@ -94,7 +94,6 @@ Three additional datasets come from the SRA project on 234 Ethiopian chicken gen
 * [ERR4452821](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452821)
 * [ERR4452825](https://trace.ncbi.nlm.nih.gov/Traces?run=ERR4452825)
 
-
 ![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4896287_data.png?raw=true)
 ![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4452821_data.png?raw=true)
 ![](https://github.com/splaisan/analyses/blob/main/pictures/ERR4452825_data.png?raw=true)
@@ -143,6 +142,7 @@ multiqc -o multiqc_fastqc fastqc_out
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 
+*[[back-to-top](#top)]* 
 
 ### Mapping reads to the reference genome with BWA mem
 
@@ -194,6 +194,9 @@ fi
 
 done
 ```
+
+*[[back-to-top](#top)]* 
+
 
 ### QC of the read mappings
 
@@ -287,7 +290,20 @@ null <- dev.off()
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 
+### Elprep5 GATK4 pipeline
 
+The resulting BAM files were fed to the GATK Best Practice workflow ([Poplin et al, 2017](https://doi.org/10.1101/201178)).
+
+In order to accelerate the analysis, the **elprep5** tool (version 5.1.3) ([Herzeel et al, 2021](https://doi.org/10.1371/journal.pone.0244471)) was used rather than the native Java GATK applications. _Elprep_ produced genomic-VCF data which can be further merged and converted to VCF.
+
+
+*[[back-to-top](#top)]* 
+
+*[[back-to-top](#top)]* 
+
+*[[back-to-top](#top)]* 
+
+*[[back-to-top](#top)]* 
 
 <hr>
 
@@ -295,8 +311,8 @@ null <- dev.off()
 
 ## Conclusion
 
-This concludes this overview of denovo assembly steps of a yeast genome.
 
-This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if successful, can accommodate 8-12 barcoded yeast genomes.
+
+This workflow can be easily adapted to support multiple samples mulmtiplexed in a single Illumina run.
 
 *[[back-to-top](#top)]*  

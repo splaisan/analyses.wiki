@@ -321,6 +321,84 @@ The resulting BAM files were fed to the GATK Best Practice workflow ([Poplin et 
 
 In order to accelerate the analysis, the **elprep5** tool (version 5.1.3) ([Herzeel et al, 2021](https://doi.org/10.1371/journal.pone.0244471)) was used rather than the native Java GATK applications. _Elprep_ produced genomic-VCF data which can be further merged and converted to VCF.
 
+```
+# running from conda env
+
+# IO
+workdir=$PWD
+mkdir -p tmpfiles elprep logs
+
+################################
+# prepare elprep reference files
+
+# ori data
+reffa=reference/GRCg7b.fa
+dbsnpvcf=reference/gallus_gallus.vcf.gz
+
+# elprep versions
+ref=reference/GRCg7b.elfasta
+dbsnp=reference/gallus_gallus.elsites
+
+# convert reference to elprep format (do once)
+elprep fasta-to-elfasta ${reffa} ${ref} --log-path ${workdir}/elprep
+
+# convert dbsnp to elprep format (do once)
+elprep vcf-to-elsites ${dbsnpvcf} ${dbsnp} --log-path ${workdir}/elprep
+
+################
+# other settings
+
+# threads for parallel computing
+thr=84
+
+# adapt distance for Novaseq
+# pixeldist=2500
+
+# adapt distance for HiSeq X and HiSeq 4000
+pixeldist=250
+
+# adapt distance for non-patterned devices
+# pixeldist=100
+
+
+
+##########
+# run loop
+for inbam in bwa_mappings/E5_rawmappings.bam; do
+
+pfx=$(basename ${inbam%_rawmappings.bam})
+outbam=${workdir}/elprep/${pfx}_elprep_mappings.bam
+
+# run each only on,ce (in case the script is restarted)
+if [ ! -f ${workdir}/elprep/elprep_${pfx}_done ]; then
+
+echo "# processing ${pfx} mappings"
+
+elprep filter ${inbam} ${outbam} \
+  --filter-unmapped-reads \
+  --optical-duplicates-pixel-distance ${pixeldist} \
+  --mark-duplicates \
+  --mark-optical-duplicates ${workdir}/elprep/${pfx}.output.metrics \
+  --sorting-order coordinate \
+  --bqsr ${workdir}/elprep/${pfx}_bqsr.output.recal \
+  --quantize-levels 16 \
+  --known-sites ${dbsnp} \
+  --reference ${ref}  \
+  --haplotypecaller ${workdir}/elprep/${pfx}.g.vcf.gz \
+  --reference-confidence GVCF \
+  --nr-of-threads ${thr} \
+  --timed \
+  --log-path ${workdir}/elprep &&
+  touch ${workdir}/elprep/elprep_${pfx}_done
+
+fi
+
+done
+```
+
+
+
+
 
 *[[back-to-top](#top)]* 
 

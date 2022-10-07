@@ -18,7 +18,7 @@
 
 * **[[elprep5 GATK pipeline](#elprep5-gatk4-pipeline)]**
 
-* **[[Merge gVCF variant calls](#merge-process-gvcf-variant-calls)]**
+* **[[Merge gVCF variant calls](#merge-gvcf-variant-calls)]**
 
 * **[[Genotype merged calls](#genotype-merged-calls)]**
 

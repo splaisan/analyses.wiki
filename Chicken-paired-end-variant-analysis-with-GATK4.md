@@ -121,6 +121,15 @@ parallel -j 8 --plus bgzip -@ 8 {} ::: rawreads/*.fastq
 |ERR4452825 | 101,792,539 |
 |ERR4896287 | 157,424,722 |
 
+**fastQC on the raw reads**
+
+```
+cd rawreads
+mkdir -p fastqc_out
+
+# run fastqc in parallel on 8 files
+parallel -j 8 --plus "fastqc -o fastqc_out {}" ::: *.fastq.gz
+```
 
 
 **[[Conclusion](#conclusion)]**

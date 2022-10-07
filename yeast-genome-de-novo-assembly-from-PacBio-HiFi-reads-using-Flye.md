@@ -855,11 +855,15 @@ sudo /opt/biotools/funannotate/funannotate-docker compare \
 | Saccharomyces cerevisiae | None    | s288c       | 12,157,105 bp | 1,531,933 bp     | 715,124 bp       | 17            | 924,431 bp   | 38.15%     | 5,661     | 5,373        | 288      | 5,348           | 5,222                    | 5,042                 |
 | Saccharomyces cerevisiae | None    | Flye_denovo | 12,618,341 bp | 1,472,925 bp     | 350,509 bp       | 36            | 902,298 bp   | 38.20%     | 5,976     | 5,660        | 316      | 5,464           | 5,385                    | 5,042                 |
 
+A number of pluts are available in teh compare results and not reproduced here. The comparison shows that the denovo assembly congtains more predicted genes, some are duplications due to the assembly process and other may come from contaminants in the DNA sample or from assembly errors. The assembly itself contains about 500kb extra sequences as compared to the reference that could represent the same entities. Contamination can be tested by blast'ing the unscaffolded sequences against genbank (not done here, see tutorial about bacterial assembly with Flye).
+
 *[[back-to-top](#top)]*  
 
 ## Conclusion
 
 This concludes this overview of denovo assembly steps of a yeast genome.
+
+The obtained genome is quasi complete with exception of centromeres and several difficult regions, leading to a split of chromosomes in chromosome arms and in different gapped contigs. Finishing such assembly would require orthogonal technologies like Hi-C or optical mapping which are quite costly but often lead to chromosome size scaffolds.
 
 This workflow can be easily adapted to support multiple samples as obtained from a typical Sequel-IIE run, which, if successful, can accommodate 8-12 barcoded yeast genomes.
 

@@ -16,6 +16,8 @@
 
 * **[[QC of the read mappings](#qc-of-the-read-mappings)]**
 
+* **[[elprep5 GATK pipeline]((#elprep5-gatk4-pipeline)]**
+
 **[[Conclusion](#conclusion)]**
 
 <hr>

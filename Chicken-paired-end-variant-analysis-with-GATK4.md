@@ -18,7 +18,10 @@
 
 * **[[elprep5 GATK pipeline](#elprep5-gatk4-pipeline)]**
 
-* **[[Post process gVCF variant calls](##post-process-gvcf-variant-calls)]**
+* **[[Merge gVCF variant calls](#merge-process-gvcf-variant-calls)]**
+
+* **[[Genotype merged calls](#genotype-merged-calls)]**
+
 
 **[[Conclusion](#conclusion)]**
 
@@ -400,14 +403,12 @@ done
 
 *[[back-to-top](#top)]*
 
-### Post-process g.VCF variant calls
+### Merge gVCF variant calls
 
-Th eg.VCF calls obtained from each genome need to be merged and genotyped using new GATK commands.
+The g.VCF calls obtained from each genome need to be merged and genotyped using new GATK commands.
 This is normally a single thread process fo reach command and it takes a lot of time to complete. It is however possible to parallelize this process by running a number or concurrent jobs, each focusing on a small part of the genome.
 
 To do so, we produced in the Reference section 40 IntervalLists that can now come into play in the following commands.
-
-**Merging all individual gVCF files into a single multi-g.VCF database**
 
 ```
 workdir=$PWD
@@ -448,10 +449,9 @@ parallel --plus -j 8 \
 
 *[[back-to-top](#top)]*
 
-**Call individual genotypes with GATK4 HaplotypeCaller**
+### Genotype merged calls
 
 ```
-
 # Genotype (multi-)gVCF to (multi-)VCF and add dbSNP IDs
 # https://software.broadinstitute.org/gatk/documentation/article?id=11813
 java ${javaopts} -jar $GATK/gatk.jar \

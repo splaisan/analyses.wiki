@@ -146,7 +146,7 @@ multiqc -o multiqc_fastqc fastqc_out
 
 ### Mapping reads to the reference genome with BWA mem
 
-paired reads were aligned to the reference genome using BWA (version )
+Paired reads were aligned to the reference genome using BWA (version 0.7.17-r1188).
 
 ```
 workdir=$PWD
@@ -156,20 +156,17 @@ bwathr=84
 samtoolsthr=24
 
 reference_fa=reference/GRCg7b.fa
-bwaidxfolder=reference/
-bwaidx=GRCg7b
+bwaidx=reference/GRCg7b
 
-#############################################
 # BWA mem MAP read pairs
-#############################################
 
 outfolder=${workdir}/bwa_mappings
 mkdir -p ${outfolder}/chr_coverage
 
 for reads_1 in rawreads/*_1.fastq.gz; do
 
-reads_2=${reads_1%_1.fastq.gz}_2.fq.gz
-samplename=$(basename ${reads_1%_1.fq.gz})
+reads_2=${reads_1%_1.fastq.gz}_2.fastq.gz
+samplename=$(basename ${reads_1%_1.fastq.gz})
 
 # map using BWA mem (only once)
 if [ ! -f ${outfolder}/${samplename}_mapping_done ]; then
@@ -177,7 +174,7 @@ if [ ! -f ${outfolder}/${samplename}_mapping_done ]; then
 	RSTRING="'@RG\tID:"${samplename}"\tLB:"${samplename}"\tPU:Varia\tPL:Illumina\tSM:"${samplename}"'"
 	cmd="bwa mem -t ${bwathr} -M \
 	  -R ${RSTRING} \
-	  ${bwaidxfolder}/${bwaidx} \
+	  ${bwaidx} \
 	  ${reads_1} \
 	  ${reads_2} \
 	    | samtools view -b - -o ${outfolder}/${samplename}_rawmappings.bam"
@@ -197,6 +194,100 @@ fi
 
 done
 ```
+
+### QC of the read mappings
+
+After mapping, basic metrics were obtained using samtools flagstat [@Li2009] (samtools version 1.16.1) and plotted using *multiQC* \footnote{\url{https://multiqc.info/}}, showing good sequencing quality.
+
+\footnotesize
+
+```{bash multiqc bwa mappings, eval=FALSE}
+myenv=multiqc
+source /etc/profile.d/conda.sh
+conda activate ${myenv} || \
+  ( echo "# the conda environment ${myenv} was not found on this machine" ;
+    echo "# please read the top part of the script!" \
+    && exit 1 )
+
+multiqc -i "BWA mem mappings" -o bwa_mappings/multiqc_bwa_mappings bwa_mappings
+
+conda deactivate
+```
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
+
+Additional QC was done after sorting the mappings and computing genome coverage computer for each reference chromosome.
+
+````
+cd bwa_mappings
+
+# sort mappings and index
+parallel --plus \
+  -j 8 \
+  "samtools sort -@ 8 {} > {.}_srt.bam \
+  && samtools index {.}_srt.bam" \
+  ::: *_rawmappings.bam 
+
+# compute coverage
+parallel --plus \
+  -j 8 \
+  "samtools coverage {} -o {.}_cvg.txt" \
+  ::: *_srt.bam 
+```
+
+Coverage data was used to produce the next plot summarizing the four genomes.
+
+```{r plot coverage, eval=FALSE}
+library("readr")
+library("ggplot2")
+
+# plot coverage overlay from all genomes
+# bwa_mappings/*_coverage.txt
+
+sample.list <- list.files("bwa_mappings", pattern="*_cvg.txt")
+
+data <- data.frame(sample=character(), 
+                   rname=character(), startpos=numeric(), endpos=numeric(),
+                   numreads=numeric(), covbases=numeric(), coverage=numeric(),
+                   meandepth=numeric(), meanbaseq=numeric(), meanmapq=numeric()
+                   )
+
+for (smpl in sample.list) {
+  
+  dat <- read_delim(paste("bwa_mappings", smpl, sep="/"), 
+    delim = "\t", escape_double = FALSE, 
+    trim_ws = TRUE,
+    show_col_types = FALSE)
+  
+  # restrict to main chromosomes
+  dat <- dat[1:41,]
+  
+  # remove # in col name
+  colnames(dat) <- gsub("#","", colnames(dat))
+  
+  # add column for sample name
+  dat$sample <- rep(gsub("_srt_coverage.txt", "", smpl), nrow(dat))
+
+  # add data.frame to data
+  data <- rbind(data, dat)
+  }
+
+# convert chr to factor to display chr1 on top
+data$rname <- factor(data$rname, levels=rev(unique(data$rname)))
+
+# plot
+png(filename="pictures/chicken_mapping_coverage.png", width=500, height=400)
+ggplot(data, aes(rname, meandepth)) + 
+  geom_boxplot() +
+  coord_flip() +
+  geom_jitter(aes(colour = sample), shape=16, cex=0.75, position=position_jitter(0.2)) + 
+  guides(color = guide_legend(override.aes = list(size = 5)))
+null <- dev.off()
+```
+
+![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
+
+
 
 <hr>
 

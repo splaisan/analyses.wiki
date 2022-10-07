@@ -19,13 +19,14 @@ A number of files were imported in order to perform variant analysis against the
 (base URL: http://ftp.ensembl.org/pub/release-107/)
 * genome: [GCF_000005845.2_ASM584v2_genomic.fna.gz](http://ftp.ensembl.org/pub/release-107/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz)
 * annotations: [GCF_000005845.2_ASM584v2_genomic.gff.gz](http://ftp.ensembl.org/pub/release-107/gff3/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz)
-
+# known variants: [gallus_gallus.vcf.gz](http://ftp.ensembl.org/pub/release-107/variation/vcf/gallus_gallus/gallus_gallus.vcf.gz)
 ```
 mkdir -p reference
 
 baseurl="http://ftp.ensembl.org/pub/release-107/"
 wget -P reference ${baseurl}/fasta/gallus_gallus/dna/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz
 wget -P reference ${baseurl}/gff3/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz
+wget -P reference ${baseurl}/variation/vcf/gallus_gallus/gallus_gallus.vcf.gz
 
 # rename and index the reference genome
 gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.dna.toplevel.fa.gz \
@@ -45,6 +46,11 @@ awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa \
 # index the genome annotation file
 gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz \
   > reference/GRCg7b.gff3
+
+# recompress and index the variant file
+gunzip reference/gallus_gallus.vcf.gz && \
+  bgzip reference/gallus_gallus.vcf && \
+  tabix -p vcf reference/gallus_gallus.vcf.gz
 
 # create BWA index for mapping
 bwa index -p GRCg7b GRCg7b.fa

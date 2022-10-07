@@ -143,6 +143,61 @@ multiqc -o multiqc_fastqc fastqc_out
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variants_fastqc.png?raw=true)
 
+
+### Mapping reads to the reference genome with BWA mem
+
+paired reads were aligned to the reference genome using BWA (version )
+
+```
+workdir=$PWD
+
+# multithreading, adapt to your cpu count
+bwathr=84
+samtoolsthr=24
+
+reference_fa=reference/GRCg7b.fa
+bwaidxfolder=reference/
+bwaidx=GRCg7b
+
+#############################################
+# BWA mem MAP read pairs
+#############################################
+
+outfolder=${workdir}/bwa_mappings
+mkdir -p ${outfolder}/chr_coverage
+
+for reads_1 in rawreads/*_1.fastq.gz; do
+
+reads_2=${reads_1%_1.fastq.gz}_2.fq.gz
+samplename=$(basename ${reads_1%_1.fq.gz})
+
+# map using BWA mem (only once)
+if [ ! -f ${outfolder}/${samplename}_mapping_done ]; then
+	echo "# mapping ${samplename} reads with BWA mem"
+	RSTRING="'@RG\tID:"${samplename}"\tLB:"${samplename}"\tPU:Varia\tPL:Illumina\tSM:"${samplename}"'"
+	cmd="bwa mem -t ${bwathr} -M \
+	  -R ${RSTRING} \
+	  ${bwaidxfolder}/${bwaidx} \
+	  ${reads_1} \
+	  ${reads_2} \
+	    | samtools view -b - -o ${outfolder}/${samplename}_rawmappings.bam"
+	echo "# ${cmd}"
+	eval ${cmd}
+
+	# get flagstats
+	# then flag record that mapping was done for next run
+	samtools flagstat -@ ${samtoolsthr} \
+		${outfolder}/${samplename}_rawmappings.bam \
+		> ${outfolder}/${samplename}_rawmappings_flagstats.txt && \
+		  touch ${outfolder}/${samplename}_mapping_done
+		  
+else
+	echo "# BWA mapping already done for ${samplename}"
+fi
+
+done
+```
+
 <hr>
 
 *[[back-to-top](#top)]*  

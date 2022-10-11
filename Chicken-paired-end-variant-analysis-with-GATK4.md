@@ -567,8 +567,9 @@ java ${javaopts} -jar $BIOTOOLS/DISCVRSeq/DISCVRseq.jar VariantQC \
 
 conda deactivate
 ```
-The resulting report, based on multiQC (html format), contains a lot of information not reproduced here; We onlyshow the variant type distribution across the four samples. The plot shows that the coverage depth of the fourth sample does not allow detection of as man,y variants as for the other three datasets.
-It is generally recommended to sequence diploid genomes at 2x20x depth to have enough data for good variant calls.
+The resulting report, based on multiQC (html format), contains a lot of information not reproduced here; We onlyshow the variant type distribution across the four samples. The plot shows that the coverage depth of the fourth sample (SRR17149558) does not allow detection of as many variants as for the other three datasets.
+
+Note: It is generally recommended to sequence diploid genomes at 2x20x depth to have enough data for good variant calls (more than 40x depth is therefore a good target).
 
 ![](https://github.com/splaisan/analyses/blob/main/pictures/chicken_variant_type17_plot.png?raw=true)
 

@@ -76,28 +76,30 @@ java -jar $PICARD/picard.jar CreateSequenceDictionary \
 awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa.fai \
   > reference/GRCg7b.genome
 
-# create multiple BED3 part files from .genome, one per chromosome
-mkdir -p reference/bed_parts
-gawk 'BEGIN{FS="\t"; OFS="\t"}
-  {ofile=sprintf("reference/bed_parts/%s.bed", $1); print $1,0,$2 > ofile}' \
-  reference/GRCg7b.genome
+# split into multiple 100kb parts for parallel processing
+# this is not good as it leads to interval breaking in the middle 
+# of chromosomes which is a problem for later genotyping
+## Warning during CombineGVCFs run with this type of intervals:
+##  CombineGVCFs - You have asked for an interval that cuts in the middle of one or more gVCF blocks. 
+##  Please note that this will cause you to lose records that don't end within your interval.
 
 # create 100kb intervals in BED format
 #bedtools makewindows -g reference/GRCg7b.genome -w 100000 \
 #  > reference/GRCg7b_1OOk_windows.bed
-
-# split into multiple parts for parallel processing
-# this is not good as it leads to interval breaking in the middle 
-# of chromosomes which is a problem for genotyping
-# Warning during CombineGVCFs run with this type of intervals:
-#  CombineGVCFs - You have asked for an interval that cuts in the middle of one or more gVCF blocks. 
-#  Please note that this will cause you to lose records that don't end within your interval.
 
 #mkdir -p reference/bed_parts
 #split -n l/40 \
 #  -d \
 #  reference/GRCg7b_1OOk_windows.bed \
 #  reference/bed_parts/list_
+
+# we instead chose to split the genome into individual chromosomes
+
+# create multiple BED3 part files from .genome, one per chromosome
+mkdir -p reference/bed_parts
+gawk 'BEGIN{FS="\t"; OFS="\t"}
+  {ofile=sprintf("reference/bed_parts/%s.bed", $1); print $1,0,$2 > ofile}' \
+  reference/GRCg7b.genome
 
 # convert BED3 windows to corresponding IntervalLists
 mkdir -p reference/IntervalLists
@@ -117,6 +119,19 @@ gunzip -c reference/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.107.gff3.gz \
 gunzip reference/gallus_gallus.vcf.gz && \
   bgzip reference/gallus_gallus.vcf && \
   tabix -p vcf reference/gallus_gallus.vcf.gz
+
+# create subsets of SNP only and all other types = INDELS
+java -jar $GATK/gatk.jar \
+	SelectVariants \
+	-V reference/gallus_gallus.vcf.gz \
+	-O reference/gallus_gallus.SNP.vcf.gz \
+	--select-type-to-include SNP
+
+java -jar $GATK/gatk.jar \
+	SelectVariants \
+	-V reference/gallus_gallus.vcf.gz \
+	-O reference/gallus_gallus.INDELS.vcf.gz \
+	--select-type-to-exclude SNP
 
 # create BWA index for mapping
 bwa index -p GRCg7b GRCg7b.fa

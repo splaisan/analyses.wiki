@@ -623,7 +623,89 @@ Best-fit model: TVM+F chosen according to BIC
 
 ### Add filtering metrics with GATK4
 
-*[[back-to-top](#top)]* 
+GATK4 allows adding QC metrics to the data that can later be used to isolate subset of calls of expected higher quality. 
+
+Note: For human, this VQSR (recalibration) step is eased by the large amount of known human variants obtained in large panels and reported in dbSNP. For the chicken, we only have one source of known variants obtained from ensembl and used next. We perform here manual recalibration only and do not explore the full capabilities of GATK4 kin this respect.
+
+```
+infolder=gatk_variants
+
+outfolder=gatk_varianthard-filtering
+mkdir -p ${outfolder}
+
+###########################################
+# 1) hard-Filter SNPs on multiple metrics
+###########################################
+
+# produces a VCF with records with SNP-type variants only.
+java ${javaopts} -jar $GATK/gatk.jar \
+  SelectVariants \
+  -V ${infolder}/merged.4.vcf.gz \
+  -O ${outfolder}/merged.4.snp.vcf.gz \
+  --select-type-to-include SNP
+
+threshold=54.69
+
+java ${javaopts} -jar $GATK/gatk.jar \
+  VariantFiltration \
+  -V ${outfolder}/merged.4.snp.vcf.gz \
+  -O ${outfolder}/merged.4.snp.filtered.vcf.gz \
+  --filter "QD < 2.0" --filter-name "QD2" \
+  --filter "QUAL < 30.0" --filter-name "QUAL30" \
+  --filter "SOR > 3.0" --filter-name "SOR3" \
+  --filter "FS > 60.0" --filter-name "FS60" \
+  --filter "MQ < 40.0" --filter-name "MQ40" \
+  --filter-expression "ExcessHet > ${threshold}" --filter-name "ExcessHet" \
+  --cluster-size 3 \
+  --cluster-window-size 10
+
+# not applicable to chicken data
+#  --filter "ReadPosRankSum < -8.0" --filter-name "ReadPosRankSum-8" \
+#  --filter "MQRankSum < -12.5" --filter-name "MQRankSum-12.5" \
+
+######################################################
+# 2) hard-Filter INDELs and MIXED on multiple metrics
+######################################################
+
+# produces a VCF with records with INDEL-type variants only.
+java ${javaopts} -jar $GATK/gatk.jar \
+  SelectVariants \
+  -V ${infolder}/merged.4.vcf.gz \
+  -O ${outfolder}/merged.4.indel.vcf.gz \
+  --select-type-to-exclude SNP
+
+threshold=54.69
+
+java ${javaopts} -jar $GATK/gatk.jar \
+  VariantFiltration \
+  -V ${outfolder}/merged.4.indel.vcf.gz \
+  -O ${outfolder}/merged.4.indel.filtered.vcf.gz \
+  --filter "QD < 2.0" --filter-name "QD2" \
+  --filter "QUAL < 30.0" --filter-name "QUAL30" \
+  --filter "FS > 200.0" --filter-name "FS200" \
+  --filter-expression "ExcessHet > ${threshold}" --filter-name "ExcessHet" \
+  --cluster-size 3 \
+  --cluster-window-size 10
+	
+# not applicable to chicken data
+#  --filter "ReadPosRankSum < -20.0" --filter-name "ReadPosRankSum-20"
+
+###########################################
+## 3) merge SNP and Indel filtered calls	
+###########################################
+
+# references (with .fai and .tbi indexes)
+reference_fa=reference/GRCg7b.fa
+javaopts="-Xms24g -Xmx24g"
+
+# combine both filtered into one file using Picard
+java ${javaopts} -jar $GATK/gatk.jar \
+	MergeVcfs \
+	-I ${outfolder}/merged.4.snp.filtered.vcf.gz \
+	-I ${outfolder}/merged.4.indel.filtered.vcf.gz \
+	-R ${reference_fa} \
+	-O ${outfolder}/merged.4.snp.indel.filtered.vcf.gz
+```
 
 ### Annotate merged calls with SNPEff
 

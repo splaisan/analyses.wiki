@@ -627,11 +627,21 @@ GATK4 allows adding QC metrics to the data that can later be used to isolate sub
 
 Note: For human, this VQSR (recalibration) step is eased by the large amount of known human variants obtained in large panels and reported in dbSNP. For the chicken, we only have one source of known variants obtained from ensembl and used next. We perform here manual recalibration only and do not explore the full capabilities of GATK4 kin this respect.
 
+The extra annotations include:
+
+* presence of more than 3 calls in a window of 10bps (indicative of mapping issues and significant differences between subjects and reference)
+* low local basecall quality at the variant position
+* weak mapping quality at the variant position
+
+**[read more from the GATK documentation](https://gatk.broadinstitute.org/hc/en-us/articles/360035890471-Hard-filtering-germline-short-variants)**
+
 ```
 infolder=gatk_variants
 
-outfolder=gatk_varianthard-filtering
+outfolder=gatk_variants_hard-filtering
 mkdir -p ${outfolder}
+
+javaopts="-Xms24g -Xmx24g"
 
 ###########################################
 # 1) hard-Filter SNPs on multiple metrics
@@ -698,7 +708,7 @@ java ${javaopts} -jar $GATK/gatk.jar \
 reference_fa=reference/GRCg7b.fa
 javaopts="-Xms24g -Xmx24g"
 
-# combine both filtered into one file using Picard
+# combine both filtered into one file using GATK
 java ${javaopts} -jar $GATK/gatk.jar \
 	MergeVcfs \
 	-I ${outfolder}/merged.4.snp.filtered.vcf.gz \

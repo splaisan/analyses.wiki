@@ -492,21 +492,22 @@ thr=24
 
 # create a sorted list of all multigenome merged gVCF files from former step
 # list-item number: {= s:.*/combined_::, s:.g.vcf.gz::, =}
+# list-item number: {= s:.*/combined_::, s:.g.vcf.gz::, =}
 
 time parallel --plus -j ${thr} \
   "java ${javaopts} -jar $GATK/gatk.jar \
 	GenotypeGVCFs \
 	--reference ${reference_fa} \
-        -L {} \
+        -L reference/IntervalLists/{= s:.*/combined_::, s:.g.vcf.gz::, =}.interval_list \
 	--variant ${outfolder}/subsets/combined_{= s:.*/combined_::, s:.g.vcf.gz::, =}.g.vcf.gz \
 	--output ${outfolder}/subsets/combined_{= s:.*/combined_::, s:.g.vcf.gz::, =}.vcf.gz \
 	--dbsnp ${dbsnp} \
 	--use-new-qual-calculator \
-	--tmp-dir tmpfiles/" ::: ${outfolder}/combined_*.g.vcf.gz
+	--tmp-dir tmpfiles/" ::: ${outfolder}/subsets/combined_*.g.vcf.gz
 
-# merge multi-genome VCF files into one
+# concat multi-genome single-chr VCF files into one final file
 # create a sorted list of separate VCF files from above 
-ls ${outfolder}/*.vcf.gz \
+ls ${outfolder}/subsets/*[^g].vcf.gz \
   | sort -k 1V,1 \
   > ${outfolder}/subsets/vcf_list
 

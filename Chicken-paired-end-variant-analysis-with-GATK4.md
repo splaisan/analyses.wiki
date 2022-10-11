@@ -452,7 +452,7 @@ parallel --plus -j ${thr} "java ${javaopts} -jar $GATK/gatk.jar \
   -I {}" ::: ${infolder}/*.g.vcf.gz
 
 outfolder=gatk_variants
-mkdir -p ${outfolder}
+mkdir -p ${outfolder}/subsets
 
 # convert to multi-VCF (merge samples)
 # create a sorted list of all individual gVCF files with '-V' in front of each file
@@ -464,15 +464,15 @@ gvcflist=$(ls ${infolder}/*.g.vcf.gz \
 
 thr=24
 
-parallel --plus -j ${thr} \
+time parallel --plus -j ${thr} \
   "java ${javaopts} -jar $GATK/gatk.jar \
 	CombineGVCFs \
 	-R ${reference_fa} \
         -L {} \
 	${gvcflist} \
-	-O ${outfolder}/combined_{= s:.*/list_::, s:.interval_list::, =}.g.vcf.gz \
+	-O ${outfolder}/subsets/combined_{= s:.*/::, s:.interval_list::, =}.g.vcf.gz \
 	--tmp-dir tmpfiles/" \
-  ::: reference/IntervalLists/list_*.interval_list
+  ::: reference/IntervalLists/*.interval_list
 
 # keep per chromosome merged multi-genome files for genotyping
 ```
@@ -485,18 +485,21 @@ parallel --plus -j ${thr} \
 # Genotype (multi-)gVCF to (multi-)VCF and add dbSNP IDs
 # https://software.broadinstitute.org/gatk/documentation/article?id=11813
 
+# how much RAM can java use? - set these to less than your available RAM!
+javaopts="-Xms24g -Xmx24g"
+
 thr=24
 
 # create a sorted list of all multigenome merged gVCF files from former step
 # list-item number: {= s:.*/combined_::, s:.g.vcf.gz::, =}
 
-parallel --plus -j ${thr} \
+time parallel --plus -j ${thr} \
   "java ${javaopts} -jar $GATK/gatk.jar \
 	GenotypeGVCFs \
 	--reference ${reference_fa} \
         -L {} \
-	--variant ${outfolder}/combined_{= s:.*/combined_::, s:.g.vcf.gz::, =}.g.vcf.gz \
-	--output ${outfolder}/combined_{= s:.*/combined_::, s:.g.vcf.gz::, =}.vcf.gz \
+	--variant ${outfolder}/subsets/combined_{= s:.*/combined_::, s:.g.vcf.gz::, =}.g.vcf.gz \
+	--output ${outfolder}/subsets/combined_{= s:.*/combined_::, s:.g.vcf.gz::, =}.vcf.gz \
 	--dbsnp ${dbsnp} \
 	--use-new-qual-calculator \
 	--tmp-dir tmpfiles/" ::: ${outfolder}/combined_*.g.vcf.gz
@@ -505,11 +508,11 @@ parallel --plus -j ${thr} \
 # create a sorted list of separate VCF files from above 
 ls ${outfolder}/*.vcf.gz \
   | sort -k 1V,1 \
-  > ${outfolder}/vcf_list
+  > ${outfolder}/subsets/vcf_list
 
-# concat all into one
+# concat all VCF chromosome files into one final VCF database
 bcftools concat\
-  --file-list ${outfolder}/vcf_list \
+  --file-list ${outfolder}/subsets/vcf_list \
   -O z \
   -o ${outfolder}/merged.18.vcf.gz \
   --threads 24

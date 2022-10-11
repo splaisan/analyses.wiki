@@ -526,12 +526,13 @@ ls ${outfolder}/subsets/*[^g].vcf.gz \
   | sort -k 1V,1 \
   > ${outfolder}/subsets/vcf_list
 
-# concat all VCF chromosome files into one final VCF database
+# concat all 214 VCF chromosome files into one final VCF database
 bcftools concat\
   --file-list ${outfolder}/subsets/vcf_list \
   -O z \
   -o ${outfolder}/merged.4.vcf.gz \
-  --threads 24
+  --threads ${thr} && \
+  tabix -p vcf ${outfolder}/merged.4.vcf.gz
 ```
 
 

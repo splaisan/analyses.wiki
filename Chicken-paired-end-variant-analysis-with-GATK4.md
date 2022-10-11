@@ -22,6 +22,14 @@
 
 * **[[Genotype merged calls](#genotype-merged-calls)]**
 
+* **[[QC of merged calls with DISCVR-seq VariantQC](#qc-of-merged-calls-with-discvr-seq)]**
+
+* **[[Phylogenetic distance between samples](phylogenetic-distance-between-samples)]**
+
+* **[[Add filtering metrics with GATK4](#add-filtering-metrics-with-gatk4)]**
+
+* **[[Annotate merged calls with SNPEff](#annotate-merged-calls-with-snpeff)]**
+
 
 **[[Conclusion](#conclusion)]**
 
@@ -604,6 +612,10 @@ cd ../../
 
 *[[back-to-top](#top)]* 
 
+### Add filtering metrics with GATK4
+
+*[[back-to-top](#top)]* 
+
 ### Annotate merged calls with SNPEff
 
 ```
@@ -611,7 +623,6 @@ cd ../../
 
 *[[back-to-top](#top)]* 
 
-*[[back-to-top](#top)]* 
 
 <hr>
 

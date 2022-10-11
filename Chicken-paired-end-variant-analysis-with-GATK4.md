@@ -86,9 +86,13 @@ gawk 'BEGIN{FS="\t"; OFS="\t"}
 #bedtools makewindows -g reference/GRCg7b.genome -w 100000 \
 #  > reference/GRCg7b_1OOk_windows.bed
 
-# split into 40 parts for parallel processing
+# split into multiple parts for parallel processing
 # this is not good as it leads to interval breaking in the middle 
 # of chromosomes which is a problem for genotyping
+# Warning during CombineGVCFs run with this type of intervals:
+#  CombineGVCFs - You have asked for an interval that cuts in the middle of one or more gVCF blocks. 
+#  Please note that this will cause you to lose records that don't end within your interval.
+
 #mkdir -p reference/bed_parts
 #split -n l/40 \
 #  -d \
@@ -425,7 +429,7 @@ This is normally a single thread process fo reach command and it takes a lot of 
 
 Note: Splitting the genome into equal parts would seem a better option since chromosomes are of different sizes but is not practical as genotyping pieces of chromosomes creates issues at the break points. We therefore split the genome in chromosomes instead, some of which are large and other are very short contigs which will execute much faster.
 
-To do so, we produced in the Reference section 254 IntervalLists that can now come into play in the following commands.
+To do so, we produced in the Reference section 214 IntervalLists that can now come into play in the following commands.
 
 ```
 workdir=$PWD

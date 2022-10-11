@@ -570,23 +570,30 @@ The SNP calls were used to build a phylogenetic tree using **[vcf2phylip](https:
 # compute phylip matrix with fully-genotyped calls (18 samples)
 # randomly assign IUPAC calls for multiallelic loci
 # https://github.com/edgardomortiz/vcf2phylip
+
+outfolder=gatk_variants
+
 python $BIOTOOLS/bin/vcf2phylip.py \
-  -i combined_18_snp.vcf.gz \
+  -i ${outfolder}/merged.4.vcf.gz \
   -m 18 \
   -r \
-  --output-folder vcf2phylip_no-iupac_out
+  --output-folder ${outfolder}/vcf2phylip_no-iupac_out
+
+# Total of genotypes processed: 13873734
+# Genotypes excluded because they exceeded the amount of missing data allowed: 1140009
+# Genotypes that passed missing data filter but were excluded for being MNPs: 1430165
+# SNPs that passed the filters: 11303560
 
 # create tree file with iqtree2
 # https://github.com/iqtree/iqtree2
 # IQ-TREE multicore version 2.2.0.8 COVID-edition for Linux 64-bit built Oct  4 2022
-cd vcf2phylip_no-iupac_out
+cd ${outfolder}/vcf2phylip_no-iupac_out
 
-thr=64
-maxmem="64G"
+maxmem="380G"
 
 iqtree2 -st DNA \
-  -s combined_18_snp.min18.phy \
-  -nt ${thr} \
+  -s merged.4.min4.phy \
+  -T AUTO \
   -mem ${maxmem}
 
 # see log file for details

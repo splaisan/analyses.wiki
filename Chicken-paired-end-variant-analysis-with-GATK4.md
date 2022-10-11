@@ -515,7 +515,7 @@ ls ${outfolder}/subsets/*[^g].vcf.gz \
 bcftools concat\
   --file-list ${outfolder}/subsets/vcf_list \
   -O z \
-  -o ${outfolder}/merged.18.vcf.gz \
+  -o ${outfolder}/merged.4.vcf.gz \
   --threads 24
 ```
 

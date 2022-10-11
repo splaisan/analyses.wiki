@@ -610,6 +610,8 @@ iqtree2 -st DNA \
 cd ../../
 ```
 
+![](https://github.com/splaisan/analyses/blob/main/pictures/vcf2phylip_tree.png?raw=true)
+
 *[[back-to-top](#top)]* 
 
 ### Add filtering metrics with GATK4

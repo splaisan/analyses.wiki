@@ -503,6 +503,8 @@ time parallel --plus -j ${thr} \
 # how much RAM can java use? - set these to less than your available RAM!
 javaopts="-Xms24g -Xmx24g"
 
+outfolder=gatk_variants
+
 thr=24
 
 # create a sorted list of all multigenome merged gVCF files from former step
@@ -527,7 +529,7 @@ ls ${outfolder}/subsets/*[^g].vcf.gz \
   > ${outfolder}/subsets/vcf_list
 
 # concat all 214 VCF chromosome files into one final VCF database
-bcftools concat\
+bcftools concat \
   --file-list ${outfolder}/subsets/vcf_list \
   -O z \
   -o ${outfolder}/merged.4.vcf.gz \
@@ -535,10 +537,70 @@ bcftools concat\
   tabix -p vcf ${outfolder}/merged.4.vcf.gz
 ```
 
+*[[back-to-top](#top)]* 
+
+### QC of merged calls with DISCVR-seq VariantQC
+
+QC of the filtered variants was performed using **VariantQC** [DISCVR-seq Toolkit v1.3.19](https://github.com/BimberLab/DISCVRSeq).
+
+```
+# DISCVRSeq VariantQC (requires java8 provided b y a conda env)
+conda activate java8
+
+reference_fa=reference/GRCg7b.fa
+javaopts="-Xms24g -Xmx24g"
+
+outfolder=gatk_variants
+
+java ${javaopts} -jar $BIOTOOLS/DISCVRSeq/DISCVRseq.jar VariantQC \
+  -V ${outfolder}/merged.4.vcf.gz \
+  -R ${reference_fa} \
+  -O ${outfolder}/VariantQC_merged.4.vcf.html
+
+conda deactivate
+```
 
 *[[back-to-top](#top)]* 
 
+### Phylogenetic distance between samples
+
+The SNP calls were used to build a phylogenetic tree using **[vcf2phylip](https://github.com/edgardomortiz/vcf2phylip)** and further analyzed with **[IQ-TREE](http://www.iqtree.org/)**. The vcf2phylip analysis was done with the -r option to produce arbitrary alt base at multi-allelic loci. A min number of 18 genotypes was required for the analysis (out of 18). IQ-TREE was run in automatic mode and determined the best fit by trying a large number of candidate models. The final tree file was fed to **[TreeViewer](https://treeviewer.org/)** to produce an _unrooted tree_.
+
+```
+# compute phylip matrix with fully-genotyped calls (18 samples)
+# randomly assign IUPAC calls for multiallelic loci
+# https://github.com/edgardomortiz/vcf2phylip
+python $BIOTOOLS/bin/vcf2phylip.py \
+  -i combined_18_snp.vcf.gz \
+  -m 18 \
+  -r \
+  --output-folder vcf2phylip_no-iupac_out
+
+# create tree file with iqtree2
+# https://github.com/iqtree/iqtree2
+# IQ-TREE multicore version 2.2.0.8 COVID-edition for Linux 64-bit built Oct  4 2022
+cd vcf2phylip_no-iupac_out
+
+thr=64
+maxmem="64G"
+
+iqtree2 -st DNA \
+  -s combined_18_snp.min18.phy \
+  -nt ${thr} \
+  -mem ${maxmem}
+
+# see log file for details
+
+# return to base
+cd ../../
+```
+
 *[[back-to-top](#top)]* 
+
+### Annotate merged calls with SNPEff
+
+```
+```
 
 *[[back-to-top](#top)]* 
 

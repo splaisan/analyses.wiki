@@ -104,19 +104,20 @@ awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa.fai \
 # we instead chose to split the genome into individual chromosomes
 
 # create multiple BED3 part files from .genome, one per chromosome
+genome=reference/GRCg7b.genome
 mkdir -p reference/bed_parts
 gawk 'BEGIN{FS="\t"; OFS="\t"}
   {ofile=sprintf("reference/bed_parts/%s.bed", $1); print $1,0,$2 > ofile}' \
-  reference/GRCg7b.genome
+  ${genome}
 
 # convert BED3 windows to corresponding IntervalLists
 mkdir -p reference/IntervalLists
-
+dict=reference/GRCg7b.dict
 parallel --plus -j 8 \
   "java -jar $PICARD/picard.jar BedToIntervalList \
     I={} \
     O=reference/IntervalLists/{/.}.interval_list \
-    SD=reference/GRCg7b.dict" \
+    SD=${dict}" \
   ::: reference/bed_parts/*
 
 # decompress the genome annotation file

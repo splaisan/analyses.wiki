@@ -86,8 +86,9 @@ awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa.fai \
 
 # split into multiple 100kb parts for parallel processing
 # this is not good as it leads to interval breaking in the middle 
-# of chromosomes which is a problem for later genotyping
-## Warning during CombineGVCFs run with this type of intervals:
+# of chromosomes or within genomic features which is a problem for later genotyping
+
+## Warning was shown during CombineGVCFs run with this type of intervals:
 ##  CombineGVCFs - You have asked for an interval that cuts in the middle of one or more gVCF blocks. 
 ##  Please note that this will cause you to lose records that don't end within your interval.
 
@@ -101,7 +102,9 @@ awk -v OFS='\t' {'print $1,$2'} reference/GRCg7b.fa.fai \
 #  reference/GRCg7b_1OOk_windows.bed \
 #  reference/bed_parts/list_
 
-# we instead chose to split the genome into individual chromosomes
+# ==> we instead chose to split the genome into individual chromosomes
+# by doing so, longer chromosomes will take longer to be analyzed
+# but at least no feature break will be observed
 
 # create multiple BED3 part files from .genome, one per chromosome
 genome=reference/GRCg7b.genome

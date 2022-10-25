@@ -720,6 +720,10 @@ java ${javaopts} -jar $GATK/gatk.jar \
 
 ### Annotate merged calls with SNPEff
 
+**SNPEff** documentation can be found at https://pcingola.github.io/SnpEff/. This java suite is able to filter, annotate and extract info from VCF data very efficiently and is relatively easy to use.
+
+We used here SnpEff version 5.1 with a custom built chicken GRCg7b build 107 database made from the current ensembl assembly files as described **[in the SNPEff documentation](https://pcingola.github.io/SnpEff/se_build_db/)**.
+
 ```
 infolder=gatk_variants_hard-filtering
 outfolder="snpeff_annotation"

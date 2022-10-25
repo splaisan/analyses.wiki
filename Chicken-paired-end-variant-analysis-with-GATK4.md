@@ -721,6 +721,39 @@ java ${javaopts} -jar $GATK/gatk.jar \
 ### Annotate merged calls with SNPEff
 
 ```
+infolder=gatk_variants_hard-filtering
+outfolder="snpeff_annotation"
+mkdir -p ${outfolder}
+
+# install SNPEff from https://pcingola.github.io/SnpEff/
+# edit snpeff.config to point to the latest reference by adding a text block
+## GRCg7b 107
+#GRCg7b.107.genome : Gallus_gallus
+#GRCg7b.107.reference : ftp://ftp.ensembl.org/pub/release-107/gtf/
+#GRCg7b.107.MT.codonTable : Vertebrate_Mitochondrial
+#GRCg7b.107.retrieval_date : 2022-10-10
+#
+# build snpedff DB with
+# java ${javaopts} -jar $SNPEFF/snpEff.jar build -gtf22 -v GRCg7b.107 -noCheckProtein 2>&1 | tee GRCg7b.107.build
+
+javaopts="-Xms24g -Xmx24g"
+build="GRCg7b.107"
+
+java ${javaopts} -jar $SNPEFF/snpEff.jar \
+	-htmlStats ${outfolder}/gatk_hardfiltering_snpEff_summary.html \
+	${build} \
+	-nodownload \
+	${infolder}/merged.4.snp.indel.filtered.vcf.gz | \
+	bgzip -c > ${outfolder}/merged_4_snpeff.vcf.gz && \
+	tabix -p vcf ${outfolder}/merged_4_snpeff.vcf.gz
+
+# add variant type with SnpSift
+java ${javaopts} -jar $SNPEFF/snpEff.jar varType \
+	${outfolder}/merged_4_snpeff.vcf.gz \
+	bgzip -c > ${outfolder}/merged_4_snpeff_type.vcf.gz && \
+	tabix -p vcf ${outfolder}/merged_4_snpeff_type.vcf.gz
+
+
 ```
 
 *[[back-to-top](#top)]* 

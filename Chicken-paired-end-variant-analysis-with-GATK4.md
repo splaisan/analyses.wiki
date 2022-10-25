@@ -718,6 +718,8 @@ java ${javaopts} -jar $GATK/gatk.jar \
 	-O ${outfolder}/merged.4.snp.indel.filtered.vcf.gz
 ```
 
+*[[back-to-top](#top)]* 
+
 ### Annotate merged calls with SNPEff
 
 **SNPEff** documentation can be found at https://pcingola.github.io/SnpEff/. This java suite is able to filter, annotate and extract info from VCF data very efficiently and is relatively easy to use.
@@ -752,12 +754,10 @@ java ${javaopts} -jar $SNPEFF/snpEff.jar \
 	tabix -p vcf ${outfolder}/merged_4_snpeff.vcf.gz
 
 # add variant type with SnpSift
-java ${javaopts} -jar $SNPEFF/snpEff.jar varType \
+java ${javaopts} -jar $SNPEFF/SnpSift.jar varType \
 	${outfolder}/merged_4_snpeff.vcf.gz \
 	bgzip -c > ${outfolder}/merged_4_snpeff_type.vcf.gz && \
 	tabix -p vcf ${outfolder}/merged_4_snpeff_type.vcf.gz
-
-
 ```
 
 *[[back-to-top](#top)]* 

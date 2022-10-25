@@ -771,6 +771,6 @@ java ${javaopts} -jar $SNPEFF/SnpSift.jar varType \
 
 
 
-This workflow can be easily adapted to support multiple samples mulmtiplexed in a single Illumina run.
+This workflow can be easily adapted to support a large number of samples multiplexed in a single Illumina run.
 
 *[[back-to-top](#top)]*  

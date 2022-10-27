@@ -793,6 +793,6 @@ A next logical step to this work would be to wrap the pipeline into a Snakemake 
 
 
 
-Please report any inconsistencies and propose improvements to this tutorial if you have any by mailing to [nucleomics.bioinformatics@vib.be](mailto:nucleomics.bioinformatics@vib.be).
+Please report any inconsistencies and propose improvements to this tutorial if you have any by mailing to [nucleomics.bioinformatics@vib.be](mailto:nucleomics.bioinformatics@vib.be?subject=about 'Chicken paired end variant analysis with GATK4'!).
 
 *[[back-to-top](#top)]*  

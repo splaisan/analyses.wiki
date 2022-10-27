@@ -794,6 +794,6 @@ A next logical step to this work would be to wrap the pipeline into a Snakemake 
 
 
 
-Please report any inconsistencies and propose improvements to this tutorial if you have any by mailing to [nucleomics-bikoinformatics@vib.be](mailto:nucleomics-bikoinformatics@vib.be).
+Please report any inconsistencies and propose improvements to this tutorial if you have any by mailing to [nucleomics.bioinformatics@vib.be](mailto:nucleomics.bioinformatics@vib.be).
 
 *[[back-to-top](#top)]*  

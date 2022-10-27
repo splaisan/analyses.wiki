@@ -769,9 +769,11 @@ At this point, the analyst should perform targeted filtering and selection of ca
 
 Additional SnpEff commands allow adding more annotations or filtering the data based on multiple criteria.
 
-Finally, SnpSift allows extracting selected fields from the VCF and bring this data into any kind of database system (or even excel for the adventurous).
+Finally, SnpSift allows extracting selected fields from the VCF and bring this data into any kind of database system or even *MS-Excel* for the adventurous.
 
-Additional genetics tools allow defining and mining cohorts or computing additional metrics that can be of help to identify causative variants and are not discussed here.
+An alternative to SnpSift text export could be creating a SQL database from the VCF data and mine it with SQL queries, as illustrated in **[VCFdbR](https://github.com/tkoomar/VCFdbR)**. Also consider the **[cutevariant](https://github.com/labsquare/cutevariant)** standalone solution published in **[Schutz et al. 2021](https://doi.org/10.1093/bioadv/vbab028)**
+
+Additional genetics tools will allow defining and mining cohorts or computing additional metrics that can be of help to identify causative variants and are not discussed here.
 
 *[[back-to-top](#top)]* 
 

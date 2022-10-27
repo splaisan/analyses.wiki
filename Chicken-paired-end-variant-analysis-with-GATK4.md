@@ -763,6 +763,16 @@ java ${javaopts} -jar $SNPEFF/SnpSift.jar varType \
 	tabix -p vcf ${outfolder}/merged_4_snpeff_type.vcf.gz
 ```
 
+This tutorial  ends here with the generation of a richly annotated VCF file
+
+At this point, the analyst should perform targeted filtering and selection of candidate variants based on sample composition and confidence on the calls.
+
+Additional SnpEff commands allow adding more annotations or filtering the data based on multiple criteria.
+
+Finally, SnpSift allows extracting selected fields from the VCF and bring this data into any kind of database system (or even excel for the adventurous).
+
+Additional genetics tools allow defining and mining cohorts or computing additional metrics that can be of help to identify causative variants and are not discussed here.
+
 *[[back-to-top](#top)]* 
 
 
@@ -772,8 +782,18 @@ java ${javaopts} -jar $SNPEFF/SnpSift.jar varType \
 
 ## Conclusion
 
-
-
 This workflow can be easily adapted to support a large number of samples multiplexed in a single Illumina run.
+
+We used here an improved pipeline for the initial steps of the GATK workflow (using elprep5).
+
+When possible, we also made use of parallel commands to speed up some of the later lengthy steps.
+
+Finally, we used the popular and very efficient SnpEFF toolbox to 'decorate' the obtained multi-genome VCF file.
+
+A next logical step to this work would be to wrap the pipeline into a Snakemake or NextFlow pipeline in order to make it more reusable. The recently published **[grenepipe](https://github.com/moiexpositoalonsolab/grenepipe)** SnakeMake analysis workflow for variant analysis and may be a good alternative to this tutorial and was published by **[Czech and Exposito-Alonso, 2022](https://doi.org/10.1093/bioinformatics/btac600)**.
+
+
+
+Please report any inconsistencies and propose improvements to this tutorial if you have any by mailing to [nucleomics-bikoinformatics@vib.be](mailto:nucleomics-bikoinformatics@vib.be).
 
 *[[back-to-top](#top)]*  

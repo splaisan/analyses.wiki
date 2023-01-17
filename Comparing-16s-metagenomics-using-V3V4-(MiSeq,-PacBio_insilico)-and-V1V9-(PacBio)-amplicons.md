@@ -103,7 +103,7 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
     <details><summary>info</summary>
     <p>
   
-    ![SRX8173258_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8173258_data.png)</div>
+    ![SRX8173258_data.png](https://raw.githubusercontent.com/splaisan/analyses/main/pictures/SRX8173258_data.png)</div>
   
     </p>
     </details>
@@ -113,7 +113,7 @@ The sequencing data, publicly available from the NCBI ''Short Read Archive'', wa
     <details><summary>info</summary>
     <p>
     
-    ![SRX8184924_data.png](https://github.com/splaisan/analyses/blob/master/pictures/SRX8184924_data.png)
+    ![SRX8184924_data.png](https://raw.githubusercontent.com/splaisan/analyses/main/pictures/SRX8184924_data.png)
     
       * metrics for the Illumina PE600 paired reads (V3V4 amplicons)
     
@@ -133,7 +133,7 @@ In order to speed-up the process, we fist process the WGS data with our previous
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
- ![16S_regions](https://github.com/splaisan/analyses/blob/master/pictures/16S_regions_Yang.png) reproduced from <sup name="a2">[2](#Yang2016)</sup>
+ ![16S_regions](https://raw.githubusercontent.com/splaisan/analyses/main/pictures/pictures/16S_regions_Yang.png) reproduced from <sup name="a2">[2](#Yang2016)</sup>
 
 * **V1-V9**: full-length 16S (~1.5kb) amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>
@@ -193,7 +193,7 @@ Please share with us your own successful experience using Qiime or other tools f
 
 ## LotuS2 analysis of the different datasets
 
-[[https://github.com/splaisan/analyses/blob/master/pictures/lotus2.png|width=400px]]
+[[https://raw.githubusercontent.com/splaisan/analyses/main/pictures/lotus2.png|width=400px]]
 
 The LotuS2 pipeline (v2.19) was run on all samples using a configuration file with metadata.
 

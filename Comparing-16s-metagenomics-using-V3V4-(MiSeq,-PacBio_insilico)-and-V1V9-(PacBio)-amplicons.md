@@ -133,7 +133,7 @@ In order to speed-up the process, we fist process the WGS data with our previous
 
 The InSilico_PCR pipeline is run with two sets of primer sequences in order to produce:
 
- ![16S_regions](https://raw.githubusercontent.com/splaisan/analyses/main/pictures/pictures/16S_regions_Yang.png) reproduced from <sup name="a2">[2](#Yang2016)</sup>
+ ![16S_regions](https://raw.githubusercontent.com/splaisan/analyses/main/pictures/16S_regions_Yang.png) reproduced from <sup name="a2">[2](#Yang2016)</sup>
 
 * **V1-V9**: full-length 16S (~1.5kb) amplicon<br>
   **27F**="AGAGTTTGATCMTGGCTCAG"<br>

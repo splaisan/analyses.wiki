@@ -1,3 +1,6 @@
+
+[WGS-germline-variant-analysis](https://github.com/splaisan/analyses/wiki/WGS-germline-variant-analysis)
+
 [ONT Selective sequencing of Saccharomyces gDNA](https://github.com/splaisan/analyses/wiki/ONT-Selective-sequencing-of-Saccharomyces-gDNA)
 
 [Identify assembly issues based on paired read mappings](https://github.com/splaisan/analyses/wiki/Identify-assembly-issues-based-on-paired-read-mappings)

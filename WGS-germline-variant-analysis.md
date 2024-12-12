@@ -1,10 +1,10 @@
 # Aims
 
-* perform a full germline variant analysis on 4 rat samples using Google Deepvariant (or other standard tools)
+* perform a full germline variant analysis on 4 rat samples (Illumina NovaSeq6000, PE300) using **Google Deepvariant** (or other standard tools)
 
 * compare the resources and timeline between cpu-only and GPU executions.
 
-  * evaluate running this code on a local server or using the VIB DataCore infrastructure and summarize the cost associated with such pipelines
+  * evaluate running this code on a local server or using the [VIB DataCore](https://docs.datacore.vib.be/) (VIB access only) infrastructure and summarize the cost associated with such pipelines
 
   * explore workflow solutions to streamline the pipeline and run it in a more automated way in the future.
 

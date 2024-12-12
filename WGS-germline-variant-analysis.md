@@ -16,7 +16,7 @@ The **Genome Analysis Toolkit (GATK)**, developed by the Broad Institute, is con
 
 While both tools are available on cloud platforms, we limit ourselves here to using our local server infrastructure as well as evaluate the use of the VIB DataCore resources which includes GPU-powered power-nodes.
 
-We will run the analysis of four rat genome datasets (part of the [PRJNA1127611](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1127611)) BioProject accessible through the NCBI SRA. We selected 4 control samples in that large cancer project to produce a small cohort of individual rat genomes that can be analyzed with various workflows and monitored for analysis resource and runtime.
+We will run the analysis of **four rat genome datasets** (part of the [PRJNA1127611](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1127611)) BioProject accessible through the NCBI SRA. We selected control samples in that large cancer project to produce a small cohort of 'normal' individual rat genomes that can be analyzed with various workflows and monitored for analysis resource and runtime.
 
 References:
 - Poplin et al. (2018) Nature Biotechnology

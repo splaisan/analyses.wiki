@@ -14,9 +14,9 @@
 
 The **Genome Analysis Toolkit (GATK)**, developed by the Broad Institute, is considered the industry standard for identifying SNPs and indels in germline DNA and RNAseq data. **NVIDIA Parabricks has implemented GPU-accelerated versions of GATK tools**, delivering up to 60x faster runtimes while producing functionally equivalent results to the CPU-native GATK versions[2][4].
 
-While both tools are available on cloud platforms,; we limit ourselves here to using our local server infrastructure as well as evaluate the use of the VIB DataCore resources which include GPU-powered servers.
+While both tools are available on cloud platforms, we limit ourselves here to using our local server infrastructure as well as evaluate the use of the VIB DataCore resources which includes GPU-powered power-nodes.
 
-We will run the analysis of four rat genome datasets (part of the [PRJNA1127611](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1127611)) bioproject accessible through the NCBI SRA. We selected control samples in that project to produce 4 individual rat genomes that can be analyzed with varieous workflows and monitored for analysis resource and runtime.
+We will run the analysis of four rat genome datasets (part of the [PRJNA1127611](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1127611)) BioProject accessible through the NCBI SRA. We selected 4 control samples in that large cancer project to produce a small cohort of individual rat genomes that can be analyzed with various workflows and monitored for analysis resource and runtime.
 
 References:
 - Poplin et al. (2018) Nature Biotechnology

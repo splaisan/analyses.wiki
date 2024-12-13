@@ -1,5 +1,5 @@
 
-[WGS-germline-variant-analysis](https://github.com/splaisan/analyses/wiki/WGS-germline-variant-analysis)
+[WGS-germline-variant-analysis-speedup](https://github.com/splaisan/analyses/wiki/WGS-germline-variant-analysis-speedup)
 
 [ONT Selective sequencing of Saccharomyces gDNA](https://github.com/splaisan/analyses/wiki/ONT-Selective-sequencing-of-Saccharomyces-gDNA)
 
